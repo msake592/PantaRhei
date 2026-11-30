@@ -221,3 +221,22 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# Büyük veri dosyaları (LiDAR, raster, hava verisi)
+data/
+*.tif
+*.tiff
+*.laz
+*.las
+*.epw
+
+# Simülasyon çıktıları
+outputs/
+results/
+
+# macOS
+.DS_Store
+
+# Ortam değişkenleri ve anahtarlar
+.env
