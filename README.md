@@ -53,7 +53,7 @@ Climate input: an hourly Typical Meteorological Year from PVGIS.
 - No lifetime or damage predictions without sourced material data.
 
 Design decisions and their alternatives are recorded in
-[DECISIONS.md](DECISIONS.md).
+[decisions/](decisions/README.md).
 
 ## License
 
