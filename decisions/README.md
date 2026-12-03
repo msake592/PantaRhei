@@ -44,3 +44,5 @@ yalnızca karar gerçekten bir seçim içeriyorsa sorulur.
 | [K-008](K-008-pilot-ulke-hollanda.md) | Pilot ülke: Hollanda (AHN DSM + PVGIS-SARAH3) | Cevap bekliyor |
 | [K-009](K-009-pilot-sehir-utrecht.md) | Pilot şehir Utrecht; aynı parkta açık ve kısmen gölgeli aday çifti | Cevap bekliyor |
 | [K-010](K-010-nesne-geometrisi-kutu.md) | Nesne geometrisi: kutu (eğik plaka MVP dışı) | Cevap bekliyor |
+| [K-011](K-011-malzeme-yesil-pe.md) | Malzeme: yeşil polietilen; soğurma değeri tek bir patent numunesinden | Cevap bekliyor |
+| [K-012](K-012-veri-yukleme.md) | Veri yükleme: ham veri git dışında, eksik veri NaN, TMY yılları olduğu gibi | Cevap bekliyor |

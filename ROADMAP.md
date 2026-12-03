@@ -12,26 +12,29 @@ yazarsın, Claude inceler)
 
 ---
 
-## M0 – Açık kararlar 🟨
+## M0 – Açık kararlar ✅
 
 - [x] Pilot bölge ve veri: Utrecht, AHN DSM/DTM 0,5 m (K-008, K-009)
 - [x] Aday konumlar: Grauwaart, OSM way 911547072 (kısmen gölgeli) ve
       911547088 (açık) (K-009)
 - [x] Nesne geometrisi: kutu, 2,0 × 1,0 × 1,5 m, ana yönlere hizalı
       (K-010)
-- [ ] Plastik türü (PE/PP/...) ve soğurma katsayısının kaynağı
+- [x] Malzeme: yeşil PE; α ≈ 0,80 tek bir patent numunesinden
+      (US 2011/0151163 A1, LDPE, opaklık belgelenmemiş) (K-011)
 
 **Bitti:** dört karar `decisions/` içinde kayıtlı; katsayı bulunamazsa
 soğurulan enerji "hesaplanamadı" olarak işaretlenir.
 
-## M1 – Proje iskeleti ve veri yükleme ⬜
+## M1 – Proje iskeleti ve veri yükleme ✅
 
 Yan iş; Claude kod üretebilir.
 
-- [ ] Paket yapısı, bağımlılıklar, pytest
-- [ ] PVGIS TMY okuyucu (zaman damgası ve zaman dilimi açık)
-- [ ] AHN DSM okuyucu (piksel boyutu, RD New koordinatları)
-- [ ] PVGIS `usehorizon` 0/1 farkını test et (K-008)
+- [x] Paket yapısı (`src/pantarhei`), bağımlılıklar, pytest
+- [x] PVGIS TMY okuyucu: UTC, birimler sütun adında, eksik = NaN
+- [x] AHN DSM/DTM okuyucu: 0,5 m, RD New, nodata = NaN
+- [x] `usehorizon` 0/1: bu konumda 8760 saatin hepsi birebir aynı (K-012)
+- [x] α değeri patentin orijinal PDF'inden doğrulandı: TSR %20,3 → α ≈ 0,80
+      (opaklık belgelenmemiş; pigment NIR yansıtıcı) (K-011)
 
 **Bitti:** tek komutla TMY ve DSM yükleniyor; eksik veri "eksik" olarak
 işaretleniyor; testler geçiyor.

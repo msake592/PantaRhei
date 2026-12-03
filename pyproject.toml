@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pantarhei"
+version = "0.1.0"
+description = "Gün ışığına uzun vadeli maruziyetin konumlar arası karşılaştırması (kavram kanıtı)"
+readme = "README.md"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = [
+    "numpy",
+    "pandas",
+    "requests",
+    "rasterio",
+    "pyproj",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["network: internet bağlantısı gerektirir (varsayılan olarak atlanır)"]
+addopts = "-m 'not network'"
