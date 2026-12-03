@@ -46,3 +46,4 @@ yalnızca karar gerçekten bir seçim içeriyorsa sorulur.
 | [K-010](K-010-nesne-geometrisi-kutu.md) | Nesne geometrisi: kutu (eğik plaka MVP dışı) | Cevap bekliyor |
 | [K-011](K-011-malzeme-yesil-pe.md) | Malzeme: yeşil polietilen; soğurma değeri tek bir patent numunesinden | Cevap bekliyor |
 | [K-012](K-012-veri-yukleme.md) | Veri yükleme: ham veri git dışında, eksik veri NaN, TMY yılları olduğu gibi | Cevap bekliyor |
+| [K-013](K-013-gunes-geometrisi-algoritma-tolerans.md) | Güneş geometrisi: Spencer algoritması, gölge kaymasıyla tanımlı kabul ölçütü | Cevap bekliyor |

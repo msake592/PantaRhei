@@ -18,7 +18,8 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest"]
+# pvlib yalnızca testlerde bağımsız güneş konumu referansı (NREL SPA) olarak kullanılır.
+dev = ["pytest", "pvlib"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -41,12 +41,17 @@ işaretleniyor; testler geçiyor.
 
 ## M2 – Güneş geometrisi 🧠 ⬜
 
-- [ ] Güneş yükseklik ve azimut açısı
-- [ ] Bağımsız referansla doğrulama (NOAA veya pvlib); kabul toleransı
-      bu adımda belirlenir ve gerekçelendirilir
+- [x] Algoritma: Spencer (1971), Duffie & Beckman denklemleri (K-013)
+- [x] Kabul ölçütü (K-013): 20 m'lik engelin gölge kenarı ≤ 1 m kayar.
+      Açı farkları derece olarak raporlanır, karar metre üzerinden
+      verilir (yükseklik ve azimut kayması birleşik); geometrik yükseklik
+      (kırılmasız); test h ≥ 5° saatlerde
+- [ ] Güneş yükseklik ve azimut açısı (`solar.py`)
+- [ ] pvlib (NREL SPA) ile TMY'nin tüm saatlerinde karşılaştırma
+      (`test_solar.py`)
 
-**Bitti:** gündönümleri, ekinokslar ve sabah/akşam saatleri referansla
-tolerans içinde eşleşiyor.
+**Bitti:** h ≥ 5° olan her saatte gölge kayması ≤ 1 m; gündönümleri,
+ekinokslar ve sabah/akşam saatleri dahil.
 
 ## M3 – Yüzey ışınımı, gölgesiz 🧠 ⬜
 
@@ -66,6 +71,13 @@ gerçekten çıkıyor.
 
 ## M5 – Yıllık birikim 🧠 ⬜
 
+- [ ] Karar: TMY'deki saatlik değer için Güneş hangi anda hesaplanacak
+      (damga anı, + `irradiance_time_offset`, saat ortası); PVGIS
+      belgelerinden araştırılacak (M2'den ertelendi). Ön bulgu (pvlib,
+      gölgesiz): üst ve güney yüzü etkilenmiyor, ama doğu/batı sıralaması
+      tersine dönüyor (damga: doğu 299, batı 251 kWh/m²; +30 dk: doğu 256,
+      batı 289 kWh/m²); +30 dk'da Güneş ufkun altındayken 0,4 kWh/m² DNI
+      kalıyor
 - [ ] TMY'nin 8760 saatinde M2–M4; her yüz için yıllık kWh/m²
 - [ ] Soğurulan enerji (katsayı varsa) veya "hesaplanamadı"
 - [ ] Yatay yüzeyin yıllık toplamı PVGIS değeriyle kabaca karşılaştırıldı
