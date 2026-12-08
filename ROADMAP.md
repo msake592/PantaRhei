@@ -39,7 +39,7 @@ Yan iş; Claude kod üretebilir.
 **Bitti:** tek komutla TMY ve DSM yükleniyor; eksik veri "eksik" olarak
 işaretleniyor; testler geçiyor.
 
-## M2 – Güneş geometrisi 🧠 ⬜
+## M2 – Güneş geometrisi 🧠 🟨
 
 - [x] Algoritma: Spencer (1971), Duffie & Beckman denklemleri (K-013)
 - [x] Kabul ölçütü (K-013): 20 m'lik engelin gölge kenarı ≤ 1 m kayar.
@@ -57,14 +57,22 @@ ekinokslar ve sabah/akşam saatleri dahil.
 
 - [ ] Her yüzün dış normali; DNI·cosθ (W/m²), cosθ < 0 ise 0
 - [ ] Analitik testler: dik yüzey → DNI, yatay → DNI·sin(h), sırtı
-      dönük → 0
+      dönük → 0; Güneş ufkun altındayken (h ≤ 0) her yüz → 0 (alt yüzde
+      cosθ > 0 çıkar, kırpma bunu yakalamaz)
+- [ ] İsteğe bağlı: vektör yöntemi (n·s) ile klasik eğim/azimut formülü
+      aynı cosθ'yı veriyor
 
 **Bitti:** analitik testler geçiyor; birimler her çıktıda yazılı.
 
-## M4 – Gölge kontrolü 🧠 ⬜
+## M4 – Gölge hesabı (ışın izleme) 🧠 ⬜
 
-- [ ] Yüzeyden güneşe ışın atıp DSM'e çarpma kontrolü
-- [ ] Analitik test: yüksekliği h olan engelin gölge boyu h / tan(h_güneş)
+Sonucu üreten çekirdek adım, doğrulama değil: iki konumda Güneş konumu
+pratikte aynı (~85 m, ~0,0008°), konumlar arası farkı gölge belirler
+(K-013).
+
+- [ ] Yüzeyden güneşe ışın atıp DSM'e çarpma kontrolü; gölgedeyse
+      doğrudan ışınım 0
+- [ ] Analitik test: yüksekliği H olan engelin gölge boyu H / tan(h)
 
 **Bitti:** analitik gölge testi geçiyor; kısmen gölgeli adayda gölge
 gerçekten çıkıyor.
@@ -79,16 +87,25 @@ gerçekten çıkıyor.
       batı 289 kWh/m²); +30 dk'da Güneş ufkun altındayken 0,4 kWh/m² DNI
       kalıyor
 - [ ] TMY'nin 8760 saatinde M2–M4; her yüz için yıllık kWh/m²
+      (Güneş konumu iki konum için bir kez hesaplanır)
 - [ ] Soğurulan enerji (katsayı varsa) veya "hesaplanamadı"
 - [ ] Yatay yüzeyin yıllık toplamı PVGIS değeriyle kabaca karşılaştırıldı
 
 **Bitti:** iki konumun her yüzü için değerler üretiliyor; eksik saatler
 raporlanıyor.
 
-## M6 – SOLWEIG taraması ve çapraz doğrulama ⬜
+## M6 – SOLWEIG ile çapraz doğrulama ⬜
+
+Aday seçimi SOLWEIG beklenmeden ufuk açısı taramasıyla yapıldı (K-009);
+SOLWEIG'in rolü artık ağırlıkla doğrulama (K-005).
 
 - [ ] SOLWEIG ile pilot bölgenin güneşlenme/gölge haritası (K-005)
-- [ ] Aday konumların SOLWEIG değerleri ile M4–M5 sonuçlarının farkı
+- [ ] Aday konumların SOLWEIG değerleri ile M4–M5 sonuçlarının farkı;
+      aynı büyüklük karşılaştırılır (gölge deseni veya yalnızca doğrudan
+      bileşen; SOLWEIG difüzü de hesaplar)
+- [ ] İsteğe bağlı: ufuk açısı taramamız SOLWEIG haritasıyla tutarlı mı?
+- [ ] İsteğe bağlı: CityShadeMapper ile dış karşılaştırma (AGPL; yalnızca
+      çıktısı kullanılır, koda girmez)
 
 **Bitti:** karşılaştırma tablosu var; tutarsızlıklar açıklanmış ya da
 açık sorun olarak not edilmiş.
@@ -99,7 +116,8 @@ Yan iş; Claude kod üretebilir.
 
 - [ ] "B'de yıllık doğrudan ışınım %X daha düşük" çıktısı, yüz bazında
 - [ ] Sınırlamalar bölümü: yalnızca doğrudan ışınım; açık/gölgeli farkı
-      abartılı; TMY uç değerleri yumuşatır; ömür tahmini yok; tek bölge;
+      abartılı; TMY uç değerleri yumuşatır; sonuç maruziyettir, bozunma
+      veya ömür tahmini değil; tek bölge;
       AHN yapraksız dönemde toplandı (K-008, K-009)
 
 **Bitti:** README'yi izleyen biri demoyu çalıştırıp aynı sonucu alıyor.

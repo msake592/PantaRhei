@@ -7,7 +7,8 @@ exposure of 3D objects placed at real-world locations. Under the hood it
 computes surface-level sunlight over time with a physics-based engine,
 accounting for shading by surrounding buildings and trees.
 
-> **Status:** early design. No working code yet. See the roadmap below.
+> **Status:** early development. Data loaders (PVGIS TMY, AHN) are done;
+> the core exposure engine is in progress. See [ROADMAP.md](ROADMAP.md).
 
 ## Example question
 
@@ -24,12 +25,17 @@ material coefficients exist.
 
 Two scales:
 
-1. **Site scale:** a sun/shade map of a pilot area (buildings and
-   trees from a digital surface model), used to screen candidate
-   locations. Uses [SOLWEIG](https://github.com/UMEP-dev/solweig).
+1. **Site scale:** candidate locations in the pilot area are picked by
+   a horizon-angle scan of a digital surface model (buildings and
+   trees). A sun/shade map from
+   [SOLWEIG](https://github.com/UMEP-dev/solweig) is used to cross-check
+   our results.
 2. **Object scale:** per-face exposure of a simple 3D object: sun
    position → surface normal → direct normal irradiance × cos θ →
    shadow test (ray casting) → hourly → annual accumulation (kWh/m²).
+   The two candidate locations share the same sun position, so the
+   difference between them comes from shading; the difference between
+   faces comes from the angle of incidence.
 
 Climate input: an hourly Typical Meteorological Year from PVGIS.
 

@@ -40,3 +40,9 @@ hakkında ne söyleyebiliyoruz, ne söyleyemiyoruz?**
 **Referansla karşılaştırırken neden kırılmasız yükseklik kullanılıyor?
 Gerçek gölge hangisine göre düşer?**
 >
+
+**İki aday konum ~85 m aralıklı; Güneş'in konumu ikisinde pratikte aynı
+(fark ~0,0008°). O zaman konumlar arası farkı ne belirliyor, yüzler arası
+farkı ne belirliyor? Güneş konumu hatası göreli karşılaştırmada neden
+tamamen sadeleşmiyor?**
+>

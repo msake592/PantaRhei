@@ -1,6 +1,9 @@
 ## K-005: SOLWEIG'in rolü: alan ölçeğinde aday konum taraması
 - Tarih: 2026-12-01
 - Durum: Cevap bekliyor
+- Not (2026-12-08): Aday konumlar SOLWEIG beklenmeden ufuk açısı
+  taramasıyla seçildi (K-009). SOLWEIG'in pratikteki rolü M6'da
+  çapraz doğrulama. Karar değişmedi; değişirse yeni kayıt açılır.
 
 **Ne karar verdik?**
 > SOLWEIG yalnızca alan ölçeğinde kullanılır: bölgenin güneşlenme/gölge
