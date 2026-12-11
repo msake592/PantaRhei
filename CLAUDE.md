@@ -53,6 +53,8 @@ kılmaktır.
 
 - Her iş ana branch'ten (main) yeni bir branch'te yapılır; her anlamlı
   adımdan sonra commit ve push.
+- **Commit mesajları, PR başlıkları ve PR açıklamaları İngilizce yazılır.**
+  (Sohbet, dosya içi Türkçe metinler ve karar kayıtları Türkçe kalır.)
 - Bir işi bitti saymadan önce testleri ve build'i çalıştır; sonuç
   özetini son mesaja ekle.
 - Bir repoya, anahtara, API'ye veya araca erişemezsen, tam olarak neyin
