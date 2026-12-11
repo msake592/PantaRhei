@@ -40,12 +40,13 @@ kılmaktır.
    altı güneş, gece, nodata, kenarlar); performans ve karmaşıklık;
    tekrarlanabilirlik (sabit sürümler, deterministik sonuç);
    doğrulama (bağımsız referansla karşılaştırma, analitik testler).
-4. **Karar kayıtları (`decisions/K-0XX`)** seçenekleri, ödünleşimleri
-   ve **kullanıcının seçimini** içerir. Claude seçenekleri ve
-   ödünleşimleri yazar, öneri verebilir; seçimi kullanıcı onaylar ve
-   kaydı "Kabul edildi" yapar. Şablon ve indeks: `decisions/README.md`.
-   Karar silinmez; değişirse yeni kayıt açılır, eskisi "Yerini aldı:
-   K-0YY" olur. Onaylanmamış kaydı karara bağlanmış gibi ele alma.
+4. **Karar kaydı (`decisions/README.md`) tek ve kısadır.** Yalnızca
+   sonucu gerçekten etkileyen kritik kararlar (algoritma, yöntem, sayısal
+   şema, veri kaynağı, doğrulama yaklaşımı) tabloya bir satır olarak
+   yazılır: seçenekler, ödünleşimler ve **kullanıcının seçimi**, kısa.
+   Küçük/geri alınabilir seçimler kayıt açmadan, bir cümleyle geçilir.
+   Karar silinmez; değişirse eski satır "Yerini aldı: K-0YY" olur.
+   Onaylanmamış kararı karara bağlanmış gibi ele alma.
 5. Karar kayıtlarına ve `ROADMAP.md`'ye uymayan bir şey gerekiyorsa
    sessizce sapma; önce sor.
 
@@ -74,7 +75,7 @@ src/pantarhei/
   loaders/pvgis.py   PVGIS TMY indirme ve okuma
   loaders/ahn.py     AHN DSM/DTM (0,5 m, RD New) indirme ve okuma
 tests/               pytest testleri (varsayılan olarak çevrimdışı)
-decisions/           Karar kayıtları K-0XX-*.md + README.md (şablon, indeks)
+decisions/           README.md: tek, kısa karar kaydı (kesinleşmiş + açık sorular)
 ROADMAP.md           Sıralı kilometre taşları (M0..); "bitti" kriterleri
 reports/, research_notes/   Malzeme araştırması (kaynaklar, α değeri)
 data/                Ham veri; git dışı (gitignored)
