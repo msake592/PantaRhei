@@ -58,7 +58,7 @@ Climate input: an hourly Typical Meteorological Year from PVGIS.
 - One pilot area with good elevation data; not a general-purpose tool.
 - No lifetime or damage predictions without sourced material data.
 
-Design decisions and their alternatives are recorded in
+Key design decisions are recorded in
 [decisions/](decisions/README.md).
 
 ## License

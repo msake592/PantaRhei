@@ -1,49 +1,48 @@
-# Karar Kaydı
+# Kararlar
 
-PantaRhei'deki önemli teknik ve bilimsel kararlar, her biri kendi
-dosyasında. Kararlar silinmez; değişen bir karar için yeni bir kayıt
-açılır ve eskisinin durumu "Yerini aldı: K-0XX" olarak güncellenir.
+Bu dosya projenin tek karar kaydıdır. Yalnızca sonucu gerçekten etkileyen
+kritik kararlar buraya yazılır; küçük ve geri alınabilir seçimler kayıt
+açılmadan, işin içinde kısaca söylenip geçilir.
 
-Her geliştirme adımından sonra o adımda alınan kararlar için soru
-biçiminde bir kayıt açılır. Cevapları geliştirici kendi kelimeleriyle
-yazar. Cevapladığı kaydın durumu "Kabul edildi" olur.
+Eski K-001..K-013 kayıtları tek bir tabloda toplandı (numaralar kodda ve
+belgelerde geçtiği için korundu). Ayrıntıları git geçmişinde:
+`git log --diff-filter=D -- decisions/`.
 
-## Yeni kayıt şablonu
+## Kesinleşmiş kararlar
 
-Dosya adı: `K-0XX-kisa-baslik.md`
+| No | Karar |
+|---|---|
+| K-001 | Ürün, ömür tahmini değil, konumlar arası **göreceli güneş maruziyeti karşılaştırmasıdır**; tek pilot bölgeli kavram kanıtı. |
+| K-002 | Kaynaklı doz–hasar katsayısı yoksa mutlak ömür/hasar tahmini üretilmez; yalnızca "B, A'dan %X daha az alır". |
+| K-003 | Kapsam sırası: MVP (doğrudan ışınım) → difüz/UV/sıcaklık → hasar modeli → iklim senaryoları. |
+| K-004 | MVP yalnızca doğrudan ışınımdır; sonuçlara "toplam ışınım" denmez, açık/gölgeli farkın abartıldığı uyarısı yazılır. |
+| K-005 | SOLWEIG yalnızca alan ölçeğinde ve çapraz doğrulamada (M6); nesne ölçeğindeki yüz bazlı hesap kendi çekirdeğimizin. CityShadeMapper (AGPL) yalnızca çıktı karşılaştırması. |
+| K-006 | İklim girdisi PVGIS saatlik TMY; çok yıllık veri ve CMIP6 senaryoları ertelendi. |
+| K-007 | Yol haritası tarihsiz, sıralı kilometre taşları; her taşın "bitti" kriteri analitik test veya bağımsız referans. |
+| K-008 | Pilot ülke Hollanda: AHN 0,5 m DSM/DTM (CC0) + PVGIS TMY. Sınırlama: AHN yapraksız dönemde toplandı (gölgeli konumu olduğundan güneşli gösterir). |
+| K-009 | Pilot: Utrecht, Leidsche Rijn / Grauwaart; aynı parkta ~85 m arayla kısmen gölgeli (OSM way 911547072) ve açık (911547088) aday. Sonuç "engelli konum" karşılaştırması olarak sunulur, "ağaç gölgesi" olarak değil. |
+| K-010 | Nesne: kutu, 2,0 × 1,0 × 1,5 m, yüzleri ana yönlere hizalı; eğik plaka MVP dışı. |
+| K-011 | Malzeme: yeşil PE; α ≈ 0,80 (tek patent numunesi, US 2011/0151163 A1; opaklık belgelenmemiş, pigment NIR yansıtıcı). Kaynak notu: `reports/Renkli polietilen güneş soğurması.md`. |
+| K-012 | Ham veri git dışında (`data/raw`); eksik veri NaN (asla 0); TMY zaman damgaları UTC ve olduğu gibi; `usehorizon=0` (bu konumda 0 ve 1 birebir aynı çıktı). |
+| K-013 | Güneş geometrisi: Spencer (1971), Duffie & Beckman. Kabul ölçütü açıyla değil gölge kaymasıyla: 20 m'lik engelin gölge kenarı ≤ 1 m kayar; pvlib `nrel_numpy` ile karşılaştırma, geometrik yükseklik, h ≥ 5° saatlerde. |
 
-```markdown
-## K-0XX: <karar başlığı>
-- Tarih: YYYY-AA-GG
-- Durum: Cevap bekliyor | Kabul edildi | Yerini aldı: K-0YY
+> Bu tablodaki kararlar eski kayıtlardan özetlendi ve uygulandı; eski
+> kayıtların cevaplarının büyük kısmı Claude tarafından yazılmıştı. Bir
+> satırı değiştirmek istersen söyle, değişiklik burada bir satır olarak
+> güncellenir.
 
-**Ne karar verdik?**
->
+## Açık kritik sorular
 
-**Neden bunu seçtik?**
->
+- **TMY saatlik değeri için Güneş hangi anda hesaplanacak?** (M5)
+  Seçenekler: saatin damga anı, damga + `irradiance_time_offset`,
+  saat ortası (+30 dk). Etki: üst ve güney yüzü etkilenmez, ama doğu/batı
+  sıralaması tersine dönebilir (doğu 299 / batı 251 kWh/m² damga anında;
+  256 / 289 +30 dk'da). Önce PVGIS belgelerinden araştırılacak, sonra
+  seçenekler ve öneriyle sana sunulacak.
 
-**Bu kararın bedeli / riski ne?**
->
-```
+## Yeni kayıt eklemek
 
-Karara özgü ek soru gerekirse en alta eklenir. Alternatifler
-yalnızca karar gerçekten bir seçim içeriyorsa sorulur.
-
-## İndeks
-
-| No | Başlık | Durum |
-|---|---|---|
-| [K-001](K-001-urun-cercevesi.md) | Ürün çerçevesi: karşılaştırmalı güneş etkisi analiz aracı | Cevap bekliyor |
-| [K-002](K-002-kesin-omur-yerine-goreceli.md) | Kesin ömür yerine göreceli karşılaştırma | Cevap bekliyor |
-| [K-003](K-003-kapsam-sirasi.md) | Kapsam sırası (MVP → difüz/UV/sıcaklık → hasar → iklim) | Cevap bekliyor |
-| [K-004](K-004-difuz-isinim-asama-2.md) | Difüz ışınım Aşama 2'nin ilk maddesi | Cevap bekliyor |
-| [K-005](K-005-solweig-rolu.md) | SOLWEIG'in rolü: alan ölçeğinde aday konum taraması | Cevap bekliyor |
-| [K-006](K-006-iklim-verisi-pvgis-tmy.md) | İklim verisi: PVGIS TMY ile başlamak | Cevap bekliyor |
-| [K-007](K-007-mvp-yol-haritasi.md) | MVP yol haritası: tarihsiz, sıralı kilometre taşları | Cevap bekliyor |
-| [K-008](K-008-pilot-ulke-hollanda.md) | Pilot ülke: Hollanda (AHN DSM + PVGIS-SARAH3) | Cevap bekliyor |
-| [K-009](K-009-pilot-sehir-utrecht.md) | Pilot şehir Utrecht; aynı parkta açık ve kısmen gölgeli aday çifti | Cevap bekliyor |
-| [K-010](K-010-nesne-geometrisi-kutu.md) | Nesne geometrisi: kutu (eğik plaka MVP dışı) | Cevap bekliyor |
-| [K-011](K-011-malzeme-yesil-pe.md) | Malzeme: yeşil polietilen; soğurma değeri tek bir patent numunesinden | Cevap bekliyor |
-| [K-012](K-012-veri-yukleme.md) | Veri yükleme: ham veri git dışında, eksik veri NaN, TMY yılları olduğu gibi | Cevap bekliyor |
-| [K-013](K-013-gunes-geometrisi-algoritma-tolerans.md) | Güneş geometrisi: Spencer algoritması, gölge kaymasıyla tanımlı kabul ölçütü | Cevap bekliyor |
+Yalnızca algoritma, yöntem, sayısal şema, veri kaynağı veya doğrulama
+yaklaşımı gibi **sonucu etkileyen** bir seçim için. Biçim: tabloya bir
+satır; seçenekler ve ödünleşimler kısa, son sütunda **senin seçimin**.
+Karar silinmez; değişirse eski satır "Yerini aldı: K-0YY" olur.
