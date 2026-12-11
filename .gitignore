@@ -240,6 +240,3 @@ results/
 
 # Ortam değişkenleri ve anahtarlar
 .env
-
-# Claude Code yerel talimatları
-CLAUDE.md

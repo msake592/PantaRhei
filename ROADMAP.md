@@ -126,5 +126,5 @@ Yan iş; Claude kod üretebilir.
 
 ## MVP sonrası
 
-`CLAUDE.md` yol haritası: Aşama 2 (difüz, UV, yüzey sıcaklığı, ısıl
+Yol haritası (bkz. `README.md`): Aşama 2 (difüz, UV, yüzey sıcaklığı, ısıl
 döngü) → Aşama 3 (hasar modeli) → Aşama 4 (iklim senaryoları).

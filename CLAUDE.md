@@ -1,0 +1,122 @@
+# CLAUDE.md
+
+Bu dosya, Claude'un (ve diğer katkıcıların) bu repoda nasıl çalışacağını
+anlatır. Repo içinde izlenir; yerel, git dışı eski bir `CLAUDE.md` varsa
+bu dosya onun yerini alır. Kullanıcı Türkçe yazar; yanıtlar Türkçe olur.
+
+## Proje amacı
+
+PantaRhei, 3D nesnelerin farklı konumlarda uzun vadede güneşe maruziyetini
+karşılaştıran bir kavram kanıtıdır (portfolyo projesi). Çıktı **göreceli
+karşılaştırmadır** ("B konumu A'dan %X daha az yıllık doğrudan ışınım
+alır"); kaynaklı malzeme katsayısı yoksa mutlak ömür/hasar tahmini
+üretilmez (K-002). Ayrıntı: `README.md`, yol haritası: `ROADMAP.md`.
+
+MVP: tek plastik nesne (kutu, K-010), Utrecht'te iki aday konum (açık ve
+kısmen gölgeli, K-009), yıllık doğrudan ışınım (kWh/m²), kaynaklı bir
+katsayıyla soğurulan enerji. MVP yalnızca **doğrudan** ışınımı modeller;
+sonuçlara "toplam ışınım" denmez (K-004).
+
+## Çalışma stratejisi (öğrenme-geliştirme dengesi)
+
+Strateji güncellendi: eski "çekirdek hesapları kullanıcı yazar, Claude
+yalnızca inceler" kuralı kaldırıldı, çünkü projeyi çok yavaşlatıyordu.
+Amaç artık hızlı ilerlerken kullanıcıyı kritik seçimlerden haberdar
+etmek ve simülasyon mühendisliği açısından önemli noktaları görünür
+kılmaktır.
+
+1. **Claude tüm kodu yazabilir**, çekirdek hesaplar dahil (güneş
+   geometrisi, yüzey ışınımı, gölge, doğrulama testleri).
+2. **Kritik seçimlerde önce seçenekleri sun, sonra kodla.** Kritik
+   seçim: algoritma, yöntem, sayısal şema, veri kaynağı, doğrulama
+   yaklaşımı. Her seferinde birkaç seçenek, aralarındaki ödünleşimler
+   (doğruluk, maliyet, karmaşıklık, bakım) ve bir öneri sunulur;
+   **kullanıcı karar verir**, sonra kod yazılır. Küçük ve geri
+   alınabilir seçimlerde sormadan ilerle, yaptığını söyle.
+3. **Simülasyon / bilgisayar mühendisliği konularına aktif dikkat
+   çek.** Bir iş bunlara dokunuyorsa açıkça belirt: sayısal doğruluk ve
+   kararlılık; ayrıklaştırma ve çözünürlük (zaman adımı, raster
+   çözünürlüğü); birimler ve koordinat sistemleri; uç durumlar (ufuk
+   altı güneş, gece, nodata, kenarlar); performans ve karmaşıklık;
+   tekrarlanabilirlik (sabit sürümler, deterministik sonuç);
+   doğrulama (bağımsız referansla karşılaştırma, analitik testler).
+4. **Karar kayıtları (`decisions/K-0XX`)** seçenekleri, ödünleşimleri
+   ve **kullanıcının seçimini** içerir. Claude seçenekleri ve
+   ödünleşimleri yazar, öneri verebilir; seçimi kullanıcı onaylar ve
+   kaydı "Kabul edildi" yapar. Şablon ve indeks: `decisions/README.md`.
+   Karar silinmez; değişirse yeni kayıt açılır, eskisi "Yerini aldı:
+   K-0YY" olur. Onaylanmamış kaydı karara bağlanmış gibi ele alma.
+5. Karar kayıtlarına ve `ROADMAP.md`'ye uymayan bir şey gerekiyorsa
+   sessizce sapma; önce sor.
+
+## Çalışma kuralları
+
+- Her iş ana branch'ten (main) yeni bir branch'te yapılır; her anlamlı
+  adımdan sonra commit ve push.
+- **Commit mesajları, PR başlıkları ve PR açıklamaları İngilizce yazılır.**
+  (Sohbet, dosya içi Türkçe metinler ve karar kayıtları Türkçe kalır.)
+- Bir işi bitti saymadan önce testleri ve build'i çalıştır; sonuç
+  özetini son mesaja ekle.
+- Bir repoya, anahtara, API'ye veya araca erişemezsen, tam olarak neyin
+  eksik olduğunu söyle ve dur. Uydurma, mock'lama, tahmin etme.
+- Merge, force-push, CI ayarı değişikliği ve büyük mimari kararlar için
+  önce kullanıcıya sor. PR'ları kullanıcı merge eder.
+- API anahtarı veya token'ı asla repoya yazma (`.env` gitignored).
+- İşi bilerek yarıda bırakırken ya da başka ortama devrederken kalınan
+  yeri push et ve nerede kaldığını kısaca özetle.
+
+## Klasör yapısı
+
+```
+src/pantarhei/
+  config.py          Pilot bölgenin sabitleri (SITES: "golgeli", "acik"; RD New dönüşümü)
+  fetch.py           Ham veriyi tek komutla indirir (python -m pantarhei.fetch)
+  loaders/pvgis.py   PVGIS TMY indirme ve okuma
+  loaders/ahn.py     AHN DSM/DTM (0,5 m, RD New) indirme ve okuma
+tests/               pytest testleri (varsayılan olarak çevrimdışı)
+decisions/           Karar kayıtları K-0XX-*.md + README.md (şablon, indeks)
+ROADMAP.md           Sıralı kilometre taşları (M0..); "bitti" kriterleri
+reports/, research_notes/   Malzeme araştırması (kaynaklar, α değeri)
+data/                Ham veri; git dışı (gitignored)
+```
+
+Sıradaki: `solar.py` (M2), ardından yüzey ışınımı ve
+gölge modülleri.
+
+## Kurulum, test, çalıştırma
+
+Python >= 3.11.
+
+```bash
+pip install -e ".[dev]"          # numpy, pandas, requests, rasterio, pyproj + pytest, pvlib
+pytest                           # çevrimdışı testler (-m 'not network' varsayılan)
+pytest -m network                # (varsa) internet gerektiren testler
+python -m pantarhei.fetch        # PVGIS TMY + AHN indirir -> data/raw (ağ gerekir)
+```
+
+Ayrı bir build adımı yoktur (saf Python paketi); "build" doğrulaması
+`pip install -e ".[dev]"` ve `pytest`'in geçmesidir. Bir iş, testler
+geçmeden bitmiş sayılmaz.
+
+Ağ gerektirenler: PVGIS (`re.jrc.ec.europa.eu`) ve PDOK/AHN
+indirmeleri. Testler bunlara dokunmaz; ağ olmadan çalışan testler
+sahte/küçük yerel veriyle yazılır (örn. `tests/test_ahn.py` küçük
+GeoTIFF üretir). İndirme gerektiren bir şeye erişilemiyorsa uydurma,
+mock'lama ya da tahmin yapma; neyin eksik olduğunu söyle.
+
+## Kod stili ve isimlendirme
+
+- Python, `from __future__ import annotations`, tip ipuçları, modül
+  başında kısa docstring (neyi, hangi birimle yaptığı).
+- Kod tanımlayıcıları İngilizce, `snake_case`; yorumlar, docstring'ler,
+  karar kayıtları ve kullanıcıya dönük metin Türkçe.
+- **Birimler sütun/değişken adında yazılır:** `dni_w_m2`, `temp_air_c`,
+  `wind_speed_m_s`, `ghi_w_m2`. Açılar için derece mi radyan mı olduğu
+  adda ya da docstring'de belirtilir.
+- **Eksik veri NaN'dır, asla 0 değil.** Eksiği 0'a çevirmek, doldurmak
+  veya sessizce atlamak yok; eksik sayıları raporlanır.
+- Zaman damgaları UTC'dir. Koordinatlar: WGS84 (enlem, boylam) ve RD New
+  (EPSG:28992, metre; `always_xy=True`).
+- Sabit veri sınıfları `@dataclass(frozen=True)`.
+- Sayısal sonuçların yanında kaynak/varsayım (algoritma, tolerans,
+  katsayının kaynağı) belgelenir; kaynaksız katsayı kullanılmaz.
