@@ -17,26 +17,51 @@ kısmen gölgeli, K-009), yıllık doğrudan ışınım (kWh/m²), kaynaklı bir
 katsayıyla soğurulan enerji. MVP yalnızca **doğrudan** ışınımı modeller;
 sonuçlara "toplam ışınım" denmez (K-004).
 
-## Çalışma kuralları (en önemli bölüm)
+## Çalışma stratejisi (öğrenme-geliştirme dengesi)
 
-Projenin bilimsel çekirdeğini kullanıcı kendisi yazar; Claude inceler.
+Strateji güncellendi: eski "çekirdek hesapları kullanıcı yazar, Claude
+yalnızca inceler" kuralı kaldırıldı, çünkü projeyi çok yavaşlatıyordu.
+Amaç artık hızlı ilerlerken kullanıcıyı kritik seçimlerden haberdar
+etmek ve simülasyon mühendisliği açısından önemli noktaları görünür
+kılmaktır.
 
-1. **Çekirdek hesaplar kullanıcıya aittir** (🧠 ile işaretli kilometre
-   taşları): güneş geometrisi, yüzey ışınımı, gölge hesabı ve doğrulama
-   testleri. Claude bunları ilk önce **yazmaz**; kullanıcı yazar, Claude
-   inceler, hataları ve eksikleri açıklar. Kullanıcı açıkça istemedikçe
-   bu modüller için çözüm kodu verilmez.
-2. **Yan işleri Claude yazabilir:** veri yükleyiciler, CLI, grafikler,
-   README ve dokümantasyon, paket iskeleti.
-3. **Karar kayıtları (`decisions/K-0XX`):** Claude yalnızca **soru**
-   yazar; cevap, ipucu ya da öneri yazmaz. Cevapları kullanıcı kendi
-   kelimeleriyle doldurur ve kaydı "Kabul edildi" yapar. Şablon ve
-   indeks: `decisions/README.md`. Her geliştirme adımından sonra o
-   adımdaki kararlar için yeni soru kaydı açılır. Karar silinmez;
-   değişirse yeni kayıt açılır, eskisi "Yerini aldı: K-0YY" olur.
-   Cevap bekleyen kayıtları cevaplanmış gibi ele alma.
-4. Karar kayıtlarına ve `ROADMAP.md`'ye uymayan bir şey gerekiyorsa
+1. **Claude tüm kodu yazabilir**, çekirdek hesaplar dahil (güneş
+   geometrisi, yüzey ışınımı, gölge, doğrulama testleri).
+2. **Kritik seçimlerde önce seçenekleri sun, sonra kodla.** Kritik
+   seçim: algoritma, yöntem, sayısal şema, veri kaynağı, doğrulama
+   yaklaşımı. Her seferinde birkaç seçenek, aralarındaki ödünleşimler
+   (doğruluk, maliyet, karmaşıklık, bakım) ve bir öneri sunulur;
+   **kullanıcı karar verir**, sonra kod yazılır. Küçük ve geri
+   alınabilir seçimlerde sormadan ilerle, yaptığını söyle.
+3. **Simülasyon / bilgisayar mühendisliği konularına aktif dikkat
+   çek.** Bir iş bunlara dokunuyorsa açıkça belirt: sayısal doğruluk ve
+   kararlılık; ayrıklaştırma ve çözünürlük (zaman adımı, raster
+   çözünürlüğü); birimler ve koordinat sistemleri; uç durumlar (ufuk
+   altı güneş, gece, nodata, kenarlar); performans ve karmaşıklık;
+   tekrarlanabilirlik (sabit sürümler, deterministik sonuç);
+   doğrulama (bağımsız referansla karşılaştırma, analitik testler).
+4. **Karar kayıtları (`decisions/K-0XX`)** seçenekleri, ödünleşimleri
+   ve **kullanıcının seçimini** içerir. Claude seçenekleri ve
+   ödünleşimleri yazar, öneri verebilir; seçimi kullanıcı onaylar ve
+   kaydı "Kabul edildi" yapar. Şablon ve indeks: `decisions/README.md`.
+   Karar silinmez; değişirse yeni kayıt açılır, eskisi "Yerini aldı:
+   K-0YY" olur. Onaylanmamış kaydı karara bağlanmış gibi ele alma.
+5. Karar kayıtlarına ve `ROADMAP.md`'ye uymayan bir şey gerekiyorsa
    sessizce sapma; önce sor.
+
+## Çalışma kuralları
+
+- Her iş ana branch'ten (main) yeni bir branch'te yapılır; her anlamlı
+  adımdan sonra commit ve push.
+- Bir işi bitti saymadan önce testleri ve build'i çalıştır; sonuç
+  özetini son mesaja ekle.
+- Bir repoya, anahtara, API'ye veya araca erişemezsen, tam olarak neyin
+  eksik olduğunu söyle ve dur. Uydurma, mock'lama, tahmin etme.
+- Merge, force-push, CI ayarı değişikliği ve büyük mimari kararlar için
+  önce kullanıcıya sor. PR'ları kullanıcı merge eder.
+- API anahtarı veya token'ı asla repoya yazma (`.env` gitignored).
+- İşi bilerek yarıda bırakırken ya da başka ortama devrederken kalınan
+  yeri push et ve nerede kaldığını kısaca özetle.
 
 ## Klasör yapısı
 
@@ -53,7 +78,7 @@ reports/, research_notes/   Malzeme araştırması (kaynaklar, α değeri)
 data/                Ham veri; git dışı (gitignored)
 ```
 
-Sıradaki: `solar.py` (M2, kullanıcı yazar), ardından yüzey ışınımı ve
+Sıradaki: `solar.py` (M2), ardından yüzey ışınımı ve
 gölge modülleri.
 
 ## Kurulum, test, çalıştırma
@@ -93,12 +118,3 @@ mock'lama ya da tahmin yapma; neyin eksik olduğunu söyle.
 - Sabit veri sınıfları `@dataclass(frozen=True)`.
 - Sayısal sonuçların yanında kaynak/varsayım (algoritma, tolerans,
   katsayının kaynağı) belgelenir; kaynaksız katsayı kullanılmaz.
-
-## Git ve güvenlik
-
-- Her iş ana branch'ten yeni bir branch'te yapılır; anlamlı her adımdan
-  sonra commit ve push.
-- Merge, force-push, CI ayarı değişikliği ve büyük mimari kararlar için
-  önce kullanıcıya sorulur. PR'ları kullanıcı merge eder.
-- API anahtarı veya token asla repoya yazılmaz (`.env` gitignored).
-- İşi yarıda bırakırken kalınan yer push edilir ve kısaca özetlenir.
