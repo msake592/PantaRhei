@@ -40,9 +40,44 @@ class Raster:
         x1, y1 = self.transform @ (cols, rows)
         return min(x0, x1), min(y0, y1), max(x0, x1), max(y0, y1)
 
+    def _fractional_rowcol(self, x, y) -> tuple[np.ndarray, np.ndarray]:
+        """RD koordinatlarının kesirli (satır, sütun) değeri; skaler ya da dizi."""
+        col, row = ~self.transform @ (np.asarray(x, dtype=float), np.asarray(y, dtype=float))
+        return np.asarray(row), np.asarray(col)
+
+    def contains(self, x, y):
+        """RD noktası(ları) raster penceresinin içinde mi? (bool ya da bool dizisi)
+
+        Pencere yarı açıktır: sol ve üst kenar içeride, sağ ve alt kenar dışarıda
+        (bir piksel kendi sol üst köşesini kapsar). `rowcol` ile aynı kuralı
+        kullanır; `x`, `y` skaler ya da aynı şekilli dizi olabilir. NaN koordinat
+        pencere dışı sayılır. Döngülerde try/except yerine bunu kullanın.
+
+        Işın izleme (M4) için kural: ışın raster kenarına ulaşıp `contains`
+        False döndürdüğünde durur ve engelsiz (açık gökyüzü) sayılır. Pencere dışı
+        için veri yoktur; bu varsayım yalnızca konum etrafında yeterli tampon
+        (en az ~200-300 m; 30 m bina, 10° güneş yüksekliğinde ~170 m gölge atar)
+        varsa güvenlidir. Bkz. K-014.
+        """
+        row, col = self._fractional_rowcol(x, y)
+        rows, cols = self.values.shape
+        inside = (np.floor(row) >= 0) & (np.floor(row) < rows) & (np.floor(col) >= 0) & (np.floor(col) < cols)
+        return bool(inside) if inside.ndim == 0 else inside
+
     def rowcol(self, x: float, y: float) -> tuple[int, int]:
-        """RD koordinatının düştüğü pikselin (satır, sütun) indisi."""
-        col, row = ~self.transform @ (x, y)
+        """RD koordinatının düştüğü pikselin (satır, sütun) indisi.
+
+        Nokta pencere dışındaysa `ValueError` fırlatır (sessizce yanlış piksel
+        döndürmez; negatif indis numpy'da sondan sayılırdı). Önce `contains` ile
+        denetlenebilir.
+        """
+        if not self.contains(x, y):
+            x_min, y_min, x_max, y_max = self.bounds
+            raise ValueError(
+                f"({x}, {y}) raster penceresinin dışında; sınırlar: "
+                f"x [{x_min}, {x_max}), y ({y_min}, {y_max}]"
+            )
+        row, col = self._fractional_rowcol(x, y)
         return int(np.floor(row)), int(np.floor(col))
 
     def xy(self, row: int, col: int) -> tuple[float, float]:
