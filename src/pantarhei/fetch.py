@@ -1,7 +1,7 @@
 """Pilot bölgenin ham verisini tek komutla indirir ve özetler.
 
 Kullanım:
-    python -m pantarhei.fetch [--out data/raw] [--half-size 100]
+    python -m pantarhei.fetch [--out data/raw] [--half-size 300]
 
 İndirilenler (dosya zaten varsa yeniden indirilmez):
 - PVGIS TMY, iki aday konumun orta noktası için, usehorizon=0 ve 1
@@ -28,7 +28,10 @@ def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--out", type=Path, default=Path("data/raw"))
     parser.add_argument(
-        "--half-size", type=float, default=100.0, help="AHN penceresinin yarı kenarı, metre"
+        "--half-size",
+        type=float,
+        default=300.0,
+        help="AHN penceresinin yarı kenarı, metre (K-014: kenar açık gökyüzü sayıldığından ~200-300 m tampon gerekir)",
     )
     args = parser.parse_args(argv)
 
