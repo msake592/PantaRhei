@@ -78,6 +78,8 @@ src/pantarhei/
   reproduce_site_selection.py  Konum seçimi sayılarını yeniden üretir -> decisions/evidence/
   solar.py           Güneş yükseklik/azimut (NOAA/Meeus, UTC, derece; K-013)
   reproduce_solar_validation.py  Güneş konumu doğrulama sayıları -> decisions/evidence/
+  irradiance.py      Gölgesiz yüz ışınımı DNI·cosθ, W/m² (saat ortası; K-015)
+  reproduce_unshaded_irradiance.py  Gölgesiz yıllık yüz ışınımı -> decisions/evidence/
 tests/               pytest testleri (varsayılan olarak çevrimdışı)
 decisions/           README.md: tek, kısa karar kaydı (kesinleşmiş + açık sorular)
   evidence/          Karar tablosundaki sayıları üreten betiklerin deterministik çıktıları
@@ -86,7 +88,7 @@ reports/, research_notes/   Malzeme araştırması (kaynaklar, α değeri)
 data/                Ham veri; git dışı (gitignored)
 ```
 
-Sıradaki: yüzey ışınımı (M3), ardından gölge (M4).
+Sıradaki: gölge (M4), ardından yıllık birikim (M5).
 
 ## Kurulum, test, çalıştırma
 
@@ -99,6 +101,7 @@ pytest -m network                # (varsa) internet gerektiren testler
 python -m pantarhei.fetch        # PVGIS TMY + AHN (--half-size 300) indirir -> data/raw (ağ gerekir)
 python -m pantarhei.reproduce_site_selection   # konum seçimi sayıları -> decisions/evidence/
 python -m pantarhei.reproduce_solar_validation # güneş konumu doğrulaması -> decisions/evidence/ (pvlib gerekir)
+python -m pantarhei.reproduce_unshaded_irradiance # gölgesiz yüz ışınımı -> decisions/evidence/
 ```
 
 Ayrı bir build adımı yoktur (saf Python paketi); "build" doğrulaması

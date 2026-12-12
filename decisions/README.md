@@ -26,6 +26,7 @@ belgelerde geçtiği için korundu). Ayrıntıları git geçmişinde:
 | K-012 | Ham veri git dışında (`data/raw`); eksik veri NaN (asla 0); TMY zaman damgaları UTC ve olduğu gibi; `usehorizon=0` (bu konumda 0 ve 1 birebir aynı çıktı; yeniden doğrulandı, yıllık DNI 963,9 kWh/m²). |
 | K-013 | Güneş geometrisi: **NOAA (Meeus, sadeleştirilmiş)**, `pantarhei.solar`. Spencer (1971) kendi ölçütünü geçmedi (SPA'ya göre 0,51°; 20 m engelde gölge kenarı 21 m'ye kadar, h ≥ 5° saatlerin %21'inde > 1 m; yıllık yüz farkı ≤ 0,5 kWh/m²); NOAA en fazla 0,33 m (0,008°/0,013°). Kabul: 20 m engelin gölge kenarı ≤ 1 m kayar; pvlib `nrel_numpy`, geometrik yükseklik, h ≥ 5°, 8760 TMY saati. Her saat **kendi kaynak yılında** değerlendirilir (sabit yıl: gölgede 6–8 m, yıllıkta ≤ 0,5 kWh/m² fark). Eski pvlib bulguları (h < 5° payları, doğu/batı kWh/m²) birebir yeniden üretildi. Kanıt: `python -m pantarhei.reproduce_solar_validation` → `decisions/evidence/solar_validation.json`. Alternatifler: Spencer + gevşek ölçüt; üretimde pvlib SPA (bağımsız referans kalmaz). **Senin seçimin:** NOAA ve kaynak yıl. |
 | K-014 | Raster kenarı: `Raster.rowcol` pencere dışında hata verir (`contains` ile önceden denetlenir); ışın izleme kenara varan ışını engelsiz (açık gökyüzü) sayar. Bu yalnızca ~200–300 m tampon varsa güvenlidir. Kanıt: 100 m pencere açık konumda ~120 m uzaktaki güney-güneydoğu engelini (≈10°) kaçırıyordu; `fetch` varsayılanı artık 300 m. **Senin seçimin:** hem hata hem kenar kuralı. |
+| K-015 | TMY zamanlaması ve gölgesiz yüz ışınımı (M3): her TMY saati **saat ortasında (+30 dk) tek anda** değerlendirilir; yüz ışınımı E = DNI · max(cos θ, 0), cos θ vektör yöntemiyle (n · s); h ≤ 0 ise bütün yüzler 0 (alt yüz dahil). Saat ortasında Güneş ufkun altındayken DNI > 0 olan 8 saat (0,41 kWh/m², yıllık DNI'nin %0,04'ü) atılır ve raporlanır; eksik veri olmadığı için NaN yapılmaz. Alternatif: saat içi 12 alt örnekle cos θ ortalaması; yıllık yüz farkı ≤ %0,8 (batı 288,7 / 286,3 kWh/m²), ama M4'te ışın izleme maliyeti 12 kat. Doğrulama: analitik testler + 8760 saatte `pvlib.irradiance.beam_component` (bağımsız eğim/azimut formülü, fark ≤ 1e-9 W/m²). Kanıt: `python -m pantarhei.reproduce_unshaded_irradiance` → `decisions/evidence/unshaded_irradiance.json`. **Senin seçimin:** saat ortası tek an; analitik + pvlib. |
 
 > Bu tablodaki kararlar eski kayıtlardan özetlendi ve uygulandı; eski
 > kayıtların cevaplarının büyük kısmı Claude tarafından yazılmıştı. Bir
@@ -34,13 +35,6 @@ belgelerde geçtiği için korundu). Ayrıntıları git geçmişinde:
 
 ## Açık kritik sorular
 
-- **TMY saatlik değeri için Güneş hangi anda hesaplanacak?** (M5)
-  Seçenekler: saatin damga anı, damga + `irradiance_time_offset`,
-  saat ortası (+30 dk). Etki: üst ve güney yüzü etkilenmez, ama doğu/batı
-  sıralaması tersine dönebilir (doğu 299 / batı 251 kWh/m² damga anında;
-  256 / 289 +30 dk'da; M2'de SPA ile doğrulandı: 299,0 / 251,1 ve 255,8 /
-  288,7). Senin ön seçimin saat ortası (saatlik ortalama); M5 başlarken
-  kayda geçecek.
 - **Gölge hesabında kırılma** (M4): K-013 geometrik yükseklik kullanır;
   kırılma h = 5°'te ~0,16° (20 m engelde gölge kenarında ~4 m), yani
   ölçütten büyük. Gerçek gölge görünür Güneş'e göre düşer.

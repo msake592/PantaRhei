@@ -55,16 +55,21 @@ işaretleniyor; testler geçiyor.
 **Bitti:** h ≥ 5° olan her saatte gölge kayması ≤ 1 m; gündönümleri,
 ekinokslar ve sabah/akşam saatleri dahil.
 
-## M3 – Yüzey ışınımı, gölgesiz ⬜
+## M3 – Yüzey ışınımı, gölgesiz ✅
 
-- [ ] Her yüzün dış normali; DNI·cosθ (W/m²), cosθ < 0 ise 0
-- [ ] Analitik testler: dik yüzey → DNI, yatay → DNI·sin(h), sırtı
+- [x] Her yüzün dış normali; DNI·cosθ (W/m²), cosθ < 0 ise 0
+      (`irradiance.py`)
+- [x] Analitik testler: dik yüzey → DNI, yatay → DNI·sin(h), sırtı
       dönük → 0; Güneş ufkun altındayken (h ≤ 0) her yüz → 0 (alt yüzde
       cosθ > 0 çıkar, kırpma bunu yakalamaz)
-- [ ] İsteğe bağlı: vektör yöntemi (n·s) ile klasik eğim/azimut formülü
-      aynı cosθ'yı veriyor
+- [x] Vektör yöntemi (n·s) ile klasik eğim/azimut formülü aynı cosθ'yı
+      veriyor
+- [x] TMY zamanlaması: saat ortası, tek an (K-015)
+- [x] pvlib `beam_component` ile 8760 saatte karşılaştırma (K-015)
 
 **Bitti:** analitik testler geçiyor; birimler her çıktıda yazılı.
+Gölgesiz yıllık değerler (kWh/m²): üst 481,7, güney 432,5, batı 288,7,
+doğu 255,9, kuzey 22,8 (`decisions/evidence/unshaded_irradiance.json`).
 
 ## M4 – Gölge hesabı (ışın izleme) ⬜
 
@@ -81,13 +86,8 @@ gerçekten çıkıyor.
 
 ## M5 – Yıllık birikim ⬜
 
-- [ ] Karar: TMY'deki saatlik değer için Güneş hangi anda hesaplanacak
-      (damga anı, + `irradiance_time_offset`, saat ortası); PVGIS
-      belgelerinden araştırılacak (M2'den ertelendi). Ön bulgu (pvlib,
-      gölgesiz): üst ve güney yüzü etkilenmiyor, ama doğu/batı sıralaması
-      tersine dönüyor (damga: doğu 299, batı 251 kWh/m²; +30 dk: doğu 256,
-      batı 289 kWh/m²); +30 dk'da Güneş ufkun altındayken 0,4 kWh/m² DNI
-      kalıyor
+- [x] Karar: TMY saatlik değeri için Güneş saat ortasında (K-015, M3'te
+      kesinleşti)
 - [ ] TMY'nin 8760 saatinde M2–M4; her yüz için yıllık kWh/m²
       (Güneş konumu iki konum için bir kez hesaplanır)
 - [ ] Soğurulan enerji (katsayı varsa) veya "hesaplanamadı"
