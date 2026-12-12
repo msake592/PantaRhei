@@ -22,6 +22,14 @@ dependencies = [
 dev = ["pytest", "pvlib"]
 # Görsel doğrulama (M4) ve sunum (M7) animasyonları; çekirdek bunu içe aktarmaz.
 viz = ["matplotlib"]
+# M6 çapraz doğrulama (K-020); çekirdek bunu içe aktarmaz. İkisi de GPL-3.0.
+# solweig: Rust + Python (UMEP-dev), tüm yıl. umep-solweig: UMEP'in resmi
+# Python kodu, eşdeğerlik kontrolü; PyPI sürümü (2026.0.1) GDAL >= 3.10 ve
+# torch istediği için git commit'ine sabitlenir.
+solweig = [
+    "solweig==0.1.0b106",
+    "umep-solweig @ git+https://github.com/UMEP-dev/umep-solweig@bc37351c733ab680f8a892fb396977f43fb7b4dd",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]
