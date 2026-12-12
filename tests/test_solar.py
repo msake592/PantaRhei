@@ -14,7 +14,7 @@ import pandas as pd
 import pytest
 
 from pantarhei.config import SITES
-from pantarhei.solar import shadow_tip_shift_m, solar_position, tmy_solar_position
+from pantarhei.solar import refraction_deg, shadow_tip_shift_m, solar_position, tmy_solar_position
 
 pvlib = pytest.importorskip("pvlib")
 
@@ -133,3 +133,33 @@ def test_tmy_file_if_present():
 
     tmy = pvgis.load_tmy(path)
     np.testing.assert_array_equal(tmy.data.index, tmy_like_index())
+
+
+# --- Kırılma (K-017) ---------------------------------------------------------
+
+def test_refraction_matches_spa_formula():
+    """NOAA parçalı formülü, SPA'nın (Bennett/Saemundsson tipi) bağımsız
+    formülüyle aynı standart atmosferde (1010 hPa, 10 °C) karşılaştırılır."""
+    from pvlib import spa
+
+    h = np.linspace(0.0, 89.0, 8901)
+    ref = spa.atmospheric_refraction_correction(1010.0, 10.0, h, 0.5667)
+    assert np.max(np.abs(refraction_deg(h) - ref)) < 0.003
+    up = h >= MIN_ELEVATION_DEG
+    shift = shadow_tip_shift_m(
+        h[up] + refraction_deg(h[up]), np.zeros(up.sum()), h[up] + ref[up], np.zeros(up.sum()), OBSTACLE_HEIGHT_M
+    )
+    assert shift.max() < 0.1  # iki formül arasındaki fark gölgede < 10 cm
+
+
+def test_refraction_known_values_and_continuity():
+    assert refraction_deg(0.0) == pytest.approx(1735.0 / 3600.0)
+    assert refraction_deg(5.0) == pytest.approx(0.16, abs=0.002)
+    assert refraction_deg(90.0) == 0.0
+    for edge in (-0.575, 5.0):
+        assert abs(refraction_deg(edge - 1e-9) - refraction_deg(edge + 1e-9)) < 0.0006
+    assert np.isnan(refraction_deg(np.nan))
+    # Kırılma her zaman Güneş'i yükseltir ve yükseklikle azalır (h ≥ 0).
+    h = np.linspace(0.0, 85.0, 1000)
+    r = refraction_deg(h)
+    assert (r > 0).all() and (np.diff(r) < 0).all()

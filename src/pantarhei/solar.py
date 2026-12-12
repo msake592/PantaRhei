@@ -6,8 +6,12 @@ günün kesirli anı ve yıl (artık yıllar dahil) doğrudan hesaba girer.
 
 Çıktılar:
 - `elevation_deg`: geometrik (kırılmasız) yükseklik, ufuktan yukarı, derece.
-  Atmosferik kırılma eklenmez (K-013). Ufuk altında negatif değer döner;
-  NaN'a ya da 0'a çevrilmez, gece/şafak kararı çağıranındır (M3).
+  Ufuk altında negatif değer döner; NaN'a ya da 0'a çevrilmez, gece/şafak
+  kararı çağıranındır (M3).
+- `apparent_elevation_deg`: görünür yükseklik = geometrik + atmosferik
+  kırılma (`refraction_deg`, NOAA hesaplayıcısının formülü, standart
+  atmosfer; K-017). Işın görünür Güneş yönünden gelir; gölge ve cos θ
+  bununla hesaplanır. K-013 doğruluk ölçütü geometrik yüksekliğe aittir.
 - `azimuth_deg`: kuzeyden saat yönünde, [0, 360) derece (90 = doğu).
 - `declination_deg`, `equation_of_time_min`: ara büyüklükler (test için).
 
@@ -40,16 +44,47 @@ class SolarPosition:
     declination_deg: np.ndarray
     equation_of_time_min: np.ndarray
 
+    @property
+    def apparent_elevation_deg(self) -> np.ndarray:
+        """Kırılma eklenmiş görünür yükseklik, derece (K-017)."""
+        h = np.asarray(self.elevation_deg, dtype=float)
+        return h + refraction_deg(h)
+
     def to_frame(self) -> pd.DataFrame:
         return pd.DataFrame(
             {
                 "elevation_deg": self.elevation_deg,
+                "apparent_elevation_deg": self.apparent_elevation_deg,
                 "azimuth_deg": self.azimuth_deg,
                 "declination_deg": self.declination_deg,
                 "equation_of_time_min": self.equation_of_time_min,
             },
             index=self.times_utc,
         )
+
+
+def refraction_deg(elevation_deg) -> np.ndarray:
+    """Atmosferik kırılma (derece), geometrik yüksekliğin fonksiyonu.
+
+    NOAA güneş hesaplayıcısının parçalı formülü (yay saniyesi, standart
+    atmosfer: ~1010 hPa, 10 °C; yerel basınç/sıcaklık ölçeklemesi yok):
+      85° < h        : 0
+      5° < h ≤ 85°   : 58,1/tan h − 0,07/tan³ h + 0,000086/tan⁵ h
+      −0,575° < h ≤ 5°: 1735 + h(−518,2 + h(103,4 + h(−12,79 + 0,711 h)))
+      h ≤ −0,575°    : −20,772 / tan h
+    Parçalar sınırlarda ≤ 0,0005° sürekli. 5°'te ~0,16°, ufukta ~0,48°.
+    Ufka yakın kırılma gerçekte hava durumuna göre ±%10–20 değişir; bu
+    belirsizlik gölge kenarında h = 5°'te ~1 m'dir (K-017).
+    """
+    h = np.asarray(elevation_deg, dtype=float)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        te = np.tan(np.radians(h))
+        high = 58.1 / te - 0.07 / te**3 + 0.000086 / te**5
+        low = 1735.0 + h * (-518.2 + h * (103.4 + h * (-12.79 + h * 0.711)))
+        below = -20.772 / te
+    arcsec = np.where(h > 85.0, 0.0, np.where(h > 5.0, high, np.where(h > -0.575, low, below)))
+    arcsec = np.where(np.isnan(h), np.nan, arcsec)
+    return arcsec / 3600.0
 
 
 def _to_utc(times) -> pd.DatetimeIndex:

@@ -103,11 +103,22 @@ def test_face_normals_are_unit():
 
 def test_below_horizon_report_counts_dropped_energy():
     times = pd.date_range("2020-06-21", periods=3, freq="1h", tz="UTC")
-    sun = SolarPosition(times, np.array([-1.0, 0.0, 10.0]), np.zeros(3), np.zeros(3), np.zeros(3))
+    # Geometrik −1° ve −0,6°: kırılmayla da ufuk altı (görünür ≈ −0,60° ve −0,05°).
+    sun = SolarPosition(times, np.array([-1.0, -0.6, 10.0]), np.zeros(3), np.zeros(3), np.zeros(3))
     dni = pd.Series([50.0, 30.0, 400.0], index=times)
     assert below_horizon_dni_report(dni, sun) == {"hours": 2, "dropped_dni_kwh_m2": pytest.approx(0.08)}
     out = box_beam_w_m2(dni, sun)
     assert (out.iloc[:2] == 0.0).all().all()
+
+
+def test_refraction_lifts_sun_just_below_geometric_horizon():
+    # K-017: geometrik −0,3° iken görünür Güneş ~+0,23°; ışın gelir, üst yüz aydınlanır.
+    times = pd.date_range("2020-06-21", periods=1, freq="1h", tz="UTC")
+    sun = SolarPosition(times, np.array([-0.3]), np.zeros(1), np.zeros(1), np.zeros(1))
+    assert sun.apparent_elevation_deg[0] > 0.0
+    dni = pd.Series([100.0], index=times)
+    assert below_horizon_dni_report(dni, sun)["hours"] == 0
+    assert box_beam_w_m2(dni, sun)["ust_beam_w_m2"].iloc[0] > 0.0
 
 
 # --- Bağımsız referans: pvlib ------------------------------------------------
@@ -130,10 +141,10 @@ def test_matches_pvlib_beam_component_on_all_tmy_hours():
     dni = pd.Series(np.random.default_rng(1).uniform(0.0, 1000.0, len(index)), index=index)
     ours = box_beam_w_m2(dni, sun)
 
-    zenith = 90.0 - sun.elevation_deg
+    zenith = 90.0 - sun.apparent_elevation_deg  # K-017: görünür Güneş
     for f in BOX_FACES:
         ref = pvlib.irradiance.beam_component(
             f.tilt_deg, f.azimuth_deg, zenith, sun.azimuth_deg, dni.to_numpy()
         )
-        ref = np.where(sun.elevation_deg > 0.0, ref, 0.0)  # pvlib ufuk altını kırpmaz (alt yüz)
+        ref = np.where(sun.apparent_elevation_deg > 0.0, ref, 0.0)  # pvlib ufuk altını kırpmaz (alt yüz)
         np.testing.assert_allclose(ours[f"{f.key}_beam_w_m2"].to_numpy(), ref, rtol=0, atol=1e-9)
