@@ -82,6 +82,8 @@ src/pantarhei/
   reproduce_unshaded_irradiance.py  Gölgesiz yıllık yüz ışınımı -> decisions/evidence/
   shadow.py          Gölge: nokta ışını + Ratti–Richens harita gölgesi (K-016; görünür Güneş, K-017)
   reproduce_shadow.py  Gölge tutarlılığı, adım yakınsaması, konum güneşlenmesi -> decisions/evidence/
+  dose.py            Yıllık yüz dozu: 0,25 m ızgara, güneşli kesir, kWh/m² (K-018)
+  reproduce_annual_dose.py  İki konumun yıllık yüz dozları, yakınsama, PVGIS kontrolü -> decisions/evidence/
   viz.py             İsteğe bağlı ([viz], matplotlib) gölge animasyonu ve kutup diyagramı -> outputs/
 tests/               pytest testleri (varsayılan olarak çevrimdışı)
 decisions/           README.md: tek, kısa karar kaydı (kesinleşmiş + açık sorular)
@@ -91,7 +93,7 @@ reports/, research_notes/   Malzeme araştırması (kaynaklar, α değeri)
 data/                Ham veri; git dışı (gitignored)
 ```
 
-Sıradaki: yıllık birikim (M5): TMY'nin her saatinde kutu yüzleri için gölgeli doğrudan ışınım.
+Sıradaki: M6, SOLWEIG ile çapraz doğrulama (M5 yıllık yüz dozları `reproduce_annual_dose`).
 
 ## Kurulum, test, çalıştırma
 
@@ -106,6 +108,7 @@ python -m pantarhei.reproduce_site_selection   # konum seçimi sayıları -> dec
 python -m pantarhei.reproduce_solar_validation # güneş konumu doğrulaması -> decisions/evidence/ (pvlib gerekir)
 python -m pantarhei.reproduce_unshaded_irradiance # gölgesiz yüz ışınımı -> decisions/evidence/
 python -m pantarhei.reproduce_shadow             # gölge çekirdekleri doğrulaması -> decisions/evidence/ (~3 dk)
+python -m pantarhei.reproduce_annual_dose        # M5 yıllık yüz dozları -> decisions/evidence/ (~1,5 dk)
 pip install -e ".[viz]" && python -m pantarhei.viz synthetic|day|polar   # görsel doğrulama -> outputs/
 ```
 

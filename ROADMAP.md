@@ -98,14 +98,24 @@ pratikte aynı (~85 m, ~0,0008°), konumlar arası farkı gölge belirler
 piksellerinde tutarlı; kısmen gölgeli adayda gölge gerçekten çıkıyor ve
 animasyonda görülüyor.
 
-## M5 – Yıllık birikim ⬜
+## M5 – Yıllık birikim ✅
 
 - [x] Karar: TMY saatlik değeri için Güneş saat ortasında (K-015, M3'te
       kesinleşti)
-- [ ] TMY'nin 8760 saatinde M2–M4; her yüz için yıllık kWh/m²
-      (Güneş konumu iki konum için bir kez hesaplanır)
-- [ ] Soğurulan enerji (katsayı varsa) veya "hesaplanamadı"
-- [ ] Yatay yüzeyin yıllık toplamı PVGIS değeriyle kabaca karşılaştırıldı
+- [x] TMY'nin 8760 saatinde M2–M4; her yüz için yıllık kWh/m² (ve MJ/m²)
+      (`dose.py`); yüz 0,25 m ızgarada örneklenir, kısmi gölge güneşli
+      kesirle (K-018). Güneş konumu konum başına bir kez hesaplanır
+- [x] Soğurulan enerji: α = 0,80 (K-011, yaklaşık) ile α · doz
+- [x] Yatay yüzeyin yıllık toplamı PVGIS değeriyle karşılaştırıldı:
+      gölgesiz 482,3 kWh/m², PVGIS GHI − DHI 482,9 kWh/m² (−%0,12)
+- [x] Uzun vadeli doz: N yıl = N × tipik yıl (TMY); yıllar arası oynama
+      raporlanmaz (K-019)
+
+Sonuç (gölgeli, kWh/m²; açık / kısmen gölgeli): üst 476,5 / 433,9,
+güney 425,5 / 368,9, batı 270,4 / 129,0, doğu 219,8 / 220,9, kuzey
+11,2 / 5,5. Kutunun toplamı (11 m² dış yüz) 2999 / 2516 kWh/yıl:
+kısmen gölgeli konum %16,1 daha az doğrudan ışınım alır. Kanıt:
+`decisions/evidence/annual_dose.json`.
 
 **Bitti:** iki konumun her yüzü için değerler üretiliyor; eksik saatler
 raporlanıyor.
