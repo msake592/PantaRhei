@@ -6,34 +6,34 @@
    "subsample_minus_midpoint_pct": null
   },
   "bati": {
-   "midpoint_kwh_m2": 288.7,
-   "subsample12_kwh_m2": 286.3,
-   "subsample_minus_midpoint_pct": -0.82
+   "midpoint_kwh_m2": 289.0,
+   "subsample12_kwh_m2": 287.3,
+   "subsample_minus_midpoint_pct": -0.56
   },
   "dogu": {
-   "midpoint_kwh_m2": 255.9,
+   "midpoint_kwh_m2": 255.8,
    "subsample12_kwh_m2": 256.4,
    "subsample_minus_midpoint_pct": 0.23
   },
   "guney": {
-   "midpoint_kwh_m2": 432.5,
-   "subsample12_kwh_m2": 431.2,
-   "subsample_minus_midpoint_pct": -0.29
+   "midpoint_kwh_m2": 432.4,
+   "subsample12_kwh_m2": 431.3,
+   "subsample_minus_midpoint_pct": -0.26
   },
   "kuzey": {
-   "midpoint_kwh_m2": 22.8,
-   "subsample12_kwh_m2": 22.9,
-   "subsample_minus_midpoint_pct": 0.16
+   "midpoint_kwh_m2": 22.9,
+   "subsample12_kwh_m2": 23.2,
+   "subsample_minus_midpoint_pct": 1.33
   },
   "ust": {
-   "midpoint_kwh_m2": 481.7,
-   "subsample12_kwh_m2": 480.7,
+   "midpoint_kwh_m2": 482.3,
+   "subsample12_kwh_m2": 481.3,
    "subsample_minus_midpoint_pct": -0.21
   }
  },
  "below_horizon_at_midpoint": {
-  "dropped_dni_kwh_m2": 0.41,
-  "hours": 8
+  "dropped_dni_kwh_m2": 0.07,
+  "hours": 1
  },
  "input": {
   "annual_dni_kwh_m2": 963.9,

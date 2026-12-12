@@ -92,7 +92,7 @@ pratikte aynı (~85 m, ~0,0008°), konumlar arası farkı gölge belirler
       h ≥ 5°) + güneş yolu/ufuk kutup diyagramı; harita yalnızca tamponun
       yettiği iç bölgede (K-014). Video/GIF git dışı (`outputs/`); kare
       başına gölge sonuçları `decisions/evidence/` altında JSON
-- [ ] Kırılma sorusunun kapatılması (açık kritik soru)
+- [x] Kırılma: görünür Güneş yüksekliği, NOAA formülü (K-017)
 
 **Bitti:** analitik gölge testi iki çekirdekte geçiyor; iki çekirdek konum
 piksellerinde tutarlı; kısmen gölgeli adayda gölge gerçekten çıkıyor ve

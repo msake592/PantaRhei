@@ -5,8 +5,9 @@ yüzeyin dış normali ile Güneş yönü arasındaki geliş açısıdır. Difü
 payı MVP dışıdır (K-003).
 
 Koordinat sistemi (yerel, ENU): x = doğu, y = kuzey, z = yukarı. Güneş
-azimutu kuzeyden saat yönünde (`pantarhei.solar`), yükseklik geometrik
-(kırılmasız) derecedir.
+azimutu kuzeyden saat yönünde (`pantarhei.solar`). TMY/SolarPosition
+yolunda yükseklik **görünür** (kırılmalı) yüksekliktir (K-017); düşük düzey
+fonksiyonlar verilen yüksekliği olduğu gibi kullanır.
 
 Uç durumlar:
 - cos θ < 0 (yüz Güneş'e sırtını dönmüş) → 0.
@@ -94,7 +95,7 @@ def box_beam_w_m2(dni_w_m2: pd.Series, sun: SolarPosition, faces: tuple[Face, ..
     return pd.DataFrame(
         {
             f"{f.key}_beam_w_m2": beam_on_surface_w_m2(
-                dni_w_m2.to_numpy(), f.normal_enu, sun.elevation_deg, sun.azimuth_deg
+                dni_w_m2.to_numpy(), f.normal_enu, sun.apparent_elevation_deg, sun.azimuth_deg
             )
             for f in faces
         },
@@ -111,8 +112,8 @@ def tmy_box_beam_w_m2(
 
 
 def below_horizon_dni_report(dni_w_m2: pd.Series, sun: SolarPosition) -> dict[str, float]:
-    """Güneş ufkun altındayken (h ≤ 0) DNI > 0 olan saatler: sayı ve atılan enerji (kWh/m², 1 saatlik adım)."""
-    mask = (sun.elevation_deg <= 0.0) & (dni_w_m2.to_numpy() > 0.0)
+    """Görünür Güneş ufkun altındayken (h ≤ 0) DNI > 0 olan saatler: sayı ve atılan enerji (kWh/m², 1 saatlik adım)."""
+    mask = (sun.apparent_elevation_deg <= 0.0) & (dni_w_m2.to_numpy() > 0.0)
     return {
         "hours": int(mask.sum()),
         "dropped_dni_kwh_m2": float(dni_w_m2.to_numpy()[mask].sum() / 1000.0),
