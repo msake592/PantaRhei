@@ -25,7 +25,7 @@ SITE = SITES["acik"]
 OBSTACLE_HEIGHT_M = 20.0  # K-013
 MAX_SHIFT_M = 1.0  # K-013
 MIN_ELEVATION_DEG = 5.0  # K-013: test h ≥ 5° saatlerde
-MIDPOINT_MIN = 30.0  # M5: saat ortası (kullanıcı seçimi)
+MIDPOINT_MIN = 30.0  # K-015: saat ortası
 
 
 def tmy_like_index() -> pd.DatetimeIndex:

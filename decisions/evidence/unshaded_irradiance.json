@@ -1,0 +1,47 @@
+{
+ "annual_unshaded_beam_by_face": {
+  "alt": {
+   "midpoint_kwh_m2": 0.0,
+   "subsample12_kwh_m2": 0.0,
+   "subsample_minus_midpoint_pct": null
+  },
+  "bati": {
+   "midpoint_kwh_m2": 288.7,
+   "subsample12_kwh_m2": 286.3,
+   "subsample_minus_midpoint_pct": -0.82
+  },
+  "dogu": {
+   "midpoint_kwh_m2": 255.9,
+   "subsample12_kwh_m2": 256.4,
+   "subsample_minus_midpoint_pct": 0.23
+  },
+  "guney": {
+   "midpoint_kwh_m2": 432.5,
+   "subsample12_kwh_m2": 431.2,
+   "subsample_minus_midpoint_pct": -0.29
+  },
+  "kuzey": {
+   "midpoint_kwh_m2": 22.8,
+   "subsample12_kwh_m2": 22.9,
+   "subsample_minus_midpoint_pct": 0.16
+  },
+  "ust": {
+   "midpoint_kwh_m2": 481.7,
+   "subsample12_kwh_m2": 480.7,
+   "subsample_minus_midpoint_pct": -0.21
+  }
+ },
+ "below_horizon_at_midpoint": {
+  "dropped_dni_kwh_m2": 0.41,
+  "hours": 8
+ },
+ "input": {
+  "annual_dni_kwh_m2": 963.9,
+  "hours": 8760,
+  "lat_deg": 52.0947398,
+  "lon_deg": 5.0600915,
+  "missing_dni_hours": 0,
+  "tmy_file": "pvgis_tmy_usehorizon0.json",
+  "tmy_sha256": "73d5835573c5e7d20c3619a7876a87e2271420d47e488206ec481068d1880c8d"
+ }
+}
