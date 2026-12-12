@@ -1,0 +1,186 @@
+{
+ "algorithm_vs_spa": {
+  "noaa": {
+   "annual_face_diff_kwh_m2": {
+    "bati": 0.0,
+    "dogu": 0.0,
+    "guney": 0.0,
+    "kuzey": 0.0,
+    "ust": 0.1
+   },
+   "by_elevation_band_deg": {
+    "10-20": {
+     "hours": 1110,
+     "hours_over_1m": 0,
+     "max_shift_m": 0.08
+    },
+    "20-90": {
+     "hours": 2371,
+     "hours_over_1m": 0,
+     "max_shift_m": 0.02
+    },
+    "5-7": {
+     "hours": 194,
+     "hours_over_1m": 0,
+     "max_shift_m": 0.33
+    },
+    "7-10": {
+     "hours": 286,
+     "hours_over_1m": 0,
+     "max_shift_m": 0.16
+    }
+   },
+   "hours_h_ge_5": 3961,
+   "hours_over_1m": 0,
+   "max_abs_azimuth_diff_deg": 0.0129,
+   "max_abs_elevation_diff_deg": 0.008,
+   "max_shadow_shift_m": 0.33,
+   "p99_shadow_shift_m": 0.2
+  },
+  "spencer_1971": {
+   "annual_face_diff_kwh_m2": {
+    "bati": 0.1,
+    "dogu": 0.0,
+    "guney": -0.3,
+    "kuzey": 0.1,
+    "ust": 0.5
+   },
+   "by_elevation_band_deg": {
+    "10-20": {
+     "hours": 1110,
+     "hours_over_1m": 396,
+     "max_shift_m": 5.28
+    },
+    "20-90": {
+     "hours": 2371,
+     "hours_over_1m": 75,
+     "max_shift_m": 1.43
+    },
+    "5-7": {
+     "hours": 194,
+     "hours_over_1m": 162,
+     "max_shift_m": 21.09
+    },
+    "7-10": {
+     "hours": 286,
+     "hours_over_1m": 203,
+     "max_shift_m": 10.82
+    }
+   },
+   "hours_h_ge_5": 3961,
+   "hours_over_1m": 836,
+   "max_abs_azimuth_diff_deg": 0.5155,
+   "max_abs_elevation_diff_deg": 0.5138,
+   "max_shadow_shift_m": 21.09,
+   "p99_shadow_shift_m": 9.77
+  }
+ },
+ "fixed_year_vs_source_year": {
+  "2001": {
+   "annual_face_diff_kwh_m2": {
+    "bati": 0.1,
+    "dogu": 0.1,
+    "guney": 0.3,
+    "kuzey": 0.0,
+    "ust": -0.1
+   },
+   "hours_over_1m": 282,
+   "max_abs_elevation_diff_deg": 0.186,
+   "max_shadow_shift_m": 7.11
+  },
+  "2020": {
+   "annual_face_diff_kwh_m2": {
+    "bati": -0.2,
+    "dogu": 0.1,
+    "guney": 0.4,
+    "kuzey": -0.1,
+    "ust": -0.4
+   },
+   "hours_over_1m": 225,
+   "max_abs_elevation_diff_deg": 0.268,
+   "max_shadow_shift_m": 8.49
+  },
+  "2026": {
+   "annual_face_diff_kwh_m2": {
+    "bati": 0.1,
+    "dogu": 0.1,
+    "guney": 0.3,
+    "kuzey": 0.0,
+    "ust": -0.2
+   },
+   "hours_over_1m": 312,
+   "max_abs_elevation_diff_deg": 0.167,
+   "max_shadow_shift_m": 6.21
+  }
+ },
+ "inputs": {
+  "evaluation_time": "her saatin kendi kaynak yılı; saat ortası (+30 dk) aksi belirtilmedikçe",
+  "latitude_deg": 52.0943714,
+  "longitude_deg": 5.0602763,
+  "min_elevation_deg": 5.0,
+  "obstacle_height_m": 20.0,
+  "reference": "pvlib NREL SPA (nrel_numpy), geometrik yükseklik",
+  "tmy": "pvgis_tmy_usehorizon0.json",
+  "tmy_sha256": "51e7aa7c519a15f3fc9c403dd091157804ef1f891c56f754c4edba3c85588646"
+ },
+ "unshaded_faces_spa": {
+  "plus_30_min": {
+   "bati": {
+    "annual_kwh_m2": 288.7,
+    "share_h_lt_10_pct": 15.8,
+    "share_h_lt_5_pct": 6.5
+   },
+   "dogu": {
+    "annual_kwh_m2": 255.8,
+    "share_h_lt_10_pct": 6.2,
+    "share_h_lt_5_pct": 0.3
+   },
+   "guney": {
+    "annual_kwh_m2": 432.5,
+    "share_h_lt_10_pct": 5.1,
+    "share_h_lt_5_pct": 1.1
+   },
+   "kuzey": {
+    "annual_kwh_m2": 22.8,
+    "share_h_lt_10_pct": 41.5,
+    "share_h_lt_5_pct": 18.3
+   },
+   "ust": {
+    "annual_kwh_m2": 481.6,
+    "share_h_lt_10_pct": 1.6,
+    "share_h_lt_5_pct": 0.2
+   }
+  },
+  "plus_30_min_dni_below_horizon": {
+   "dni_kwh_m2": 0.41,
+   "hours": 8
+  },
+  "timestamp": {
+   "bati": {
+    "annual_kwh_m2": 251.1,
+    "share_h_lt_10_pct": 9.9,
+    "share_h_lt_5_pct": 1.0
+   },
+   "dogu": {
+    "annual_kwh_m2": 299.0,
+    "share_h_lt_10_pct": 12.8,
+    "share_h_lt_5_pct": 4.3
+   },
+   "guney": {
+    "annual_kwh_m2": 430.5,
+    "share_h_lt_10_pct": 5.9,
+    "share_h_lt_5_pct": 1.1
+   },
+   "kuzey": {
+    "annual_kwh_m2": 21.6,
+    "share_h_lt_10_pct": 38.9,
+    "share_h_lt_5_pct": 15.2
+   },
+   "ust": {
+    "annual_kwh_m2": 481.1,
+    "share_h_lt_10_pct": 1.9,
+    "share_h_lt_5_pct": 0.2
+   }
+  }
+ }
+}

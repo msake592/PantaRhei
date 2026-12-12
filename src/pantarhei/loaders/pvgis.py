@@ -5,8 +5,8 @@ Eksik değerler NaN olarak kalır; asla 0'a çevrilmez.
 
 Zaman damgaları UTC'dir. TMY'de her ay farklı bir yıldan seçildiği için
 (ör. Ocak 2019, Şubat 2005) indeks yıllar arasında atlar; sıralama ay,
-gün ve saate göredir. Güneş konumu hesabında hangi yılın kullanılacağı
-M2'nin kararıdır, burada değiştirilmez.
+gün ve saate göredir. Güneş konumu her saatin kendi kaynak yılında
+hesaplanır (K-013); damgalar burada değiştirilmez.
 """
 from __future__ import annotations
 

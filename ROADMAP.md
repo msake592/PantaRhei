@@ -38,16 +38,19 @@ soğurulan enerji "hesaplanamadı" olarak işaretlenir.
 **Bitti:** tek komutla TMY ve DSM yükleniyor; eksik veri "eksik" olarak
 işaretleniyor; testler geçiyor.
 
-## M2 – Güneş geometrisi 🟨
+## M2 – Güneş geometrisi ✅
 
-- [x] Algoritma: Spencer (1971), Duffie & Beckman denklemleri (K-013)
+- [x] Algoritma: NOAA (Meeus, sadeleştirilmiş); Spencer (1971) ölçütü geçmedi (K-013)
+- [x] Her TMY saati kendi kaynak yılında değerlendirilir (K-013)
 - [x] Kabul ölçütü (K-013): 20 m'lik engelin gölge kenarı ≤ 1 m kayar.
       Açı farkları derece olarak raporlanır, karar metre üzerinden
       verilir (yükseklik ve azimut kayması birleşik); geometrik yükseklik
       (kırılmasız); test h ≥ 5° saatlerde
-- [ ] Güneş yükseklik ve azimut açısı (`solar.py`)
-- [ ] pvlib (NREL SPA) ile TMY'nin tüm saatlerinde karşılaştırma
-      (`test_solar.py`)
+- [x] Güneş yükseklik ve azimut açısı (`solar.py`)
+- [x] pvlib (NREL SPA) ile TMY'nin tüm saatlerinde karşılaştırma
+      (`test_solar.py`): en büyük gölge kayması 0,33 m
+- [x] Eski pvlib bulguları yeniden üretildi
+      (`reproduce_solar_validation`)
 
 **Bitti:** h ≥ 5° olan her saatte gölge kayması ≤ 1 m; gündönümleri,
 ekinokslar ve sabah/akşam saatleri dahil.
