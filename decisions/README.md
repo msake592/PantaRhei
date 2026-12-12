@@ -25,6 +25,7 @@ belgelerde geçtiği için korundu). Ayrıntıları git geçmişinde:
 | K-011 | Malzeme: yeşil PE; α ≈ 0,80 (tek patent numunesi, US 2011/0151163 A1; opaklık belgelenmemiş, pigment NIR yansıtıcı). Kaynak notu: `reports/Renkli polietilen güneş soğurması.md`. |
 | K-012 | Ham veri git dışında (`data/raw`); eksik veri NaN (asla 0); TMY zaman damgaları UTC ve olduğu gibi; `usehorizon=0` (bu konumda 0 ve 1 birebir aynı çıktı). |
 | K-013 | Güneş geometrisi: Spencer (1971), Duffie & Beckman. Kabul ölçütü açıyla değil gölge kaymasıyla: 20 m'lik engelin gölge kenarı ≤ 1 m kayar; pvlib `nrel_numpy` ile karşılaştırma, geometrik yükseklik, h ≥ 5° saatlerde. |
+| K-014 | Raster kenarı: `Raster.rowcol` pencere dışında hata verir (`contains` ile önceden denetlenir); ışın izleme kenara varan ışını engelsiz (açık gökyüzü) sayar. Bu yalnızca ~200–300 m tampon varsa güvenlidir. **Senin seçimin:** hem hata hem kenar kuralı. |
 
 > Bu tablodaki kararlar eski kayıtlardan özetlendi ve uygulandı; eski
 > kayıtların cevaplarının büyük kısmı Claude tarafından yazılmıştı. Bir
