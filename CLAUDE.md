@@ -76,6 +76,8 @@ src/pantarhei/
   loaders/ahn.py     AHN DSM/DTM (0,5 m, RD New) indirme ve okuma
   horizon.py         DSM üzerinde 360° ufuk açısı taraması (konum seçimi metriği)
   reproduce_site_selection.py  Konum seçimi sayılarını yeniden üretir -> decisions/evidence/
+  solar.py           Güneş yükseklik/azimut (NOAA/Meeus, UTC, derece; K-013)
+  reproduce_solar_validation.py  Güneş konumu doğrulama sayıları -> decisions/evidence/
 tests/               pytest testleri (varsayılan olarak çevrimdışı)
 decisions/           README.md: tek, kısa karar kaydı (kesinleşmiş + açık sorular)
   evidence/          Karar tablosundaki sayıları üreten betiklerin deterministik çıktıları
@@ -84,8 +86,7 @@ reports/, research_notes/   Malzeme araştırması (kaynaklar, α değeri)
 data/                Ham veri; git dışı (gitignored)
 ```
 
-Sıradaki: `solar.py` (M2), ardından yüzey ışınımı ve
-gölge modülleri.
+Sıradaki: yüzey ışınımı (M3), ardından gölge (M4).
 
 ## Kurulum, test, çalıştırma
 
@@ -97,6 +98,7 @@ pytest                           # çevrimdışı testler (-m 'not network' vars
 pytest -m network                # (varsa) internet gerektiren testler
 python -m pantarhei.fetch        # PVGIS TMY + AHN (--half-size 300) indirir -> data/raw (ağ gerekir)
 python -m pantarhei.reproduce_site_selection   # konum seçimi sayıları -> decisions/evidence/
+python -m pantarhei.reproduce_solar_validation # güneş konumu doğrulaması -> decisions/evidence/ (pvlib gerekir)
 ```
 
 Ayrı bir build adımı yoktur (saf Python paketi); "build" doğrulaması
