@@ -88,7 +88,7 @@ reports/, research_notes/   Malzeme araştırması (kaynaklar, α değeri)
 data/                Ham veri; git dışı (gitignored)
 ```
 
-Sıradaki: gölge (M4), ardından yıllık birikim (M5).
+Sıradaki: gölge (M4; iki çekirdek + görsel doğrulama animasyonu, K-016), ardından yıllık birikim (M5).
 
 ## Kurulum, test, çalıştırma
 
