@@ -171,3 +171,15 @@ def test_kernels_agree_on_random_city():
             shaded += int(maps[k][r, c])
     assert shaded > 0  # sahnede gerçekten gölge var
     assert mismatches == 0
+
+
+def test_core_does_not_import_viz():
+    """K-016: çekirdek viz'e (matplotlib) bağlı değildir."""
+    import subprocess
+    import sys
+
+    code = (
+        "import sys, pantarhei.shadow, pantarhei.irradiance, pantarhei.reproduce_shadow; "
+        "sys.exit(int('matplotlib' in sys.modules or 'pantarhei.viz' in sys.modules))"
+    )
+    assert subprocess.run([sys.executable, "-c", code]).returncode == 0

@@ -71,7 +71,7 @@ ekinokslar ve sabah/akşam saatleri dahil.
 Gölgesiz yıllık değerler (kWh/m²): üst 481,7, güney 432,5, batı 288,7,
 doğu 255,9, kuzey 22,8 (`decisions/evidence/unshaded_irradiance.json`).
 
-## M4 – Gölge hesabı (ışın izleme) ⬜
+## M4 – Gölge hesabı (ışın izleme) ✅
 
 Sonucu üreten çekirdek adım, doğrulama değil: iki konumda Güneş konumu
 pratikte aynı (~85 m, ~0,0008°), konumlar arası farkı gölge belirler
@@ -79,15 +79,15 @@ pratikte aynı (~85 m, ~0,0008°), konumlar arası farkı gölge belirler
 
 İki bağımsız gölge çekirdeği ve görsel doğrulama animasyonu (K-016).
 
-- [ ] Nokta ışını (`shadow.py`): yüzeyden güneşe ışın atıp DSM'e çarpma
+- [x] Nokta ışını (`shadow.py`): yüzeyden güneşe ışın atıp DSM'e çarpma
       kontrolü; gölgedeyse doğrudan ışınım 0. Yüz bazlı sonuç bundan gelir
-- [ ] Harita gölgesi (`shadow.py`, Ratti–Richens kaydır-ve-karşılaştır):
+- [x] Harita gölgesi (`shadow.py`, Ratti–Richens kaydır-ve-karşılaştır):
       bütün raster için gölge maskesi; animasyon ve tutarlılık testi için
-- [ ] Analitik test (sentetik DSM, düz zemin + H yüksekliğinde kule):
+- [x] Analitik test (sentetik DSM, düz zemin + H yüksekliğinde kule):
       gölge boyu H / tan(h), yönü azimut + 180°; iki çekirdek için de
-- [ ] Tutarlılık testi: konum piksellerinde iki çekirdek her karede aynı
+- [x] Tutarlılık testi: konum piksellerinde iki çekirdek her karede aynı
       gölge/güneş sonucunu verir (uyuşmazlıklar sayılır ve raporlanır)
-- [ ] Görsel doğrulama (`viz.py`, isteğe bağlı `[viz]` eki, matplotlib):
+- [x] Görsel doğrulama (`viz.py`, isteğe bağlı `[viz]` eki, matplotlib):
       sentetik sahne ve bir günün gölge animasyonu (10–15 dk adım,
       h ≥ 5°) + güneş yolu/ufuk kutup diyagramı; harita yalnızca tamponun
       yettiği iç bölgede (K-014). Video/GIF git dışı (`outputs/`); kare

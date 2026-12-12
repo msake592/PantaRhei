@@ -80,6 +80,9 @@ src/pantarhei/
   reproduce_solar_validation.py  Güneş konumu doğrulama sayıları -> decisions/evidence/
   irradiance.py      Gölgesiz yüz ışınımı DNI·cosθ, W/m² (saat ortası; K-015)
   reproduce_unshaded_irradiance.py  Gölgesiz yıllık yüz ışınımı -> decisions/evidence/
+  shadow.py          Gölge: nokta ışını + Ratti–Richens harita gölgesi (K-016; görünür Güneş, K-017)
+  reproduce_shadow.py  Gölge tutarlılığı, adım yakınsaması, konum güneşlenmesi -> decisions/evidence/
+  viz.py             İsteğe bağlı ([viz], matplotlib) gölge animasyonu ve kutup diyagramı -> outputs/
 tests/               pytest testleri (varsayılan olarak çevrimdışı)
 decisions/           README.md: tek, kısa karar kaydı (kesinleşmiş + açık sorular)
   evidence/          Karar tablosundaki sayıları üreten betiklerin deterministik çıktıları
@@ -88,7 +91,7 @@ reports/, research_notes/   Malzeme araştırması (kaynaklar, α değeri)
 data/                Ham veri; git dışı (gitignored)
 ```
 
-Sıradaki: gölge (M4; iki çekirdek + görsel doğrulama animasyonu, K-016), ardından yıllık birikim (M5).
+Sıradaki: yıllık birikim (M5): TMY'nin her saatinde kutu yüzleri için gölgeli doğrudan ışınım.
 
 ## Kurulum, test, çalıştırma
 
@@ -102,6 +105,8 @@ python -m pantarhei.fetch        # PVGIS TMY + AHN (--half-size 300) indirir -> 
 python -m pantarhei.reproduce_site_selection   # konum seçimi sayıları -> decisions/evidence/
 python -m pantarhei.reproduce_solar_validation # güneş konumu doğrulaması -> decisions/evidence/ (pvlib gerekir)
 python -m pantarhei.reproduce_unshaded_irradiance # gölgesiz yüz ışınımı -> decisions/evidence/
+python -m pantarhei.reproduce_shadow             # gölge çekirdekleri doğrulaması -> decisions/evidence/ (~3 dk)
+pip install -e ".[viz]" && python -m pantarhei.viz synthetic|day|polar   # görsel doğrulama -> outputs/
 ```
 
 Ayrı bir build adımı yoktur (saf Python paketi); "build" doğrulaması

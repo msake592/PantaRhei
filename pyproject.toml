@@ -20,6 +20,8 @@ dependencies = [
 [project.optional-dependencies]
 # pvlib yalnızca testlerde bağımsız güneş konumu referansı (NREL SPA) olarak kullanılır.
 dev = ["pytest", "pvlib"]
+# Görsel doğrulama (M4) ve sunum (M7) animasyonları; çekirdek bunu içe aktarmaz.
+viz = ["matplotlib"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
