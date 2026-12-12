@@ -198,3 +198,11 @@ def absorbed_kwh_m2(incident_kwh_m2: float, absorptance: float | None) -> float 
     if not 0.0 <= absorptance <= 1.0:
         raise ValueError("Soğurma katsayısı [0, 1] aralığında olmalı")
     return absorptance * incident_kwh_m2
+
+
+def cumulative_kwh_m2(annual_kwh_m2: float, years: float) -> float:
+    """N yıllık doz = N · yıllık (K-019): TMY tek tipik yıldır, yıllar arası
+    oynama ve iklim eğilimi modellenmez; sonuç "tipik yıl × N" diye etiketlenir."""
+    if years < 0:
+        raise ValueError("years negatif olamaz")
+    return annual_kwh_m2 * years

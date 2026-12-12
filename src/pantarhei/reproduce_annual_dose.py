@@ -13,6 +13,7 @@ Hesaplananlar (PVGIS TMY, saat ortası K-015; görünür Güneş K-017; nokta
 - Ayrıklaştırma: yüz örnekleme aralığı (merkez, 0,5, 0,25, 0,125 m).
 - Zemine yakınlık: dikey yüzlerde en alt sıra noktalarının güneşli saatleri
   (DSM gürültüsüne duyarlılık göstergesi).
+- Uzun vade: N yıllık doz = N × tipik yıl (K-019), örnek olarak 10 yıl.
 - Doğrulama: gölgesiz değerler M3 kanıtıyla (`unshaded_irradiance.json`);
   gölgesiz yatay doz TMY'deki GHI − DHI toplamıyla (PVGIS'in kendi
   doğrudan yatay bileşeni; bağımsız Güneş konumu ve zamanlaması).
@@ -32,13 +33,14 @@ import numpy as np
 
 from pantarhei import fetch
 from pantarhei.config import MATERIAL, SITES
-from pantarhei.dose import BOX, MJ_PER_KWH, absorbed_kwh_m2, box_dose
+from pantarhei.dose import BOX, MJ_PER_KWH, absorbed_kwh_m2, box_dose, cumulative_kwh_m2
 from pantarhei.irradiance import BOX_FACES, TMY_OFFSET_MINUTES
 from pantarhei.loaders import pvgis
 from pantarhei.loaders.ahn import load_raster
 from pantarhei.solar import tmy_solar_position
 
 HALF_SIZE_M = 300.0
+EXAMPLE_YEARS = 10  # N yıllık doz örneği (K-019: TMY × N)
 SPACING_M = 0.25  # sonuç örnekleme aralığı
 CONVERGENCE_SPACINGS = (None, 0.5, 0.25, 0.125)  # None = yüz merkezi
 FACES = tuple(f for f in BOX_FACES if f.key != "alt")  # alt yüz zeminde, doz 0 (testte)
@@ -120,6 +122,7 @@ def site_block(raw: Path, key: str, tmy, timings: dict) -> dict:
             "shaded_kwh_per_year": _r(total),
             "unshaded_kwh_per_year": _r(total_unshaded),
             "area_weighted_shaded_kwh_m2": _r(total / area),
+            f"shaded_kwh_{EXAMPLE_YEARS}_years_typical": _r(cumulative_kwh_m2(total, EXAMPLE_YEARS), 0),
             "absorbed_kwh_per_year_approx": _r(absorbed_kwh_m2(total, MATERIAL.solar_absorptance))
             if MATERIAL.solar_absorptance is not None
             else None,
@@ -169,6 +172,7 @@ def compute(raw: Path, m3_evidence: Path) -> tuple[dict, dict]:
             "timing": "hour midpoint (K-015)",
             "elevation": "apparent (K-017)",
             "component": "direct beam only (K-004)",
+            "multi_year": "N years = N x typical year (TMY); interannual variability not reported (K-019)",
             "absorptance": MATERIAL.solar_absorptance,
             "absorptance_source": MATERIAL.source,
             "tmy_file": tmy_path.name,

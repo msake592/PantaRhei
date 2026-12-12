@@ -36,6 +36,7 @@
   "component": "direct beam only (K-004)",
   "elevation": "apparent (K-017)",
   "half_size_m": 300.0,
+  "multi_year": "N years = N x typical year (TMY); interannual variability not reported (K-019)",
   "ray_step_m": 0.25,
   "spacing_m": 0.25,
   "timing": "hour midpoint (K-015)",
@@ -49,6 +50,7 @@
     "absorbed_kwh_per_year_approx": 2398.9,
     "area_weighted_shaded_kwh_m2": 272.6,
     "exposed_area_m2": 11.0,
+    "shaded_kwh_10_years_typical": 29986.0,
     "shaded_kwh_per_year": 2998.6,
     "unshaded_kwh_per_year": 3147.6
    },
@@ -170,6 +172,7 @@
     "absorbed_kwh_per_year_approx": 2012.7,
     "area_weighted_shaded_kwh_m2": 228.7,
     "exposed_area_m2": 11.0,
+    "shaded_kwh_10_years_typical": 25158.0,
     "shaded_kwh_per_year": 2515.8,
     "unshaded_kwh_per_year": 3147.6
    },

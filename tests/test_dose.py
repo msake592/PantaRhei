@@ -113,3 +113,12 @@ def test_box_orientation_long_side_east_west():
     assert b.face_area_m2(FACES["guney"]) == pytest.approx(3.0)
     assert b.face_area_m2(FACES["dogu"]) == pytest.approx(1.5)
     assert b.face_area_m2(FACES["ust"]) == pytest.approx(2.0)
+
+
+def test_cumulative_is_linear_in_years():
+    from pantarhei.dose import cumulative_kwh_m2
+
+    assert cumulative_kwh_m2(476.5, 10) == pytest.approx(4765.0)
+    assert cumulative_kwh_m2(476.5, 0) == 0.0
+    with pytest.raises(ValueError):
+        cumulative_kwh_m2(476.5, -1)

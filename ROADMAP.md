@@ -98,7 +98,7 @@ pratikte aynı (~85 m, ~0,0008°), konumlar arası farkı gölge belirler
 piksellerinde tutarlı; kısmen gölgeli adayda gölge gerçekten çıkıyor ve
 animasyonda görülüyor.
 
-## M5 – Yıllık birikim 🟨
+## M5 – Yıllık birikim ✅
 
 - [x] Karar: TMY saatlik değeri için Güneş saat ortasında (K-015, M3'te
       kesinleşti)
@@ -108,7 +108,8 @@ animasyonda görülüyor.
 - [x] Soğurulan enerji: α = 0,80 (K-011, yaklaşık) ile α · doz
 - [x] Yatay yüzeyin yıllık toplamı PVGIS değeriyle karşılaştırıldı:
       gölgesiz 482,3 kWh/m², PVGIS GHI − DHI 482,9 kWh/m² (−%0,12)
-- [ ] Uzun vadeli (çok yıllık) dozun nasıl verileceği (açık soru)
+- [x] Uzun vadeli doz: N yıl = N × tipik yıl (TMY); yıllar arası oynama
+      raporlanmaz (K-019)
 
 Sonuç (gölgeli, kWh/m²; açık / kısmen gölgeli): üst 476,5 / 433,9,
 güney 425,5 / 368,9, batı 270,4 / 129,0, doğu 219,8 / 220,9, kuzey
