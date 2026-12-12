@@ -77,12 +77,26 @@ Sonucu üreten çekirdek adım, doğrulama değil: iki konumda Güneş konumu
 pratikte aynı (~85 m, ~0,0008°), konumlar arası farkı gölge belirler
 (K-013).
 
-- [ ] Yüzeyden güneşe ışın atıp DSM'e çarpma kontrolü; gölgedeyse
-      doğrudan ışınım 0
-- [ ] Analitik test: yüksekliği H olan engelin gölge boyu H / tan(h)
+İki bağımsız gölge çekirdeği ve görsel doğrulama animasyonu (K-016).
 
-**Bitti:** analitik gölge testi geçiyor; kısmen gölgeli adayda gölge
-gerçekten çıkıyor.
+- [ ] Nokta ışını (`shadow.py`): yüzeyden güneşe ışın atıp DSM'e çarpma
+      kontrolü; gölgedeyse doğrudan ışınım 0. Yüz bazlı sonuç bundan gelir
+- [ ] Harita gölgesi (`shadow.py`, Ratti–Richens kaydır-ve-karşılaştır):
+      bütün raster için gölge maskesi; animasyon ve tutarlılık testi için
+- [ ] Analitik test (sentetik DSM, düz zemin + H yüksekliğinde kule):
+      gölge boyu H / tan(h), yönü azimut + 180°; iki çekirdek için de
+- [ ] Tutarlılık testi: konum piksellerinde iki çekirdek her karede aynı
+      gölge/güneş sonucunu verir (uyuşmazlıklar sayılır ve raporlanır)
+- [ ] Görsel doğrulama (`viz.py`, isteğe bağlı `[viz]` eki, matplotlib):
+      sentetik sahne ve bir günün gölge animasyonu (10–15 dk adım,
+      h ≥ 5°) + güneş yolu/ufuk kutup diyagramı; harita yalnızca tamponun
+      yettiği iç bölgede (K-014). Video/GIF git dışı (`outputs/`); kare
+      başına gölge sonuçları `decisions/evidence/` altında JSON
+- [ ] Kırılma sorusunun kapatılması (açık kritik soru)
+
+**Bitti:** analitik gölge testi iki çekirdekte geçiyor; iki çekirdek konum
+piksellerinde tutarlı; kısmen gölgeli adayda gölge gerçekten çıkıyor ve
+animasyonda görülüyor.
 
 ## M5 – Yıllık birikim ⬜
 
@@ -115,6 +129,9 @@ açık sorun olarak not edilmiş.
 ## M7 – Karşılaştırma, görselleştirme, demo ⬜
 
 - [ ] "B'de yıllık doğrudan ışınım %X daha düşük" çıktısı, yüz bazında
+- [ ] Portfolyo animasyonu: iki konum yan yana, güneş yolu diyagramı;
+      isteğe bağlı yıllık güneşlenme saati ısı haritası (M4'teki harita
+      gölgesiyle; K-016)
 - [ ] Sınırlamalar bölümü: yalnızca doğrudan ışınım; açık/gölgeli farkı
       abartılı; TMY uç değerleri yumuşatır; sonuç maruziyettir, bozunma
       veya ömür tahmini değil; tek bölge;
