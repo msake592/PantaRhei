@@ -74,8 +74,11 @@ src/pantarhei/
   fetch.py           Ham veriyi tek komutla indirir (python -m pantarhei.fetch)
   loaders/pvgis.py   PVGIS TMY indirme ve okuma
   loaders/ahn.py     AHN DSM/DTM (0,5 m, RD New) indirme ve okuma
+  horizon.py         DSM üzerinde 360° ufuk açısı taraması (konum seçimi metriği)
+  reproduce_site_selection.py  Konum seçimi sayılarını yeniden üretir -> decisions/evidence/
 tests/               pytest testleri (varsayılan olarak çevrimdışı)
 decisions/           README.md: tek, kısa karar kaydı (kesinleşmiş + açık sorular)
+  evidence/          Karar tablosundaki sayıları üreten betiklerin deterministik çıktıları
 ROADMAP.md           Sıralı kilometre taşları (M0..); "bitti" kriterleri
 reports/, research_notes/   Malzeme araştırması (kaynaklar, α değeri)
 data/                Ham veri; git dışı (gitignored)
@@ -92,7 +95,8 @@ Python >= 3.11.
 pip install -e ".[dev]"          # numpy, pandas, requests, rasterio, pyproj + pytest, pvlib
 pytest                           # çevrimdışı testler (-m 'not network' varsayılan)
 pytest -m network                # (varsa) internet gerektiren testler
-python -m pantarhei.fetch        # PVGIS TMY + AHN indirir -> data/raw (ağ gerekir)
+python -m pantarhei.fetch        # PVGIS TMY + AHN (--half-size 300) indirir -> data/raw (ağ gerekir)
+python -m pantarhei.reproduce_site_selection   # konum seçimi sayıları -> decisions/evidence/
 ```
 
 Ayrı bir build adımı yoktur (saf Python paketi); "build" doğrulaması
