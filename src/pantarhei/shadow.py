@@ -184,3 +184,106 @@ def shadow_map(
             shadow |= (shifted - d * tan_h) > values
     shadow &= valid
     return ShadowMap(shadow=shadow, valid=valid, missing_samples=missing, n_shifts=n)
+
+
+def point_sunlit_dda(
+    dsm: Raster,
+    x: float,
+    y: float,
+    z: float,
+    elevation_deg,
+    azimuth_deg,
+    chunk: int = 256,
+) -> PointShadow:
+    """`point_sunlit`'in tam piksel geçişli (Amanatides–Woo DDA) karşılığı.
+
+    DENEYSEL (DDA değerlendirmesi): üretimde kullanılmaz; seçim kullanıcıda.
+
+    Model: her piksel, DSM değeri yüksekliğinde tam bir sütundur (0,5 m kare
+    taban). Işının yatay izdüşümü (x, y)'den Güneş azimutunda ilerler ve
+    geçtiği HER pikseli ziyaret eder (adım yok). Işın yükseldiği için (h > 0)
+    bir piksel içindeki en alçak ışın yüksekliği pikselin GİRİŞ noktasındadır;
+    DSM > z + t_giriş · tan h ise ışın engellenir. Bu, sütun modeline göre
+    kesindir: sabit adımın sınırı (adım → 0) budur.
+
+    Ayrıntılar:
+    - Piksel sınırını kesme uzaklıkları (sütun ve satır sınırları) ayrı
+      hesaplanıp birleştirilir ve sıralanır; her parçanın pikseli parçanın
+      ORTA noktasından bulunur. Böylece başlangıç noktası tam sınırdaysa
+      (kutu yüzleri) ışının gerçekten girdiği piksel seçilir; köşeden geçen
+      sıfır uzunluklu parçalar atılır (köşeye nokta teması engel değil).
+    - Başlangıç pikseli (t = 0) dahildir: z o pikselin DSM'inin altındaysa
+      nokta gölgededir (sabit adımda ilk örnek `step` uzaklıktaydı).
+    - Pikseller arası sınır boyunca giden ışın (az tam 0/90/180/270 ve nokta
+      tam sınırda) için orta nokta kuralı tek bir komşuyu seçer (floor).
+    - Kenar (K-014), NaN ve d_max kuralları `point_sunlit` ile aynı.
+    """
+    if not np.isfinite(z):
+        raise ValueError("Nokta yüksekliği sonlu olmalı")
+    if not dsm.contains(x, y):
+        raise ValueError("Nokta DSM penceresinin dışında")
+    h = np.atleast_1d(np.asarray(elevation_deg, dtype=float))
+    az = np.atleast_1d(np.asarray(azimuth_deg, dtype=float))
+    if h.shape != az.shape:
+        raise ValueError("elevation_deg ve azimuth_deg aynı şekilde olmalı")
+    _, max_len = _step_and_reach(dsm, None)
+    z_top = float(np.nanmax(dsm.values))
+    values = dsm.values
+    rows, cols = values.shape
+
+    sunlit = np.zeros(h.shape, dtype=bool)
+    up = np.flatnonzero(h > 0)
+    if z >= z_top:
+        sunlit[up] = True
+        return PointShadow(sunlit=sunlit, missing_samples=0, max_ray_length_m=0.0)
+
+    row0, col0 = (float(v) for v in dsm._fractional_rowcol(x, y))
+    px_x, px_y = dsm.pixel_size_m
+    sign_x = 1.0 if dsm.transform.a > 0 else -1.0
+    sign_y = -1.0 if dsm.transform.e < 0 else 1.0  # kuzey -> satır azalır
+    tan_h_all = np.tan(np.radians(h[up]))
+    reach_all = np.minimum((z_top - z) / tan_h_all, max_len)
+    a_all = np.radians(az[up])
+    # Yatay metre başına kesirli sütun/satır değişimi.
+    dcol_all = sign_x * np.sin(a_all) / px_x
+    drow_all = sign_y * np.cos(a_all) / px_y
+
+    def crossings(p0: float, dp: np.ndarray, n: int) -> np.ndarray:
+        """p0'dan dp hızıyla giden ışınların ilk n tamsayı sınırını kestiği t (m); yoksa inf."""
+        k = np.arange(n)[None, :]
+        with np.errstate(divide="ignore", invalid="ignore"):
+            first = np.where(dp > 0, np.floor(p0) + 1.0, np.ceil(p0) - 1.0)[:, None]
+            b = first + np.sign(dp)[:, None] * k
+            t = (b - p0) / dp[:, None]
+        t[(dp == 0)[:, None].repeat(n, axis=1)] = np.inf
+        return t
+
+    missing = 0
+    longest = 0.0
+    order = np.argsort(reach_all)
+    for start in range(0, order.size, chunk):
+        idx = order[start : start + chunk]
+        reach = reach_all[idx]
+        longest = max(longest, float(reach.max()))
+        dcol, drow = dcol_all[idx], drow_all[idx]
+        n_c = int(np.ceil(reach.max() * np.abs(dcol).max())) + 1
+        n_r = int(np.ceil(reach.max() * np.abs(drow).max())) + 1
+        t = np.concatenate(
+            [np.zeros((idx.size, 1)), crossings(col0, dcol, n_c), crossings(row0, drow, n_r)], axis=1
+        )
+        t.sort(axis=1)
+        t_in, t_out = t[:, :-1], t[:, 1:]
+        seg = (t_out > t_in) & (t_in < reach[:, None])  # sıfır uzunluk ve d_max sonrası atılır
+        t_mid = np.where(np.isfinite(t_out), 0.5 * (t_in + t_out), t_in)
+        c = np.floor(col0 + t_mid * dcol[:, None])
+        r = np.floor(row0 + t_mid * drow[:, None])
+        inside = (r >= 0) & (r < rows) & (c >= 0) & (c < cols)
+        inside = np.cumprod(inside, axis=1).astype(bool)  # kenara varınca dur (K-014)
+        ok = seg & inside
+        zs = values[np.where(ok, r, 0).astype(int), np.where(ok, c, 0).astype(int)]
+        nan = ok & np.isnan(zs)
+        missing += int(nan.sum())
+        ray_z = z + t_in * tan_h_all[idx][:, None]
+        blocked = ok & ~nan & (zs > ray_z)
+        sunlit[up[idx]] = ~blocked.any(axis=1)
+    return PointShadow(sunlit=sunlit, missing_samples=missing, max_ray_length_m=longest)
