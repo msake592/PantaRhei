@@ -9,11 +9,14 @@ görünür Güneş yüksekliği K-017):
 - TMY: her konumda kutu üst yüz merkezi (DTM + 1,5 m) için güneşli saat
   sayısı ve üst yüzün yıllık doğrudan ışınımı, gölgeli ve gölgesiz (kWh/m²).
   M5'in ön izlemesidir; "kısmen gölgeli adayda gölge gerçekten çıkıyor mu?"
-- Yakınsama: nokta ışınının adımı (0,5 / 0,25 / 0,125 / 0,0625 m) değişince
-  sonucu değişen saat sayısı ve yıllık üst yüz değeri.
+- Nokta ışını tam piksel geçişidir (DDA, K-022). Yakınsama: sabit adımlı
+  karşılaştırma çekirdeğinin adımı (0,5 / 0,25 / 0,125 / 0,0625 m)
+  değişince DDA'dan farklı çıkan saat sayısı ve yıllık üst yüz değeri.
 - Tutarlılık (K-016): iki günün (21 Haziran, 21 Aralık; 30 dk adım,
   h ≥ 5°) her karesinde, konumun 10 m yarıçapındaki piksel merkezlerinde
-  nokta ışını ile harita gölgesi karşılaştırılır; uyuşmazlıklar sayılır.
+  sabit adımlı nokta ışını (eşleşik örnekleme) ile harita gölgesi
+  karşılaştırılır; uyuşmazlıklar sayılır. DDA–harita farkı ayrıca sayılır
+  (DDA haritanın üst kümesidir: "DDA güneş, harita gölge" beklenen 0).
   Kare başına konum pikselinin iki çekirdekteki sonucu da yazılır.
 
 Çıktı deterministiktir (sayılar yuvarlanır, anahtarlar sıralı). Süre
@@ -35,7 +38,7 @@ from pantarhei.config import SITES
 from pantarhei.irradiance import TMY_OFFSET_MINUTES
 from pantarhei.loaders import pvgis
 from pantarhei.loaders.ahn import Raster, load_raster
-from pantarhei.shadow import point_sunlit, shadow_map
+from pantarhei.shadow import point_sunlit, point_sunlit_step, shadow_map
 from pantarhei.solar import solar_position, tmy_solar_position
 
 HALF_SIZE_M = 300.0
@@ -91,24 +94,23 @@ def site_block(raw: Path, key: str, tmy: pd.DataFrame, timings: dict) -> dict:
     dni = tmy["dni_w_m2"].to_numpy()
     top_unshaded = np.where(up, dni * np.sin(np.radians(h)), 0.0)
 
-    convergence = {}
-    reference = None
+    t0 = time.perf_counter()
+    point = point_sunlit(dsm, x, y, z, h, sun.azimuth_deg)  # DDA (K-022)
+    timings[f"{key}_point_8760h_dda"] = time.perf_counter() - t0
+    lit = point.sunlit
+    convergence = {"dda": {"hours_differ_from_dda": 0, "top_kwh_m2": _r(np.sum(np.where(lit, top_unshaded, 0.0)) / 1000.0, 2)}}
     for step in sorted(STEPS_M):
         t0 = time.perf_counter()
-        lit = point_sunlit(dsm, x, y, z, h, sun.azimuth_deg, step_m=step).sunlit
+        lit_s = point_sunlit_step(dsm, x, y, z, h, sun.azimuth_deg, step_m=step).sunlit
         timings[f"{key}_point_8760h_step{step}"] = time.perf_counter() - t0
-        if reference is None:
-            reference = lit
         convergence[f"{step}"] = {
-            "hours_differ_from_finest": int(np.sum(lit != reference)),
-            "top_kwh_m2": _r(np.sum(np.where(lit, top_unshaded, 0.0)) / 1000.0, 2),
+            "hours_differ_from_dda": int(np.sum(lit_s != lit)),
+            "top_kwh_m2": _r(np.sum(np.where(lit_s, top_unshaded, 0.0)) / 1000.0, 2),
         }
-    lit = point_sunlit(dsm, x, y, z, h, sun.azimuth_deg).sunlit  # varsayılan adım (0,25 m)
-    point = point_sunlit(dsm, x, y, z, h, sun.azimuth_deg)
 
     # --- Tutarlılık: iki çekirdek, konum çevresindeki pikseller ------------
     pixels = neighborhood_pixels(dsm, x, y)
-    compared = mismatched = 0
+    compared = mismatched = dda_shade_map_lit = dda_lit_map_shade = 0
     frames = []
     for date in DAYS:
         times, fh, fa = day_frames(date, site.lat, site.lon)
@@ -118,19 +120,25 @@ def site_block(raw: Path, key: str, tmy: pd.DataFrame, timings: dict) -> dict:
             timings.setdefault(f"{key}_map_frames", []).append((float(hh), m.n_shifts, time.perf_counter() - t0))
             map_lit = np.array([not m.shadow[pr, pc] for pr, pc in pixels])
             pt_lit = np.array(
+                [point_sunlit_step(dsm, *dsm.xy(pr, pc), float(dsm.values[pr, pc]), hh, aa).sunlit[0] for pr, pc in pixels]
+            )
+            dda_lit = np.array(
                 [point_sunlit(dsm, *dsm.xy(pr, pc), float(dsm.values[pr, pc]), hh, aa).sunlit[0] for pr, pc in pixels]
             )
             compared += len(pixels)
             mismatched += int(np.sum(map_lit != pt_lit))
+            dda_shade_map_lit += int(np.sum(map_lit & ~dda_lit))
+            dda_lit_map_shade += int(np.sum(~map_lit & dda_lit))
             frames.append(
                 {
                     "time_utc": t.strftime("%Y-%m-%dT%H:%MZ"),
                     "apparent_elevation_deg": _r(hh, 2),
                     "azimuth_deg": _r(aa, 2),
-                    "site_pixel_sunlit_point": bool(point_sunlit(dsm, *dsm.xy(r, c), float(dsm.values[r, c]), hh, aa).sunlit[0]),
+                    "site_pixel_sunlit_point_step": bool(point_sunlit_step(dsm, *dsm.xy(r, c), float(dsm.values[r, c]), hh, aa).sunlit[0]),
                     "site_pixel_sunlit_map": bool(not m.shadow[r, c]),
                     "map_n_shifts": m.n_shifts,
                     "neighborhood_mismatches": int(np.sum(map_lit != pt_lit)),
+                    "neighborhood_dda_shade_map_sunlit": int(np.sum(map_lit & ~dda_lit)),
                 }
             )
 
@@ -157,6 +165,9 @@ def site_block(raw: Path, key: str, tmy: pd.DataFrame, timings: dict) -> dict:
             "pixels": len(pixels),
             "comparisons": compared,
             "mismatches": mismatched,
+            "point_kernel": "fixed step 0.25 m (matched sampling with the map kernel)",
+            "dda_shade_map_sunlit": dda_shade_map_lit,
+            "dda_sunlit_map_shade": dda_lit_map_shade,
         },
         "frames": frames,
     }
@@ -170,7 +181,8 @@ def compute(raw: Path) -> tuple[dict, dict]:
         "settings": {
             "half_size_m": HALF_SIZE_M,
             "box_top_m": BOX_TOP_M,
-            "default_step_m": 0.25,
+            "point_kernel": "exact pixel traversal (DDA, K-022)",
+            "consistency_step_m": 0.25,
             "days": list(DAYS),
             "frame_minutes": FRAME_MINUTES,
             "min_elevation_deg": MIN_ELEVATION_DEG,

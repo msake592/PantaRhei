@@ -12,16 +12,19 @@ olmadığı için SOLWEIG kutu yüzlerini hesaplayamaz; zemin pikseli iki
 modelin de aynı tanımla hesapladığı en yakın büyüklüktür. Alıcı yüksekliği
 pikselin DSM değeridir (SOLWEIG'in tanımı).
 
-Üç hesap:
-- `ours`: NOAA Güneşi + kırılma (K-013, K-017) + nokta ışını (K-016).
+Dört hesap:
+- `ours_dda`: NOAA Güneşi + kırılma (K-013, K-017) + üretim nokta ışını,
+  tam piksel geçişi (DDA, K-022). Pikseli tam sütun sayar.
+- `ours_step`: aynı zincir, sabit adımlı (0,25 m) nokta ışını. SOLWEIG gibi
+  noktasal örnekler: eşleşik ayrıklaştırma; KABUL bununla değerlendirilir.
 - `solweig`: SOLWEIG'in SPA Güneşi + SOLWEIG (Rust) gölge maskesi. Uçtan
   uca bağımsız zincir; başlık karşılaştırması budur.
 - `solweig_with_our_sun`: bizim Güneşimiz + SOLWEIG maskesi. Farkı Güneş
   ve gölge kaynaklarına ayırmak için tanılama.
 
 Tanılamalar:
-- Saat-piksel uyumu (`ours` nokta ışını vs `solweig_with_our_sun`
-  maskesi); uyuşmazlıkların kaçı gölge kenarının ±1 pikselinde, Güneş
+- Saat-piksel uyumu (`ours_step` vs `solweig_with_our_sun` maskesi; DDA
+  için de ayrıca); uyuşmazlıkların kaçı gölge kenarının ±1 pikselinde, Güneş
   yüksekliği bandına göre.
 - Güneş konumu farkı (h ≥ 5° ve 0 < h < 5°) ve gölgesiz yatay toplamlar.
 - Zamanlama: PVGIS TMY'si SOLWEIG'in meteoroloji okuyucusuna olduğu gibi
@@ -32,12 +35,18 @@ Tanılamalar:
   değiştiriyor? Zemindeki alıcıda ilk örnekler komşu zemin piksellerine
   düşer; AHN'nin cm düzeyindeki mikro-rölyefi alçak ışını kesebilir.
   SOLWEIG bir pikselden (0,5 m) başlayan tam piksel adımlarıyla ilerler.
+  DDA bu adımların limitidir (komşu pikselin sütun duvarı alıcıdan ~0,25 m
+  ötede başlar); DDA ile SOLWEIG farkı bu ayrıklaştırma modeli farkıdır.
 - Eşdeğerlik (`--no-parity` ile atlanır): örnek saatlerde Rust maskesi ile
   UMEP resmi Python maskesi tüm rasterde piksel piksel.
 
-Kabul ölçütü (K-020): her konumda yıllık ortalama farkı ≤ %2; "gölgeli,
-açıktan % daha az" farkı ≤ 1 puan; gölge kenarı dışında saat-piksel uyumu
-≥ %99.
+Kabul ölçütü (K-020, K-022 ile yeniden tanımlandı): eşleşik örneklemeli
+zincir (`ours_step`) ile SOLWEIG arasında her konumda yıllık ortalama farkı
+≤ %2; "gölgeli, açıktan % daha az" farkı ≤ 1 puan; gölge kenarı dışında
+saat-piksel uyumu ≥ %99. Bu, Güneş, zaman, koordinat ve ışın geometrisi
+zincirini doğrular. Üretim çekirdeği DDA'nın SOLWEIG'den farkı kabul ölçütü
+değildir, ayrıklaştırma modeli yayılımı olarak raporlanır; DDA'nın kendi
+doğrulaması analitik testler ve sabit adımın limiti olmasıdır (M4, M5).
 
 Süre: ~35 dk (4 çekirdek; Rust CPU kare başına ~0,12 s × ~6300 kare/konum,
 nokta ışını ~1 dk/konum, duyarlılık ~1 dk/konum, eşdeğerlik ~2 dk/konum).
@@ -59,7 +68,7 @@ from pantarhei.config import SITES
 from pantarhei.irradiance import TMY_OFFSET_MINUTES
 from pantarhei.loaders import pvgis
 from pantarhei.loaders.ahn import load_raster
-from pantarhei.shadow import point_sunlit
+from pantarhei.shadow import point_sunlit, point_sunlit_step
 from pantarhei.solar import tmy_solar_position
 from pantarhei.solweig_compare import (
     SOLWEIG_VERSION,
@@ -140,15 +149,20 @@ def site_block(raw: Path, key: str, tmy: pd.DataFrame, timings: dict) -> tuple[d
     hours_o = np.flatnonzero(have & (h_o > 0))
     hours_s = np.flatnonzero(have & (h_s > 0))
 
-    # Bizim zincir: nokta ışını.
+    # Bizim zincir: sabit adımlı (eşleşik) ve DDA (üretim) nokta ışını.
     t0 = time.perf_counter()
     pt = np.zeros((hours_o.size, pts.x_m.size), dtype=bool)
     missing_dsm = 0
     for j in range(pts.x_m.size):
-        res = point_sunlit(dsm, pts.x_m[j], pts.y_m[j], pts.z_m[j], h_o[hours_o], az_o[hours_o])
+        res = point_sunlit_step(dsm, pts.x_m[j], pts.y_m[j], pts.z_m[j], h_o[hours_o], az_o[hours_o])
         pt[:, j] = res.sunlit
         missing_dsm += res.missing_samples
-    timings[f"{key}_point_ray"] = time.perf_counter() - t0
+    timings[f"{key}_point_ray_step"] = time.perf_counter() - t0
+    t0 = time.perf_counter()
+    pd_ = np.zeros_like(pt)
+    for j in range(pts.x_m.size):
+        pd_[:, j] = point_sunlit(dsm, pts.x_m[j], pts.y_m[j], pts.z_m[j], h_o[hours_o], az_o[hours_o]).sunlit
+    timings[f"{key}_point_ray_dda"] = time.perf_counter() - t0
 
     # SOLWEIG: kendi Güneşiyle (uçtan uca) ve bizim Güneşimizle (tanılama).
     t0 = time.perf_counter()
@@ -159,6 +173,7 @@ def site_block(raw: Path, key: str, tmy: pd.DataFrame, timings: dict) -> tuple[d
     timings[f"{key}_solweig_our_sun"] = time.perf_counter() - t0
 
     H_o = _annual(dni, h_o, hours_o, pt)
+    H_d = _annual(dni, h_o, hours_o, pd_)
     H_s = _annual(dni, h_s, hours_s, sw)
     H_so = _annual(dni, h_o, hours_o, so)
     unshaded_o = float(_annual(dni, h_o, hours_o, np.ones((hours_o.size, 1), bool))[0])
@@ -189,7 +204,13 @@ def site_block(raw: Path, key: str, tmy: pd.DataFrame, timings: dict) -> tuple[d
     up_hi = (h_o >= LOW_SUN_DEG)
     up_lo = (h_o > 0) & (h_o < LOW_SUN_DEG)
 
-    mean = {"ours": float(H_o.mean()), "solweig": float(H_s.mean()), "solweig_with_our_sun": float(H_so.mean())}
+    mean = {
+        "ours_step": float(H_o.mean()),
+        "ours_dda": float(H_d.mean()),
+        "solweig": float(H_s.mean()),
+        "solweig_with_our_sun": float(H_so.mean()),
+    }
+    dda_vs_so = pd_ != so
     block = {
         "input": {
             "dsm_file": dsm_path.name,
@@ -216,13 +237,16 @@ def site_block(raw: Path, key: str, tmy: pd.DataFrame, timings: dict) -> tuple[d
             "unshaded_ours": _r(unshaded_o, 2),
             "unshaded_solweig": _r(unshaded_s, 2),
             "unshaded_diff_pct": _r(_pct(unshaded_s, unshaded_o), 3),
-            "mean_ours": _r(mean["ours"], 2),
+            "mean_ours_step": _r(mean["ours_step"], 2),
+            "mean_ours_dda": _r(mean["ours_dda"], 2),
             "mean_solweig": _r(mean["solweig"], 2),
             "mean_solweig_with_our_sun": _r(mean["solweig_with_our_sun"], 2),
-            "diff_solweig_vs_ours_pct": _r(_pct(mean["solweig"], mean["ours"]), 2),
-            "diff_shadow_only_pct": _r(_pct(mean["solweig_with_our_sun"], mean["ours"]), 2),
+            "diff_solweig_vs_ours_step_pct": _r(_pct(mean["solweig"], mean["ours_step"]), 2),
+            "diff_solweig_vs_ours_dda_pct": _r(_pct(mean["solweig"], mean["ours_dda"]), 2),
+            "diff_shadow_only_step_pct": _r(_pct(mean["solweig_with_our_sun"], mean["ours_step"]), 2),
+            "diff_shadow_only_dda_pct": _r(_pct(mean["solweig_with_our_sun"], mean["ours_dda"]), 2),
             "diff_sun_only_pct": _r(_pct(mean["solweig"], mean["solweig_with_our_sun"]), 2),
-            "pixel_diff_solweig_vs_ours_kwh_m2": {
+            "pixel_diff_solweig_vs_ours_step_kwh_m2": {
                 "min": _r((H_s - H_o).min(), 2),
                 "p50": _r(np.median(H_s - H_o), 2),
                 "max": _r((H_s - H_o).max(), 2),
@@ -230,13 +254,23 @@ def site_block(raw: Path, key: str, tmy: pd.DataFrame, timings: dict) -> tuple[d
             "pixels_within_2pct": _r(np.mean(np.abs(H_s - H_o) <= 0.02 * H_o), 3),
         },
         "sunlit_hours_mean": {
-            "ours": _r(pt.sum(axis=0).mean(), 1),
+            "ours_step": _r(pt.sum(axis=0).mean(), 1),
+            "ours_dda": _r(pd_.sum(axis=0).mean(), 1),
             "solweig": _r(sw.sum(axis=0).mean(), 1),
         },
         "hourly_agreement_same_sun": {
             "all": band(np.ones((hours_o.size, 1), bool)),
             f"h_ge_{LOW_SUN_DEG:g}deg": band(hi_band[:, None]),
             f"h_lt_{LOW_SUN_DEG:g}deg": band(low),
+        },
+        "hourly_dda_vs_solweig_same_sun": {
+            "comparisons": int(dda_vs_so.size),
+            "mismatches": int(dda_vs_so.sum()),
+            "mismatches_at_shadow_edge_1px": int((dda_vs_so & so_edge).sum()),
+            "dda_shade_solweig_sunlit": int((dda_vs_so & ~pd_).sum()),
+            "dda_sunlit_solweig_shade": int((dda_vs_so & pd_).sum()),
+            "dda_shade_step_sunlit": int((pt & ~pd_).sum()),
+            "dda_sunlit_step_shade": int((~pt & pd_).sum()),
         },
         "sun_position_solweig_minus_ours_deg": {
             f"h_ge_{LOW_SUN_DEG:g}": {
@@ -274,7 +308,9 @@ def _sensitivity(dsm, pts, dni, h, az, hours, so, timings, key) -> dict:
 
     def run(step, lift):
         sun = np.array([
-            point_sunlit(dsm, pts.x_m[j], pts.y_m[j], pts.z_m[j] + lift, h[hs], az[hs], step_m=step).sunlit
+            point_sunlit(dsm, pts.x_m[j], pts.y_m[j], pts.z_m[j] + lift, h[hs], az[hs]).sunlit
+            if step == "dda"
+            else point_sunlit_step(dsm, pts.x_m[j], pts.y_m[j], pts.z_m[j] + lift, h[hs], az[hs], step_m=step).sunlit
             for j in range(pts.x_m.size)
         ]).T
         mean = _annual(dni, h, hs, sun).mean()
@@ -288,6 +324,7 @@ def _sensitivity(dsm, pts, dni, h, az, hours, so, timings, key) -> dict:
         "hours_used": int(hs.size),
         "solweig_with_our_sun_mean_kwh_m2_subset": _r(ref, 3),
         "point_ray_step_m": {f"{st:g}": run(st, 0.0) for st in SENSITIVITY_STEPS_M},
+        "point_ray_dda": run("dda", 0.0),
         f"receiver_lifted_{SENSITIVITY_LIFT_M * 100:g}cm_step_0.25": run(None, SENSITIVITY_LIFT_M),
     }
     timings[f"{key}_sensitivity"] = time.perf_counter() - t0
@@ -341,12 +378,13 @@ def compute(raw: Path, parity: bool) -> tuple[dict, dict]:
     rel = {k: 100 * (1 - b[k] / a[k]) for k in a}
     relative = {
         "golgeli_less_than_acik_pct": {k: _r(v, 2) for k, v in rel.items()},
-        "solweig_minus_ours_pp": _r(rel["solweig"] - rel["ours"], 2),
+        "solweig_minus_ours_step_pp": _r(rel["solweig"] - rel["ours_step"], 2),
+        "solweig_minus_ours_dda_pp": _r(rel["solweig"] - rel["ours_dda"], 2),
     }
     annual_ok = all(
-        abs(sites[k]["horizontal_direct_kwh_m2"]["diff_solweig_vs_ours_pct"]) <= ACCEPT_ANNUAL_PCT for k in sites
+        abs(sites[k]["horizontal_direct_kwh_m2"]["diff_solweig_vs_ours_step_pct"]) <= ACCEPT_ANNUAL_PCT for k in sites
     )
-    rel_ok = abs(relative["solweig_minus_ours_pp"]) <= ACCEPT_RELATIVE_PP
+    rel_ok = abs(relative["solweig_minus_ours_step_pp"]) <= ACCEPT_RELATIVE_PP
     hourly_ok = all(
         sites[k]["hourly_agreement_same_sun"]["all"]["agreement_away_from_edge"] >= ACCEPT_HOURLY_AGREEMENT
         for k in sites
@@ -355,7 +393,8 @@ def compute(raw: Path, parity: bool) -> tuple[dict, dict]:
         "description": "M6: yearly horizontal direct beam at ground pixels, ours vs SOLWEIG (K-020)",
         "quantity": "H = sum(DNI * sin(h) * sunlit) * 1 h / 1000, kWh/m2; direct beam only (K-004)",
         "models": {
-            "ours": "NOAA/Meeus sun + NOAA refraction (K-013, K-017), point ray step 0.25 m (K-016)",
+            "ours_dda": "NOAA/Meeus sun + NOAA refraction (K-013, K-017), point ray, exact pixel traversal DDA (K-016, K-022); production",
+            "ours_step": "same chain, fixed-step point ray 0.25 m (matched sampling; acceptance is evaluated on this)",
             "solweig": f"solweig {SOLWEIG_VERSION} (Rust, CPU): NREL SPA sun + SOLWEIG refraction, "
             "Ratti-Richens building shadow on the whole DSM as opaque surface, no canopy layer",
             "parity_reference": f"umep-solweig @ {UMEP_SOLWEIG_COMMIT[:12]} shadowingfunction_20",
@@ -367,6 +406,7 @@ def compute(raw: Path, parity: bool) -> tuple[dict, dict]:
             "raster_edge": "open sky in both (K-014); AHN half-size 300 m",
         },
         "acceptance": {
+            "evaluated_on": "ours_step vs solweig (matched sampling, K-022); ours_dda difference reported, not gated",
             "annual_diff_max_pct": ACCEPT_ANNUAL_PCT,
             "relative_diff_max_pp": ACCEPT_RELATIVE_PP,
             "hourly_agreement_away_from_edge_min": ACCEPT_HOURLY_AGREEMENT,
