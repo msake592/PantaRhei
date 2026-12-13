@@ -1,52 +1,70 @@
 {
  "comparison": {
   "bati": {
-   "golgeli_less_than_acik_pct": 52.3,
-   "golgeli_less_than_acik_pct_ray_step_band": [
-    51.2,
-    52.9
-   ],
-   "golgeli_over_acik": 0.477
+   "golgeli_less_than_acik_pct": 53.6,
+   "golgeli_less_than_acik_pct_ray_step_convergence": {
+    "0.05": 53.25,
+    "0.125": 52.86,
+    "0.25": 52.32,
+    "0.5": 51.19,
+    "dda": 53.62
+   },
+   "golgeli_over_acik": 0.464
   },
   "box": {
-   "golgeli_less_than_acik_pct": 16.1,
-   "golgeli_less_than_acik_pct_ray_step_band": [
-    15.2,
-    17.0
-   ],
-   "golgeli_over_acik": 0.839
+   "golgeli_less_than_acik_pct": 17.5,
+   "golgeli_less_than_acik_pct_ray_step_convergence": {
+    "0.05": 17.39,
+    "0.125": 16.98,
+    "0.25": 16.1,
+    "0.5": 15.22,
+    "dda": 17.53
+   },
+   "golgeli_over_acik": 0.825
   },
   "dogu": {
-   "golgeli_less_than_acik_pct": -0.5,
-   "golgeli_less_than_acik_pct_ray_step_band": [
-    -0.8,
-    -0.2
-   ],
-   "golgeli_over_acik": 1.005
+   "golgeli_less_than_acik_pct": 0.1,
+   "golgeli_less_than_acik_pct_ray_step_convergence": {
+    "0.05": -0.0,
+    "0.125": -0.23,
+    "0.25": -0.5,
+    "0.5": -0.83,
+    "dda": 0.11
+   },
+   "golgeli_over_acik": 0.999
   },
   "guney": {
-   "golgeli_less_than_acik_pct": 13.3,
-   "golgeli_less_than_acik_pct_ray_step_band": [
-    11.7,
-    15.1
-   ],
-   "golgeli_over_acik": 0.867
+   "golgeli_less_than_acik_pct": 16.0,
+   "golgeli_less_than_acik_pct_ray_step_convergence": {
+    "0.05": 15.88,
+    "0.125": 15.12,
+    "0.25": 13.31,
+    "0.5": 11.74,
+    "dda": 16.05
+   },
+   "golgeli_over_acik": 0.84
   },
   "kuzey": {
-   "golgeli_less_than_acik_pct": 50.6,
-   "golgeli_less_than_acik_pct_ray_step_band": [
-    50.3,
-    50.7
-   ],
-   "golgeli_over_acik": 0.494
+   "golgeli_less_than_acik_pct": 50.1,
+   "golgeli_less_than_acik_pct_ray_step_convergence": {
+    "0.05": 50.07,
+    "0.125": 50.26,
+    "0.25": 50.55,
+    "0.5": 50.73,
+    "dda": 50.07
+   },
+   "golgeli_over_acik": 0.499
   },
   "ust": {
-   "golgeli_less_than_acik_pct": 8.9,
-   "golgeli_less_than_acik_pct_ray_step_band": [
-    8.9,
-    9.0
-   ],
-   "golgeli_over_acik": 0.911
+   "golgeli_less_than_acik_pct": 9.0,
+   "golgeli_less_than_acik_pct_ray_step_convergence": {
+    "0.05": 9.02,
+    "0.125": 9.0,
+    "0.25": 8.95,
+    "0.5": 8.86,
+    "dda": 9.04
+   },
+   "golgeli_over_acik": 0.91
   }
  },
  "settings": {
@@ -58,15 +76,16 @@
    "width_ns": 1.0
   },
   "component": "direct beam only (K-004)",
+  "convergence_ray_steps_m": [
+   0.5,
+   0.25,
+   0.125,
+   0.05
+  ],
   "elevation": "apparent (K-017)",
   "half_size_m": 300.0,
   "multi_year": "N years = N x typical year (TMY); interannual variability not reported (K-019)",
-  "ray_step_band_m": [
-   0.125,
-   0.25,
-   0.5
-  ],
-  "ray_step_m": 0.25,
+  "ray_kernel": "exact pixel traversal (Amanatides-Woo DDA), pixel = full column (K-022)",
   "spacing_m": 0.25,
   "timing": "hour midpoint (K-015)",
   "tmy_file": "pvgis_tmy_usehorizon0.json",
@@ -76,144 +95,156 @@
  "sites": {
   "acik": {
    "box": {
-    "absorbed_kwh_per_year_approx": 2398.9,
-    "area_weighted_shaded_kwh_m2": 272.6,
+    "absorbed_kwh_per_year_approx": 2395.9,
+    "area_weighted_shaded_kwh_m2": 272.3,
     "exposed_area_m2": 11.0,
-    "ray_step_band_shaded_kwh_per_year": {
+    "ray_step_convergence_shaded_kwh_per_year": {
+     "0.05": 2995.3,
      "0.125": 2996.5,
      "0.25": 2998.6,
-     "0.5": 3002.5
+     "0.5": 3002.5,
+     "dda": 2994.8
     },
-    "shaded_kwh_10_years_typical": 29986.0,
-    "shaded_kwh_per_year": 2998.6,
+    "shaded_kwh_10_years_typical": 29948.0,
+    "shaded_kwh_per_year": 2994.8,
     "unshaded_kwh_per_year": 3147.6
    },
    "faces": {
     "bati": {
-     "absorbed_kwh_m2_approx": 216.4,
+     "absorbed_kwh_m2_approx": 216.2,
      "area_m2": 1.5,
      "beam_hours": 1614,
-     "mean_sunlit_fraction_beam_hours": 0.899,
+     "mean_sunlit_fraction_beam_hours": 0.898,
      "missing_dni_hours": 0,
-     "missing_dsm_samples": 511585,
+     "missing_dsm_samples": 324395,
      "n_points": 24,
-     "ray_step_band_kwh_m2": {
+     "ray_step_convergence_kwh_m2": {
+      "0.05": 270.22,
       "0.125": 270.29,
       "0.25": 270.45,
-      "0.5": 270.62
+      "0.5": 270.62,
+      "dda": 270.22
      },
-     "shaded_kwh_m2": 270.4,
-     "shaded_mj_m2": 974.0,
-     "shading_loss_pct": 6.4,
+     "shaded_kwh_m2": 270.2,
+     "shaded_mj_m2": 973.0,
+     "shading_loss_pct": 6.5,
      "spacing_convergence_kwh_m2": {
-      "0.125": 270.46,
-      "0.25": 270.45,
-      "0.5": 270.44,
-      "center": 271.09
+      "0.125": 270.22,
+      "0.25": 270.22,
+      "0.5": 270.0,
+      "center": 271.0
      },
-     "sunlit_hours_lowest_row_mean": 1442.0,
-     "sunlit_hours_other_rows_mean": 1453.5,
+     "sunlit_hours_lowest_row_mean": 1439.2,
+     "sunlit_hours_other_rows_mean": 1452.0,
      "unshaded_kwh_m2": 289.0
     },
     "dogu": {
-     "absorbed_kwh_m2_approx": 175.9,
+     "absorbed_kwh_m2_approx": 175.0,
      "area_m2": 1.5,
      "beam_hours": 1540,
-     "mean_sunlit_fraction_beam_hours": 0.845,
+     "mean_sunlit_fraction_beam_hours": 0.842,
      "missing_dni_hours": 0,
-     "missing_dsm_samples": 162067,
+     "missing_dsm_samples": 110157,
      "n_points": 24,
-     "ray_step_band_kwh_m2": {
+     "ray_step_convergence_kwh_m2": {
+      "0.05": 218.86,
       "0.125": 219.15,
       "0.25": 219.83,
-      "0.5": 220.99
+      "0.5": 220.99,
+      "dda": 218.76
      },
-     "shaded_kwh_m2": 219.8,
-     "shaded_mj_m2": 791.0,
-     "shading_loss_pct": 14.1,
+     "shaded_kwh_m2": 218.8,
+     "shaded_mj_m2": 788.0,
+     "shading_loss_pct": 14.5,
      "spacing_convergence_kwh_m2": {
-      "0.125": 219.88,
-      "0.25": 219.83,
-      "0.5": 219.2,
-      "center": 218.9
+      "0.125": 218.8,
+      "0.25": 218.76,
+      "0.5": 218.15,
+      "center": 217.74
      },
-     "sunlit_hours_lowest_row_mean": 1270.5,
-     "sunlit_hours_other_rows_mean": 1307.7,
+     "sunlit_hours_lowest_row_mean": 1264.5,
+     "sunlit_hours_other_rows_mean": 1303.0,
      "unshaded_kwh_m2": 255.8
     },
     "guney": {
-     "absorbed_kwh_m2_approx": 340.4,
+     "absorbed_kwh_m2_approx": 340.3,
      "area_m2": 3.0,
      "beam_hours": 2610,
-     "mean_sunlit_fraction_beam_hours": 0.947,
+     "mean_sunlit_fraction_beam_hours": 0.946,
      "missing_dni_hours": 0,
-     "missing_dsm_samples": 796051,
+     "missing_dsm_samples": 519716,
      "n_points": 48,
-     "ray_step_band_kwh_m2": {
+     "ray_step_convergence_kwh_m2": {
+      "0.05": 425.38,
       "0.125": 425.45,
       "0.25": 425.51,
-      "0.5": 425.66
+      "0.5": 425.66,
+      "dda": 425.34
      },
-     "shaded_kwh_m2": 425.5,
-     "shaded_mj_m2": 1532.0,
+     "shaded_kwh_m2": 425.3,
+     "shaded_mj_m2": 1531.0,
      "shading_loss_pct": 1.6,
      "spacing_convergence_kwh_m2": {
-      "0.125": 425.49,
-      "0.25": 425.51,
-      "0.5": 425.5,
-      "center": 425.77
+      "0.125": 425.36,
+      "0.25": 425.34,
+      "0.5": 425.33,
+      "center": 425.49
      },
-     "sunlit_hours_lowest_row_mean": 2453.1,
-     "sunlit_hours_other_rows_mean": 2474.6,
+     "sunlit_hours_lowest_row_mean": 2451.0,
+     "sunlit_hours_other_rows_mean": 2472.3,
      "unshaded_kwh_m2": 432.4
     },
     "kuzey": {
-     "absorbed_kwh_m2_approx": 9.0,
+     "absorbed_kwh_m2_approx": 8.8,
      "area_m2": 3.0,
      "beam_hours": 544,
-     "mean_sunlit_fraction_beam_hours": 0.551,
+     "mean_sunlit_fraction_beam_hours": 0.544,
      "missing_dni_hours": 0,
-     "missing_dsm_samples": 533256,
+     "missing_dsm_samples": 337568,
      "n_points": 48,
-     "ray_step_band_kwh_m2": {
+     "ray_step_convergence_kwh_m2": {
+      "0.05": 10.98,
       "0.125": 11.07,
       "0.25": 11.2,
-      "0.5": 11.51
+      "0.5": 11.51,
+      "dda": 10.94
      },
-     "shaded_kwh_m2": 11.2,
-     "shaded_mj_m2": 40.0,
-     "shading_loss_pct": 51.0,
+     "shaded_kwh_m2": 10.9,
+     "shaded_mj_m2": 39.0,
+     "shading_loss_pct": 52.1,
      "spacing_convergence_kwh_m2": {
-      "0.125": 11.17,
-      "0.25": 11.2,
-      "0.5": 11.32,
-      "center": 10.97
+      "0.125": 10.93,
+      "0.25": 10.94,
+      "0.5": 10.85,
+      "center": 10.94
      },
-     "sunlit_hours_lowest_row_mean": 284.0,
-     "sunlit_hours_other_rows_mean": 302.8,
+     "sunlit_hours_lowest_row_mean": 282.0,
+     "sunlit_hours_other_rows_mean": 298.8,
      "unshaded_kwh_m2": 22.9
     },
     "ust": {
-     "absorbed_kwh_m2_approx": 381.2,
+     "absorbed_kwh_m2_approx": 381.0,
      "area_m2": 2.0,
      "beam_hours": 3154,
-     "mean_sunlit_fraction_beam_hours": 0.896,
+     "mean_sunlit_fraction_beam_hours": 0.894,
      "missing_dni_hours": 0,
-     "missing_dsm_samples": 839602,
+     "missing_dsm_samples": 541240,
      "n_points": 32,
-     "ray_step_band_kwh_m2": {
+     "ray_step_convergence_kwh_m2": {
+      "0.05": 476.31,
       "0.125": 476.4,
       "0.25": 476.51,
-      "0.5": 476.8
+      "0.5": 476.8,
+      "dda": 476.25
      },
-     "shaded_kwh_m2": 476.5,
+     "shaded_kwh_m2": 476.3,
      "shaded_mj_m2": 1715.0,
-     "shading_loss_pct": 1.2,
+     "shading_loss_pct": 1.3,
      "spacing_convergence_kwh_m2": {
-      "0.125": 476.53,
-      "0.25": 476.51,
-      "0.5": 476.61,
-      "center": 476.8
+      "0.125": 476.27,
+      "0.25": 476.25,
+      "0.5": 476.19,
+      "center": 476.73
      },
      "unshaded_kwh_m2": 482.3
     }
@@ -228,144 +259,156 @@
   },
   "golgeli": {
    "box": {
-    "absorbed_kwh_per_year_approx": 2012.7,
-    "area_weighted_shaded_kwh_m2": 228.7,
+    "absorbed_kwh_per_year_approx": 1975.9,
+    "area_weighted_shaded_kwh_m2": 224.5,
     "exposed_area_m2": 11.0,
-    "ray_step_band_shaded_kwh_per_year": {
+    "ray_step_convergence_shaded_kwh_per_year": {
+     "0.05": 2474.4,
      "0.125": 2487.6,
      "0.25": 2515.8,
-     "0.5": 2545.6
+     "0.5": 2545.6,
+     "dda": 2469.9
     },
-    "shaded_kwh_10_years_typical": 25158.0,
-    "shaded_kwh_per_year": 2515.8,
+    "shaded_kwh_10_years_typical": 24699.0,
+    "shaded_kwh_per_year": 2469.9,
     "unshaded_kwh_per_year": 3147.6
    },
    "faces": {
     "bati": {
-     "absorbed_kwh_m2_approx": 103.2,
+     "absorbed_kwh_m2_approx": 100.3,
      "area_m2": 1.5,
      "beam_hours": 1614,
-     "mean_sunlit_fraction_beam_hours": 0.503,
+     "mean_sunlit_fraction_beam_hours": 0.487,
      "missing_dni_hours": 0,
-     "missing_dsm_samples": 572621,
+     "missing_dsm_samples": 362203,
      "n_points": 24,
-     "ray_step_band_kwh_m2": {
+     "ray_step_convergence_kwh_m2": {
+      "0.05": 126.32,
       "0.125": 127.4,
       "0.25": 128.96,
-      "0.5": 132.09
+      "0.5": 132.09,
+      "dda": 125.32
      },
-     "shaded_kwh_m2": 129.0,
-     "shaded_mj_m2": 464.0,
-     "shading_loss_pct": 55.4,
+     "shaded_kwh_m2": 125.3,
+     "shaded_mj_m2": 451.0,
+     "shading_loss_pct": 56.6,
      "spacing_convergence_kwh_m2": {
-      "0.125": 128.79,
-      "0.25": 128.96,
-      "0.5": 131.3,
-      "center": 139.18
+      "0.125": 124.95,
+      "0.25": 125.32,
+      "0.5": 127.5,
+      "center": 139.12
      },
-     "sunlit_hours_lowest_row_mean": 548.5,
-     "sunlit_hours_other_rows_mean": 865.0,
+     "sunlit_hours_lowest_row_mean": 479.2,
+     "sunlit_hours_other_rows_mean": 847.4,
      "unshaded_kwh_m2": 288.9
     },
     "dogu": {
-     "absorbed_kwh_m2_approx": 176.7,
+     "absorbed_kwh_m2_approx": 174.8,
      "area_m2": 1.5,
      "beam_hours": 1540,
-     "mean_sunlit_fraction_beam_hours": 0.838,
+     "mean_sunlit_fraction_beam_hours": 0.829,
      "missing_dni_hours": 0,
-     "missing_dsm_samples": 75673,
+     "missing_dsm_samples": 48734,
      "n_points": 24,
-     "ray_step_band_kwh_m2": {
+     "ray_step_convergence_kwh_m2": {
+      "0.05": 218.87,
       "0.125": 219.65,
       "0.25": 220.92,
-      "0.5": 222.84
+      "0.5": 222.84,
+      "dda": 218.53
      },
-     "shaded_kwh_m2": 220.9,
-     "shaded_mj_m2": 795.0,
-     "shading_loss_pct": 13.6,
+     "shaded_kwh_m2": 218.5,
+     "shaded_mj_m2": 787.0,
+     "shading_loss_pct": 14.6,
      "spacing_convergence_kwh_m2": {
-      "0.125": 221.03,
-      "0.25": 220.92,
-      "0.5": 220.6,
-      "center": 224.12
+      "0.125": 218.56,
+      "0.25": 218.53,
+      "0.5": 218.89,
+      "center": 221.7
      },
-     "sunlit_hours_lowest_row_mean": 1209.8,
-     "sunlit_hours_other_rows_mean": 1307.3,
+     "sunlit_hours_lowest_row_mean": 1193.0,
+     "sunlit_hours_other_rows_mean": 1294.3,
      "unshaded_kwh_m2": 255.8
     },
     "guney": {
-     "absorbed_kwh_m2_approx": 295.1,
+     "absorbed_kwh_m2_approx": 285.7,
      "area_m2": 3.0,
      "beam_hours": 2611,
-     "mean_sunlit_fraction_beam_hours": 0.764,
+     "mean_sunlit_fraction_beam_hours": 0.739,
      "missing_dni_hours": 0,
-     "missing_dsm_samples": 730348,
+     "missing_dsm_samples": 470189,
      "n_points": 48,
-     "ray_step_band_kwh_m2": {
+     "ray_step_convergence_kwh_m2": {
+      "0.05": 357.81,
       "0.125": 361.14,
       "0.25": 368.88,
-      "0.5": 375.7
+      "0.5": 375.7,
+      "dda": 357.09
      },
-     "shaded_kwh_m2": 368.9,
-     "shaded_mj_m2": 1328.0,
-     "shading_loss_pct": 14.7,
+     "shaded_kwh_m2": 357.1,
+     "shaded_mj_m2": 1286.0,
+     "shading_loss_pct": 17.4,
      "spacing_convergence_kwh_m2": {
-      "0.125": 368.6,
-      "0.25": 368.88,
-      "0.5": 373.25,
-      "center": 377.56
+      "0.125": 356.67,
+      "0.25": 357.09,
+      "0.5": 345.5,
+      "center": 375.16
      },
-     "sunlit_hours_lowest_row_mean": 1707.9,
-     "sunlit_hours_other_rows_mean": 2053.6,
+     "sunlit_hours_lowest_row_mean": 1395.1,
+     "sunlit_hours_other_rows_mean": 2036.3,
      "unshaded_kwh_m2": 432.5
     },
     "kuzey": {
      "absorbed_kwh_m2_approx": 4.4,
      "area_m2": 3.0,
      "beam_hours": 543,
-     "mean_sunlit_fraction_beam_hours": 0.295,
+     "mean_sunlit_fraction_beam_hours": 0.292,
      "missing_dni_hours": 0,
-     "missing_dsm_samples": 532786,
+     "missing_dsm_samples": 328531,
      "n_points": 48,
-     "ray_step_band_kwh_m2": {
+     "ray_step_convergence_kwh_m2": {
+      "0.05": 5.48,
       "0.125": 5.51,
       "0.25": 5.54,
-      "0.5": 5.67
+      "0.5": 5.67,
+      "dda": 5.46
      },
      "shaded_kwh_m2": 5.5,
      "shaded_mj_m2": 20.0,
-     "shading_loss_pct": 75.8,
+     "shading_loss_pct": 76.1,
      "spacing_convergence_kwh_m2": {
-      "0.125": 5.59,
-      "0.25": 5.54,
-      "0.5": 5.6,
-      "center": 5.89
+      "0.125": 5.44,
+      "0.25": 5.46,
+      "0.5": 5.47,
+      "center": 5.74
      },
-     "sunlit_hours_lowest_row_mean": 145.6,
-     "sunlit_hours_other_rows_mean": 163.1,
+     "sunlit_hours_lowest_row_mean": 143.4,
+     "sunlit_hours_other_rows_mean": 161.7,
      "unshaded_kwh_m2": 22.9
     },
     "ust": {
-     "absorbed_kwh_m2_approx": 347.1,
+     "absorbed_kwh_m2_approx": 346.6,
      "area_m2": 2.0,
      "beam_hours": 3154,
-     "mean_sunlit_fraction_beam_hours": 0.728,
+     "mean_sunlit_fraction_beam_hours": 0.725,
      "missing_dni_hours": 0,
-     "missing_dsm_samples": 806924,
+     "missing_dsm_samples": 510972,
      "n_points": 32,
-     "ray_step_band_kwh_m2": {
+     "ray_step_convergence_kwh_m2": {
+      "0.05": 433.35,
       "0.125": 433.53,
       "0.25": 433.87,
-      "0.5": 434.54
+      "0.5": 434.54,
+      "dda": 433.22
      },
-     "shaded_kwh_m2": 433.9,
-     "shaded_mj_m2": 1562.0,
-     "shading_loss_pct": 10.0,
+     "shaded_kwh_m2": 433.2,
+     "shaded_mj_m2": 1560.0,
+     "shading_loss_pct": 10.2,
      "spacing_convergence_kwh_m2": {
-      "0.125": 433.88,
-      "0.25": 433.87,
-      "0.5": 434.02,
-      "center": 434.77
+      "0.125": 433.25,
+      "0.25": 433.22,
+      "0.5": 433.21,
+      "center": 433.58
      },
      "unshaded_kwh_m2": 482.3
     }
