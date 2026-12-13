@@ -1,0 +1,95 @@
+# Test ve doğrulama sonuçları
+
+Her kilometre taşındaki doğrulamaların özet sonuçları. Bu dosya bir
+günlüktür (log): yeni bir doğrulama yapıldığında en alta bir bölüm
+eklenir, eski sonuçlar silinmez. Sayılar `decisions/evidence/` altındaki
+JSON dosyalarından alınır; o dosyalar betiklerle yeniden üretilir.
+Kararların kendisi `decisions/README.md` içindedir.
+
+Konumlar: **açık** (OSM 911547088) ve **gölgeli** (kısmen gölgeli, OSM
+911547072). Ölçüt satırındaki ✅, kabul ölçütünün geçtiğini gösterir.
+
+## Birim ve analitik testler (pytest)
+
+`pytest` (çevrimdışı): **84 geçti**, 2 ağ testi varsayılan olarak atlandı
+(2026-12-13, Python 3.12, `pip install -e ".[dev,solweig]"`).
+
+| Dosya | Test | Kapsam |
+|---|---|---|
+| `test_solar.py` | 12 | Güneş konumu: SPA'ya karşı tüm TMY saatleri, gündönümü/ekinoks öğle yüksekliği, kırılma |
+| `test_irradiance.py` | 12 | Gölgesiz yüz ışınımı: analitik durumlar, pvlib `beam_component` 8760 saat |
+| `test_shadow.py` | 17 | Gölge: sentetik kulede boy ve yön (iki çekirdek), analitik alan, rastgele şehirde çekirdek tutarlılığı |
+| `test_dose.py` | 8 | Yıllık doz: sabit Güneş'te analitik değer, kısmi gölge, N yıl doğrusallığı |
+| `test_solweig_compare.py` | 11 | SOLWEIG: kulede nokta ışınıyla uyum, Rust = resmi UMEP, `scale` birim tuzağı, 3° erim sınırı |
+| `test_horizon.py` | 6 | Ufuk taraması: analitik duvar açısı, kuzeyden dilim birleşmesi |
+| `test_ahn.py` | 12 | DSM/DTM okuma: nodata → NaN, CRS, pencere dışı hata |
+| `test_pvgis.py` | 6 | TMY okuma: birimler, UTC, eksik değer NaN, eksik saat reddi |
+
+## M2 – Güneş konumu (K-013)
+
+Kaynak: `solar_validation.json` (`reproduce_solar_validation`).
+Referans: pvlib NREL SPA, h ≥ 5° olan 3961 TMY saati, 20 m engel.
+
+| Ölçü | NOAA (seçilen) | Spencer (1971) |
+|---|---|---|
+| En büyük yükseklik farkı | 0,008° | 0,514° |
+| En büyük azimut farkı | 0,013° | 0,516° |
+| En büyük gölge kenarı kayması | 0,33 m ✅ (ölçüt ≤ 1 m) | 21,1 m |
+| 1 m'yi aşan saat | 0 | 836 |
+
+Sabit yıl yerine kaynak yıl: sabit yıl gölgede 6,2–8,5 m kayma veriyordu.
+
+## M3 – Gölgesiz yüz ışınımı (K-015)
+
+Kaynak: `unshaded_irradiance.json`.
+
+- pvlib `beam_component` ile 8760 saatte fark ≤ 1e-9 W/m² ✅
+- Saat ortası tek an ile saat içi 12 alt örnek arasında yıllık fark:
+  üst −%0,21, güney −%0,26, batı −%0,56, doğu +%0,23, kuzey +%1,33
+- Ufuk altında atılan DNI: 1 saat, 0,07 kWh/m² (kırılmayla, K-017)
+
+## M4 – Gölge çekirdekleri (K-016, K-017)
+
+Kaynak: `shadow_validation.json` (`reproduce_shadow`).
+
+| Ölçü | Açık | Gölgeli |
+|---|---|---|
+| İki çekirdek tutarlılığı (nokta ışını vs harita) | 53 088 karşılaştırmada 0 uyuşmazlık ✅ | 53 088'de 0 ✅ |
+| Üst yüz yıllık, adım 0,5 / 0,25 / 0,125 / 0,0625 m (kWh/m²) | 477,11 / 476,80 / 476,75 / 476,73 | 435,12 / 434,77 / 434,58 / 433,87 |
+| Güneşli saat oranı (üst yüz merkezi) | %83 | %69 |
+
+Kırılma formülü SPA'nınkiyle h ≥ 0'da ≤ 0,002° farklı.
+
+## M5 – Yıllık yüz dozu (K-018)
+
+Kaynak: `annual_dose.json` (`reproduce_annual_dose`).
+
+- Gölgesiz yatay doz PVGIS'in GHI − DHI toplamıyla: 482,3 / 482,9 kWh/m²,
+  **−%0,12** ✅
+- Gölgesiz yüzler M3 ile: fark ≤ 0,1 kWh/m² ✅
+- Izgara yakınsaması (gölgeli konum, kWh/m²; merkez / 0,5 / 0,25 / 0,125 m):
+  batı 139,18 / 131,30 / 128,96 / 128,79; güney 377,56 / 373,25 / 368,88 /
+  368,60. 0,25 ile 0,125 m arası ≤ 0,3 kWh/m² (%0,2) ✅
+
+## M6 – SOLWEIG çapraz doğrulaması (K-020)
+
+Kaynak: `solweig_comparison.json` (`reproduce_solweig`, ~35 dk).
+Büyüklük: konumun 10 m çevresindeki zemin piksellerinde yıllık yatay
+doğrudan ışınım. SOLWEIG `solweig` 0.1.0b106 (Rust), kendi SPA Güneşiyle.
+
+| Ölçü | Açık | Gölgeli | Ölçüt |
+|---|---|---|---|
+| Biz (kWh/m²) | 452,79 | 377,76 | |
+| SOLWEIG (kWh/m²) | 454,57 | 383,30 | |
+| Fark | **+%0,39** ✅ | **+%1,47** ✅ | ≤ %2 |
+| Gölge kenarı dışında saatlik uyum | %99,86 ✅ | %99,90 ✅ | ≥ %99 |
+| Gölgesiz yatay fark (yalnız Güneş) | −%0,002 | −%0,002 | |
+
+- "Gölgeli, açıktan % daha az": biz %16,57, SOLWEIG %15,68 →
+  **−0,89 puan** ✅ (ölçüt ≤ 1 puan)
+- Güneş konumu farkı ≤ 0,015°; farkın tamamı gölgeden.
+- Rust ile resmi UMEP Python kodu: 24 karede 34,56 milyon pikselde
+  1 uyuşmazlık.
+- Açık soru: nokta ışını adımı (0,125 / 0,25 / 0,5 m) gölgeli konumda
+  sonucu SOLWEIG'e göre −%2,6 / −%1,3 / −%0,5 yapıyor (yere yakın alıcı,
+  `decisions/README.md`).

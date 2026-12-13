@@ -89,6 +89,7 @@ src/pantarhei/
   viz.py             İsteğe bağlı ([viz], matplotlib) gölge animasyonu ve kutup diyagramı -> outputs/
 tests/               pytest testleri (varsayılan olarak çevrimdışı)
 decisions/           README.md: tek, kısa karar kaydı (kesinleşmiş + açık sorular)
+  test_sonuclari.md  Test ve doğrulama sonuçları günlüğü (her taşta en alta yeni bölüm eklenir)
   evidence/          Karar tablosundaki sayıları üreten betiklerin deterministik çıktıları
 ROADMAP.md           Sıralı kilometre taşları (M0..); "bitti" kriterleri
 reports/, research_notes/   Malzeme araştırması (kaynaklar, α değeri)
