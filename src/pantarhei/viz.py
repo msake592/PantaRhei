@@ -240,8 +240,10 @@ def placement(out: Path, map_npz: Path = OUT / "m7" / "placement_map.npz",
     for label, color in (("best", "lime"), ("worst", "red")):
         ch = ev["search"][label][0]["chosen"]
         _box_outline(ax, ch["x"], ch["y"], ch["yaw_deg"], box_l * 3, box_w * 3, color=color, lw=2)
-        ax.text(ch["x"] + 3, ch["y"] - 5, f"{'en az' if label == 'best' else 'en çok'}: {ch['total_kwh']:.0f}",
-                color=color, fontsize=9)
+        right = ch["x"] > (ext[0] + ext[1]) / 2  # metni haritanın içine doğru yaz
+        ax.text(ch["x"] + (-4 if right else 4), ch["y"] - 6,
+                f"{'en az' if label == 'best' else 'en çok'}: {ch['total_kwh']:.0f}",
+                color=color, fontsize=9, ha="right" if right else "left")
     ax.set_title("Yıllık doğrudan ışınım, kutu toplamı\n(geçersiz: ağaç/bina/su altı; kutu çerçevesi 3× büyütülmüş)")
     ax.set_xlabel("RD x (m)")
     ax.set_ylabel("RD y (m)")

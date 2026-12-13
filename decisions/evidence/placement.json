@@ -1,0 +1,699 @@
+{
+  "decisions": [
+    "K-023",
+    "K-022",
+    "K-018",
+    "K-014",
+    "K-017",
+    "K-015"
+  ],
+  "inputs": {
+    "box_m": [
+      2.0,
+      1.0,
+      1.5
+    ],
+    "config": "configs/m7_placement.toml",
+    "default_box": true,
+    "dsm_sha256": "32c520881a39a8f296bcded4c3d2012a5d242cf1204db3304dc86b2992959af1",
+    "dtm_sha256": "08878c5a3ec7e1bcfb7e0c2430d873a368d97a972271d056eec8022ce774c045",
+    "map_window_center_rd": [
+      132584.0,
+      456327.0
+    ],
+    "map_window_half_size_m": 360.0,
+    "pedestal_m": 0.0,
+    "search": {
+      "full_spacing_m": 0.25,
+      "min_separation_m": 6.0,
+      "n_candidates": 5,
+      "rank_check": 10,
+      "refine_half_m": 1.5,
+      "refine_step_m": 0.5,
+      "yaw_step_deg": 15.0
+    },
+    "sun_at": [
+      52.09474,
+      5.060092
+    ],
+    "tmy_file": "pvgis_tmy_usehorizon0.json",
+    "tmy_sha256": "73d5835573c5e7d20c3619a7876a87e2271420d47e488206ec481068d1880c8d"
+  },
+  "map": {
+    "box_total_kwh_percentiles": {
+      "p0": 377.8,
+      "p100": 3083.4,
+      "p25": 2275.8,
+      "p5": 1528.8,
+      "p50": 2752.3,
+      "p75": 3028.9,
+      "p95": 3069.1
+    },
+    "buffer_m": 285.0,
+    "extent_rd_m": [
+      132534.0,
+      456252.0,
+      132634.0,
+      456402.0
+    ],
+    "face_kwh_m2_p50": {
+      "bati": 230.2,
+      "dogu": 219.3,
+      "guney": 401.1,
+      "kuzey": 8.8,
+      "ust": 458.1
+    },
+    "grid_m": 2.0,
+    "invalid_reasons": {
+      "merkezde DTM yok": 211,
+      "taban zemin değil": 1020,
+      "tabanda DSM/DTM yok": 239
+    },
+    "map_sha256": "696342e885d1f96a4ff90074bb0b48922c46ea12373259109e909e6bfb30a812",
+    "n_points": 3876,
+    "n_valid": 2406,
+    "screen": "yüz merkezleri (5 nokta), yaw 0",
+    "unshaded_box_total_kwh": 3147.6,
+    "worst_face_counts": {
+      "bati": 9,
+      "dogu": 8,
+      "guney": 7,
+      "kuzey": 0,
+      "ust": 2382
+    }
+  },
+  "milestone": "M7",
+  "placements": {
+    "acik": {
+      "full": {
+        "dtm_range_m": 0.062,
+        "faces_kwh_m2": {
+          "bati": 270.2,
+          "dogu": 216.3,
+          "guney": 425.3,
+          "kuzey": 10.6,
+          "ust": 475.8
+        },
+        "ground_z_m": 0.765,
+        "max_object_m": 0.0,
+        "total_kwh": 2989.1,
+        "valid": true,
+        "worst_face": "ust",
+        "worst_face_kwh_m2": 475.8,
+        "x": 132596.6,
+        "y": 456285.71,
+        "yaw_deg": 0.0
+      },
+      "full_minus_m5_pct": -0.19,
+      "m5_box_total_kwh": 2994.8,
+      "map_percentile_screen": 66.9,
+      "screen": {
+        "dtm_range_m": 0.062,
+        "faces_kwh_m2": {
+          "bati": 271.1,
+          "dogu": 215.8,
+          "guney": 425.9,
+          "kuzey": 10.5,
+          "ust": 477.0
+        },
+        "ground_z_m": 0.765,
+        "max_object_m": 0.0,
+        "total_kwh": 2993.5,
+        "valid": true,
+        "worst_face": "ust",
+        "worst_face_kwh_m2": 477.0,
+        "x": 132596.6,
+        "y": 456285.71,
+        "yaw_deg": 0.0
+      },
+      "screen_error_pct": 0.15
+    },
+    "golgeli": {
+      "full": {
+        "dtm_range_m": 0.093,
+        "faces_kwh_m2": {
+          "bati": 119.0,
+          "dogu": 216.9,
+          "guney": 363.0,
+          "kuzey": 5.3,
+          "ust": 433.1
+        },
+        "ground_z_m": 1.972,
+        "max_object_m": 0.296,
+        "total_kwh": 2475.0,
+        "valid": true,
+        "worst_face": "ust",
+        "worst_face_kwh_m2": 433.1,
+        "x": 132571.64,
+        "y": 456367.81,
+        "yaw_deg": 0.0
+      },
+      "full_minus_m5_pct": 0.21,
+      "m5_box_total_kwh": 2469.9,
+      "map_percentile_screen": 39.2,
+      "screen": {
+        "dtm_range_m": 0.093,
+        "faces_kwh_m2": {
+          "bati": 140.1,
+          "dogu": 220.9,
+          "guney": 375.4,
+          "kuzey": 4.7,
+          "ust": 433.3
+        },
+        "ground_z_m": 1.972,
+        "max_object_m": 0.296,
+        "total_kwh": 2548.2,
+        "valid": true,
+        "worst_face": "ust",
+        "worst_face_kwh_m2": 433.3,
+        "x": 132571.64,
+        "y": 456367.81,
+        "yaw_deg": 0.0
+      },
+      "screen_error_pct": 2.96
+    },
+    "golgeli_vs_acik_less_pct": 17.2,
+    "golgeli_yaw90": {
+      "full": {
+        "dtm_range_m": 0.029,
+        "faces_kwh_m2": {
+          "bati": 5.5,
+          "dogu": 369.7,
+          "guney": 132.8,
+          "kuzey": 221.0,
+          "ust": 433.5
+        },
+        "ground_z_m": 1.972,
+        "max_object_m": 0.0,
+        "total_kwh": 2491.1,
+        "valid": true,
+        "worst_face": "ust",
+        "worst_face_kwh_m2": 433.5,
+        "x": 132571.64,
+        "y": 456367.81,
+        "yaw_deg": 90.0
+      },
+      "map_percentile_screen": 38.1,
+      "screen": {
+        "dtm_range_m": 0.029,
+        "faces_kwh_m2": {
+          "bati": 5.7,
+          "dogu": 370.6,
+          "guney": 140.8,
+          "kuzey": 224.7,
+          "ust": 433.3
+        },
+        "ground_z_m": 1.972,
+        "max_object_m": 0.0,
+        "total_kwh": 2527.6,
+        "valid": true,
+        "worst_face": "ust",
+        "worst_face_kwh_m2": 433.3,
+        "x": 132571.64,
+        "y": 456367.81,
+        "yaw_deg": 90.0
+      },
+      "screen_error_pct": 1.46
+    }
+  },
+  "screen_vs_full": {
+    "groups_separated": true,
+    "highest": {
+      "full_kwh": {
+        "max": 3084.3,
+        "min": 3079.2
+      },
+      "n": 10,
+      "screen_error_pct": {
+        "max": 0.08,
+        "median": -0.03,
+        "min": -0.06
+      },
+      "spearman": 0.261
+    },
+    "lowest": {
+      "full_kwh": {
+        "max": 771.7,
+        "min": 349.7
+      },
+      "n": 10,
+      "screen_error_pct": {
+        "max": 11.3,
+        "median": 0.35,
+        "min": -5.95
+      },
+      "spearman": 0.879
+    }
+  },
+  "search": {
+    "best": [
+      {
+        "chosen": {
+          "dtm_range_m": 0.067,
+          "faces_kwh_m2": {
+            "bati": 0.0,
+            "dogu": 79.8,
+            "guney": 0.2,
+            "kuzey": 11.0,
+            "ust": 52.8
+          },
+          "ground_z_m": 1.111,
+          "max_object_m": 0.0,
+          "total_kwh": 258.8,
+          "valid": true,
+          "worst_face": "dogu",
+          "worst_face_kwh_m2": 79.8,
+          "x": 132631.5,
+          "y": 456337.0,
+          "yaw_deg": 15.0
+        },
+        "coarse": {
+          "screen_kwh": 377.8,
+          "x": 132630.0,
+          "y": 456338.0
+        },
+        "refine_valid": 30,
+        "refined_screen_kwh": 254.1,
+        "yaw_full_kwh": {
+          "0": 261.5,
+          "105": 352.3,
+          "120": 357.3,
+          "135": 358.3,
+          "15": 258.8,
+          "150": 340.7,
+          "165": 305.7,
+          "30": 299.1,
+          "45": 329.4,
+          "60": 345.8,
+          "75": 356.7,
+          "90": 352.7
+        },
+        "yaw_spread_pct": 38.46
+      },
+      {
+        "chosen": {
+          "dtm_range_m": 0.11,
+          "faces_kwh_m2": {
+            "bati": 0.0,
+            "dogu": 137.6,
+            "guney": 8.2,
+            "kuzey": 11.3,
+            "ust": 104.8
+          },
+          "ground_z_m": 1.004,
+          "max_object_m": 0.0,
+          "total_kwh": 474.6,
+          "valid": true,
+          "worst_face": "dogu",
+          "worst_face_kwh_m2": 137.6,
+          "x": 132622.0,
+          "y": 456344.0,
+          "yaw_deg": 15.0
+        },
+        "coarse": {
+          "screen_kwh": 541.7,
+          "x": 132622.0,
+          "y": 456344.0
+        },
+        "refine_valid": 14,
+        "refined_screen_kwh": 541.7,
+        "yaw_full_kwh": {
+          "0": 500.9,
+          "105": null,
+          "120": 626.6,
+          "135": 627.4,
+          "15": 474.6,
+          "150": 607.6,
+          "165": 567.5,
+          "30": 508.8,
+          "45": null,
+          "60": null,
+          "75": 611.3,
+          "90": null
+        },
+        "yaw_spread_pct": 32.2
+      },
+      {
+        "chosen": {
+          "dtm_range_m": 0.059,
+          "faces_kwh_m2": {
+            "bati": 135.6,
+            "dogu": 62.3,
+            "guney": 3.8,
+            "kuzey": 6.0,
+            "ust": 99.8
+          },
+          "ground_z_m": 1.91,
+          "max_object_m": 0.0,
+          "total_kwh": 525.8,
+          "valid": true,
+          "worst_face": "bati",
+          "worst_face_kwh_m2": 135.6,
+          "x": 132632.5,
+          "y": 456395.5,
+          "yaw_deg": 0.0
+        },
+        "coarse": {
+          "screen_kwh": 690.3,
+          "x": 132634.0,
+          "y": 456396.0
+        },
+        "refine_valid": 11,
+        "refined_screen_kwh": 505.0,
+        "yaw_full_kwh": {
+          "0": 525.8,
+          "105": 695.3,
+          "120": 697.3,
+          "135": 683.7,
+          "15": 556.3,
+          "150": 630.3,
+          "165": 568.4,
+          "30": 625.7,
+          "45": 675.9,
+          "60": 696.5,
+          "75": 705.4,
+          "90": null
+        },
+        "yaw_spread_pct": 34.15
+      },
+      {
+        "chosen": {
+          "dtm_range_m": 0.039,
+          "faces_kwh_m2": {
+            "bati": 4.2,
+            "dogu": 132.4,
+            "guney": 7.1,
+            "kuzey": 14.5,
+            "ust": 134.8
+          },
+          "ground_z_m": 1.605,
+          "max_object_m": 0.0,
+          "total_kwh": 539.6,
+          "valid": true,
+          "worst_face": "ust",
+          "worst_face_kwh_m2": 134.8,
+          "x": 132574.0,
+          "y": 456343.5,
+          "yaw_deg": 15.0
+        },
+        "coarse": {
+          "screen_kwh": 738.5,
+          "x": 132574.0,
+          "y": 456344.0
+        },
+        "refine_valid": 30,
+        "refined_screen_kwh": 534.4,
+        "yaw_full_kwh": {
+          "0": 556.2,
+          "105": null,
+          "120": 649.2,
+          "135": 650.9,
+          "15": 539.6,
+          "150": 632.2,
+          "165": 595.4,
+          "30": 550.6,
+          "45": null,
+          "60": null,
+          "75": 614.6,
+          "90": null
+        },
+        "yaw_spread_pct": 20.64
+      },
+      {
+        "chosen": {
+          "dtm_range_m": 0.061,
+          "faces_kwh_m2": {
+            "bati": 6.6,
+            "dogu": 188.4,
+            "guney": 13.8,
+            "kuzey": 11.0,
+            "ust": 119.1
+          },
+          "ground_z_m": 1.84,
+          "max_object_m": 0.0,
+          "total_kwh": 605.1,
+          "valid": true,
+          "worst_face": "dogu",
+          "worst_face_kwh_m2": 188.4,
+          "x": 132620.0,
+          "y": 456360.0,
+          "yaw_deg": 15.0
+        },
+        "coarse": {
+          "screen_kwh": 643.6,
+          "x": 132620.0,
+          "y": 456360.0
+        },
+        "refine_valid": 16,
+        "refined_screen_kwh": 643.6,
+        "yaw_full_kwh": {
+          "0": 660.2,
+          "105": 769.7,
+          "120": 781.5,
+          "135": 781.6,
+          "15": 605.1,
+          "150": 767.2,
+          "165": 727.9,
+          "30": 609.6,
+          "45": 656.3,
+          "60": 713.6,
+          "75": 752.0,
+          "90": 754.8
+        },
+        "yaw_spread_pct": 29.16
+      }
+    ],
+    "worst": [
+      {
+        "chosen": {
+          "dtm_range_m": 0.029,
+          "faces_kwh_m2": {
+            "bati": 48.7,
+            "dogu": 413.6,
+            "guney": 169.1,
+            "kuzey": 352.1,
+            "ust": 481.2
+          },
+          "ground_z_m": 1.976,
+          "max_object_m": 0.0,
+          "total_kwh": 3219.7,
+          "valid": true,
+          "worst_face": "ust",
+          "worst_face_kwh_m2": 481.2,
+          "x": 132572.5,
+          "y": 456258.0,
+          "yaw_deg": 120.0
+        },
+        "coarse": {
+          "screen_kwh": 3076.9,
+          "x": 132574.0,
+          "y": 456258.0
+        },
+        "refine_valid": 49,
+        "refined_screen_kwh": 3081.6,
+        "yaw_full_kwh": {
+          "0": 3079.9,
+          "105": 3206.2,
+          "120": 3219.7,
+          "135": 3210.4,
+          "15": 3086.1,
+          "150": 3179.3,
+          "165": 3123.7,
+          "30": 3131.9,
+          "45": 3174.0,
+          "60": 3199.6,
+          "75": 3207.1,
+          "90": 3200.7
+        },
+        "yaw_spread_pct": 4.54
+      },
+      {
+        "chosen": {
+          "dtm_range_m": 0.044,
+          "faces_kwh_m2": {
+            "bati": 48.6,
+            "dogu": 415.8,
+            "guney": 167.8,
+            "kuzey": 352.4,
+            "ust": 481.0
+          },
+          "ground_z_m": 1.967,
+          "max_object_m": 0.0,
+          "total_kwh": 3219.3,
+          "valid": true,
+          "worst_face": "ust",
+          "worst_face_kwh_m2": 481.0,
+          "x": 132568.5,
+          "y": 456262.5,
+          "yaw_deg": 120.0
+        },
+        "coarse": {
+          "screen_kwh": 3083.4,
+          "x": 132568.0,
+          "y": 456262.0
+        },
+        "refine_valid": 49,
+        "refined_screen_kwh": 3085.2,
+        "yaw_full_kwh": {
+          "0": 3082.5,
+          "105": 3207.5,
+          "120": 3219.3,
+          "135": 3209.5,
+          "15": 3089.8,
+          "150": 3178.9,
+          "165": 3124.6,
+          "30": 3135.7,
+          "45": 3176.8,
+          "60": 3201.8,
+          "75": 3209.3,
+          "90": 3202.3
+        },
+        "yaw_spread_pct": 4.44
+      },
+      {
+        "chosen": {
+          "dtm_range_m": 0.135,
+          "faces_kwh_m2": {
+            "bati": 48.8,
+            "dogu": 414.8,
+            "guney": 167.9,
+            "kuzey": 352.5,
+            "ust": 481.1
+          },
+          "ground_z_m": 1.968,
+          "max_object_m": 0.0,
+          "total_kwh": 3218.8,
+          "valid": true,
+          "worst_face": "ust",
+          "worst_face_kwh_m2": 481.1,
+          "x": 132563.5,
+          "y": 456262.0,
+          "yaw_deg": 120.0
+        },
+        "coarse": {
+          "screen_kwh": 3077.1,
+          "x": 132562.0,
+          "y": 456262.0
+        },
+        "refine_valid": 49,
+        "refined_screen_kwh": 3080.0,
+        "yaw_full_kwh": {
+          "0": 3081.1,
+          "105": 3206.2,
+          "120": 3218.8,
+          "135": 3209.6,
+          "15": 3087.2,
+          "150": 3178.6,
+          "165": 3124.0,
+          "30": 3133.9,
+          "45": 3176.1,
+          "60": 3200.8,
+          "75": 3208.2,
+          "90": 3201.3
+        },
+        "yaw_spread_pct": 4.47
+      },
+      {
+        "chosen": {
+          "dtm_range_m": 0.362,
+          "faces_kwh_m2": {
+            "bati": 48.4,
+            "dogu": 415.6,
+            "guney": 165.2,
+            "kuzey": 352.7,
+            "ust": 480.9
+          },
+          "ground_z_m": 1.959,
+          "max_object_m": 0.0,
+          "total_kwh": 3211.3,
+          "valid": true,
+          "worst_face": "ust",
+          "worst_face_kwh_m2": 480.9,
+          "x": 132565.0,
+          "y": 456266.5,
+          "yaw_deg": 120.0
+        },
+        "coarse": {
+          "screen_kwh": 3075.3,
+          "x": 132564.0,
+          "y": 456268.0
+        },
+        "refine_valid": 49,
+        "refined_screen_kwh": 3081.4,
+        "yaw_full_kwh": {
+          "0": 3078.6,
+          "105": 3199.9,
+          "120": 3211.3,
+          "135": 3201.4,
+          "15": 3086.9,
+          "150": 3172.1,
+          "165": 3119.5,
+          "30": 3132.0,
+          "45": 3171.1,
+          "60": 3194.9,
+          "75": 3202.0,
+          "90": 3194.8
+        },
+        "yaw_spread_pct": 4.31
+      },
+      {
+        "chosen": {
+          "dtm_range_m": 0.038,
+          "faces_kwh_m2": {
+            "bati": 46.4,
+            "dogu": 417.4,
+            "guney": 164.1,
+            "kuzey": 350.5,
+            "ust": 480.5
+          },
+          "ground_z_m": 1.767,
+          "max_object_m": 0.0,
+          "total_kwh": 3200.6,
+          "valid": true,
+          "worst_face": "ust",
+          "worst_face_kwh_m2": 480.5,
+          "x": 132568.0,
+          "y": 456278.5,
+          "yaw_deg": 120.0
+        },
+        "coarse": {
+          "screen_kwh": 3077.0,
+          "x": 132568.0,
+          "y": 456278.0
+        },
+        "refine_valid": 49,
+        "refined_screen_kwh": 3078.5,
+        "yaw_full_kwh": {
+          "0": 3076.1,
+          "105": 3189.9,
+          "120": 3200.6,
+          "135": 3190.6,
+          "15": 3083.0,
+          "150": 3164.3,
+          "165": 3116.2,
+          "30": 3125.6,
+          "45": 3162.6,
+          "60": 3186.3,
+          "75": 3194.3,
+          "90": 3185.7
+        },
+        "yaw_spread_pct": 4.05
+      }
+    ]
+  },
+  "summary": {
+    "best": {
+      "x": 132631.5,
+      "y": 456337.0,
+      "yaw_deg": 15.0
+    },
+    "best_total_kwh": 258.8,
+    "best_vs_worst_less_pct": 91.96,
+    "worst": {
+      "x": 132572.5,
+      "y": 456258.0,
+      "yaw_deg": 120.0
+    },
+    "worst_total_kwh": 3219.7
+  }
+}

@@ -86,7 +86,10 @@ src/pantarhei/
   reproduce_annual_dose.py  İki konumun yıllık yüz dozları, ızgara ve adım→DDA yakınsaması, PVGIS kontrolü -> decisions/evidence/
   solweig_compare.py SOLWEIG (UMEP) Güneşi ve gölge maskesi sarmalayıcıları, isteğe bağlı [solweig] (K-020)
   reproduce_solweig.py  M6 çapraz doğrulama: zemin piksellerinde yıllık yatay doğrudan -> decisions/evidence/
+  placement.py       M7: döndürülmüş kutu, taban maskeleme (DSM → DTM), geçerlilik, TOML girdi (K-023)
+  reproduce_placement.py  M7 doz haritası, tarama–tam hatası, ince arama + yönelim -> decisions/evidence/
   viz.py             İsteğe bağlı ([viz], matplotlib) gölge animasyonu ve kutup diyagramı -> outputs/
+configs/             Girdi dosyaları (m7_placement.toml: kutu, harita alanı, arama)
 tests/               pytest testleri (varsayılan olarak çevrimdışı)
 decisions/           README.md: tek, kısa karar kaydı (kesinleşmiş + açık sorular)
   test_sonuclari.md  Test ve doğrulama sonuçları günlüğü (her taşta en alta yeni bölüm eklenir)
@@ -96,7 +99,7 @@ reports/, research_notes/   Malzeme araştırması (kaynaklar, α değeri)
 data/                Ham veri; git dışı (gitignored)
 ```
 
-M6 bitti (SOLWEIG çapraz doğrulaması `reproduce_solweig`, K-020); nokta ışını tam piksel geçişine çevrildi (K-022). Sıradaki aşama için `ROADMAP.md`'ye bak, başlamadan kullanıcıya sor.
+M7 bitti (parametrik yerleştirme, doz haritası ve arama `reproduce_placement`, K-023). Sıradaki aşama için `ROADMAP.md`'ye bak, başlamadan kullanıcıya sor.
 
 ## Kurulum, test, çalıştırma
 
@@ -106,14 +109,15 @@ Python >= 3.11.
 pip install -e ".[dev]"          # numpy, pandas, requests, rasterio, pyproj + pytest, pvlib
 pytest                           # çevrimdışı testler (-m 'not network' varsayılan)
 pytest -m network                # (varsa) internet gerektiren testler
-python -m pantarhei.fetch        # PVGIS TMY + AHN (--half-size 300) indirir -> data/raw (ağ gerekir)
+python -m pantarhei.fetch        # PVGIS TMY + AHN (--half-size 300, M7 haritası --map-half-size 360) -> data/raw (ağ gerekir)
 python -m pantarhei.reproduce_site_selection   # konum seçimi sayıları -> decisions/evidence/
 python -m pantarhei.reproduce_solar_validation # güneş konumu doğrulaması -> decisions/evidence/ (pvlib gerekir)
 python -m pantarhei.reproduce_unshaded_irradiance # gölgesiz yüz ışınımı -> decisions/evidence/
 python -m pantarhei.reproduce_shadow             # gölge çekirdekleri doğrulaması -> decisions/evidence/ (~3 dk)
 python -m pantarhei.reproduce_annual_dose        # M5 yıllık yüz dozları -> decisions/evidence/ (~1,5 dk)
+python -m pantarhei.reproduce_placement          # M7 doz haritası + arama -> decisions/evidence/, outputs/m7/ (~11 dk, 4 çekirdek)
 pip install -e ".[solweig]" && python -m pantarhei.reproduce_solweig  # M6 -> decisions/evidence/ (~35 dk)
-pip install -e ".[viz]" && python -m pantarhei.viz synthetic|day|polar   # görsel doğrulama -> outputs/
+pip install -e ".[viz]" && python -m pantarhei.viz synthetic|day|polar|placement   # görsel doğrulama -> outputs/
 ```
 
 Ayrı bir build adımı yoktur (saf Python paketi); "build" doğrulaması

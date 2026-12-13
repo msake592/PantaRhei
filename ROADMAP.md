@@ -151,17 +151,24 @@ SOLWEIG'in rolü artık ağırlıkla doğrulama (K-005).
 **Bitti:** karşılaştırma tablosu var (`decisions/evidence/solweig_comparison.json`);
 tutarsızlıklar açıklanmış ya da açık sorun olarak not edilmiş.
 
-## M7 – Parametrik yerleştirme ⬜
+## M7 – Parametrik yerleştirme ✅
 
-Kutu artık sabit değil: konum, yön ve boyut girdi olur.
+Kutu artık sabit değil: konum, yön ve boyut girdi olur (K-023).
 
-- [ ] Girdiler (config): kutu konumu (x, y), yönelim, boyut, yükseklik /
-      kaide
-- [ ] Kutu tabanının DSM'den maskelenmesi (kutu ızgaraya oturmaz; K-021,
-      K-022 notları)
-- [ ] Alan boyunca yıllık doz haritası: "en çok / en az güneş nerede"
-- [ ] Yerleştirme ve yönelim eniyilemesi (arama yöntemi seçimi kritik
-      karar; önce seçenekler sunulur)
+- [x] Girdiler (config): kutu konumu (x, y), yönelim, boyut, kaide
+      (`configs/m7_placement.toml`, `placement.load_config`)
+- [x] Kutu tabanının DSM'den maskelenmesi: merkezi tabanda kalan piksel
+      DSM → DTM; taban zemin değilse yerleşim geçersiz (NaN) (`placement.py`)
+- [x] Alan boyunca yıllık doz haritası: iki konumu kapsayan 100 × 150 m,
+      2 m ızgara, yüz merkezli tarama; iki konumun dağılımdaki yeri
+      (açık yüzdelik 67, gölgeli 39)
+- [x] Yerleştirme ve yönelim eniyilemesi: ızgara tarama + ince arama,
+      kümelerde tam hesap ve [0, 180) yönelim (K-023)
+
+Sonuç (kutu toplamı, kWh/yıl): harita medyanı 2752; en az 258,8, en çok
+3219,7. Tam hesapla gölgeli konum açıktan %17,2 daha az (M5 %17,5; fark
+pencere hizası ve tek Güneş, bkz. `decisions/test_sonuclari.md`).
+Kanıt: `decisions/evidence/placement.json`.
 
 **Bitti:** verilen bir alanda doz haritası üretiliyor; eniyi/en kötü
 yerleşim raporlanıyor; kutu maskeleme testli.
@@ -203,11 +210,6 @@ varsayımlar ve kaynaklar yazılı.
 ---
 
 ## MVP sonrası
-
-Parametrik yerleştirme aşamasına (M7) not:
-nokta ışını tam piksel geçişine (Amanatides–Woo DDA) çevrildi (K-022);
-kutu tabanının DSM'den maskelenmesi bu aşamada yapılacak (kutu ızgaraya
-oturmayacak).
 
 Aşama 2 (difüz, UV, yüzey sıcaklığı) M8'e alındı. Sonrası (bkz.
 `README.md`): kaynaklı malzeme parametreleriyle hasar modeli → iklim

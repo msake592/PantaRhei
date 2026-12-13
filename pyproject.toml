@@ -20,7 +20,7 @@ dependencies = [
 [project.optional-dependencies]
 # pvlib yalnızca testlerde bağımsız güneş konumu referansı (NREL SPA) olarak kullanılır.
 dev = ["pytest", "pvlib"]
-# Görsel doğrulama (M4) ve sunum (M7) animasyonları; çekirdek bunu içe aktarmaz.
+# Görsel doğrulama (M4) ve sunum (M9) animasyonları; M7 doz haritası görseli; çekirdek bunu içe aktarmaz.
 viz = ["matplotlib"]
 # M6 çapraz doğrulama (K-020); çekirdek bunu içe aktarmaz. İkisi de GPL-3.0.
 # solweig: Rust + Python (UMEP-dev), tüm yıl. umep-solweig: UMEP'in resmi
