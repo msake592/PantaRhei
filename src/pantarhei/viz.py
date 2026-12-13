@@ -8,6 +8,7 @@ Kullanım:
     python -m pantarhei.viz synthetic           # kule sahnesi + analitik gölge ucu
     python -m pantarhei.viz day --date 2025-06-21 [--site golgeli] [--minutes 15]
     python -m pantarhei.viz polar               # güneş yolu + ufuk profili (iki konum)
+    python -m pantarhei.viz placement           # M7 yıllık doz haritası + dağılım (reproduce_placement sonrası)
 
 Haritada yalnızca konum çevresindeki iç bölge gösterilir (varsayılan ±100 m);
 hesap bütün 300 m'lik pencerede yapılır, kenar kuralı K-014. Uzantı .mp4
@@ -202,6 +203,67 @@ def polar(out: Path, days: tuple[str, ...] = ("2025-03-20", "2025-06-21", "2025-
     return out
 
 
+def _box_outline(ax, x: float, y: float, yaw_deg: float, length: float, width: float, **kw) -> None:
+    c, s = np.cos(np.radians(yaw_deg)), np.sin(np.radians(yaw_deg))
+    u = np.array([-1, 1, 1, -1, -1]) * length / 2
+    w = np.array([-1, -1, 1, 1, -1]) * width / 2
+    ax.plot(x + u * c + w * s, y + w * c - u * s, **kw)
+
+
+def placement(out: Path, map_npz: Path = OUT / "m7" / "placement_map.npz",
+              evidence: Path = Path("decisions/evidence/placement.json")) -> Path:
+    """M7 haritası: kutu toplamı (kWh/yıl, tarama) + konumların dağılımdaki yeri."""
+    import json
+
+    from pantarhei.config import MAP_WINDOW_KEY
+
+    d = np.load(map_npz)
+    ev = json.loads(evidence.read_text())
+    gx, gy, total = d["x"], d["y"], d["total"]
+    g = float(gx[1] - gx[0])
+    ext = [gx[0] - g / 2, gx[-1] + g / 2, gy[-1] - g / 2, gy[0] + g / 2]
+    half = ev["inputs"]["map_window_half_size_m"]
+    dsm = load_raster(fetch.ahn_path(Path("data/raw"), MAP_WINDOW_KEY, "dsm_05m", half))
+    r0, c0 = dsm.rowcol(ext[0], ext[3])
+    r1, c1 = dsm.rowcol(ext[1] - 1e-6, ext[2] + 1e-6)
+    hs = _hillshade(dsm.values[r0 : r1 + 1, c0 : c1 + 1], min(dsm.pixel_size_m))
+    box_l, box_w, _ = ev["inputs"]["box_m"]
+
+    fig, (ax, axh) = plt.subplots(1, 2, figsize=(12, 7), gridspec_kw={"width_ratios": [1.1, 1]})
+    ax.imshow(hs, cmap="gray", extent=ext, origin="upper")
+    im = ax.imshow(np.ma.masked_invalid(total), cmap="magma", extent=ext, origin="upper", alpha=0.8)
+    fig.colorbar(im, ax=ax, shrink=0.7, label="kutu toplamı, kWh/yıl (yaw 0, tarama)")
+    for key, site in SITES.items():
+        x, y = site.rd()
+        ax.plot(x, y, "o", mfc="none", mec="cyan", ms=12, mew=2)
+        ax.text(x + 3, y + 3, site.name, color="cyan", fontsize=9)
+    for label, color in (("best", "lime"), ("worst", "red")):
+        ch = ev["search"][label][0]["chosen"]
+        _box_outline(ax, ch["x"], ch["y"], ch["yaw_deg"], box_l * 3, box_w * 3, color=color, lw=2)
+        ax.text(ch["x"] + 3, ch["y"] - 5, f"{'en az' if label == 'best' else 'en çok'}: {ch['total_kwh']:.0f}",
+                color=color, fontsize=9)
+    ax.set_title("Yıllık doğrudan ışınım, kutu toplamı\n(geçersiz: ağaç/bina/su altı; kutu çerçevesi 3× büyütülmüş)")
+    ax.set_xlabel("RD x (m)")
+    ax.set_ylabel("RD y (m)")
+
+    tv = total[np.isfinite(total)]
+    axh.hist(tv, bins=60, color="0.6")
+    for key, color in (("golgeli", "tab:blue"), ("acik", "tab:orange")):
+        pb = ev["placements"].get(key)
+        if pb and pb["screen"]["valid"]:
+            v = pb["screen"]["total_kwh"]
+            axh.axvline(v, color=color, lw=2, label=f"{SITES[key].name}: {v:.0f} (yüzdelik {pb['map_percentile_screen']:.0f})")
+    axh.set_xlabel("kutu toplamı, kWh/yıl")
+    axh.set_ylabel("harita noktası sayısı")
+    axh.set_title("Haritadaki dağılım ve iki aday konum")
+    axh.legend(fontsize=8)
+    fig.tight_layout()
+    out.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out, dpi=120, bbox_inches="tight")
+    plt.close(fig)
+    return out
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -215,8 +277,12 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--out", type=Path)
     p = sub.add_parser("polar")
     p.add_argument("--out", type=Path, default=OUT / "sun_path_horizon.png")
+    p = sub.add_parser("placement")
+    p.add_argument("--out", type=Path, default=OUT / "m7" / "placement_map.png")
     args = parser.parse_args(argv)
-    if args.cmd == "synthetic":
+    if args.cmd == "placement":
+        path = placement(args.out)
+    elif args.cmd == "synthetic":
         path = synthetic(args.out)
     elif args.cmd == "day":
         out = args.out or OUT / f"shadow_{args.site}_{args.date}.gif"

@@ -1,18 +1,20 @@
 """Pilot bölgenin ham verisini tek komutla indirir ve özetler.
 
 Kullanım:
-    python -m pantarhei.fetch [--out data/raw] [--half-size 300]
+    python -m pantarhei.fetch [--out data/raw] [--half-size 300] [--map-half-size 360]
 
 İndirilenler (dosya zaten varsa yeniden indirilmez):
 - PVGIS TMY, iki aday konumun orta noktası için, usehorizon=0 ve 1
 - Her aday konum için AHN DSM ve DTM penceresi (kenar = 2 × half-size)
+- M7 yerleştirme haritası için iki konumun orta noktasında AHN DSM ve DTM
+  penceresi (kenar = 2 × map-half-size; anahtar `harita`, K-023)
 """
 from __future__ import annotations
 
 import argparse
 from pathlib import Path
 
-from pantarhei.config import SITES
+from pantarhei.config import MAP_WINDOW_KEY, SITES, map_center_rd
 from pantarhei.loaders import ahn, pvgis
 
 
@@ -32,6 +34,12 @@ def main(argv: list[str] | None = None) -> None:
         type=float,
         default=300.0,
         help="AHN penceresinin yarı kenarı, metre (K-014: kenar açık gökyüzü sayıldığından ~200-300 m tampon gerekir)",
+    )
+    parser.add_argument(
+        "--map-half-size",
+        type=float,
+        default=360.0,
+        help="M7 harita penceresinin yarı kenarı, metre (harita alanı + ≥ 250 m tampon)",
     )
     args = parser.parse_args(argv)
 
@@ -61,6 +69,19 @@ def main(argv: list[str] | None = None) -> None:
                 f"  {coverage}: {raster.values.shape[0]}×{raster.values.shape[1]} piksel, "
                 f"{raster.pixel_size_m[0]} m, veri yok: %{100 * raster.missing_fraction():.1f} -> {path}"
             )
+
+
+    mx, my = map_center_rd()
+    print(f"AHN, M7 harita penceresi (orta nokta): RD x={mx:.1f}, y={my:.1f}")
+    for coverage in ahn.COVERAGES:
+        path = ahn.download_window(
+            coverage, mx, my, args.map_half_size, ahn_path(args.out, MAP_WINDOW_KEY, coverage, args.map_half_size)
+        )
+        raster = ahn.load_raster(path)
+        print(
+            f"  {coverage}: {raster.values.shape[0]}×{raster.values.shape[1]} piksel, "
+            f"veri yok: %{100 * raster.missing_fraction():.1f} -> {path}"
+        )
 
 
 if __name__ == "__main__":
