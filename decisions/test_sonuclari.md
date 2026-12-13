@@ -11,14 +11,15 @@ Konumlar: **açık** (OSM 911547088) ve **gölgeli** (kısmen gölgeli, OSM
 
 ## Birim ve analitik testler (pytest)
 
-`pytest` (çevrimdışı): **84 geçti**, 2 ağ testi varsayılan olarak atlandı
-(2026-12-13, Python 3.12, `pip install -e ".[dev,solweig]"`).
+`pytest` (çevrimdışı): **94 geçti**, 2 ağ testi varsayılan olarak atlandı
+(2026-12-13, Python 3.12, `pip install -e ".[dev,solweig]"`; K-022 sonrası).
 
 | Dosya | Test | Kapsam |
 |---|---|---|
 | `test_solar.py` | 12 | Güneş konumu: SPA'ya karşı tüm TMY saatleri, gündönümü/ekinoks öğle yüksekliği, kırılma |
 | `test_irradiance.py` | 12 | Gölgesiz yüz ışınımı: analitik durumlar, pvlib `beam_component` 8760 saat |
 | `test_shadow.py` | 17 | Gölge: sentetik kulede boy ve yön (iki çekirdek), analitik alan, rastgele şehirde çekirdek tutarlılığı |
+| `test_shadow_dda.py` | 10 | DDA: analitik kule kenarı ±2 cm, köşe sıyırma (tunneling), sabit adımın limiti, sınırda başlangıç |
 | `test_dose.py` | 8 | Yıllık doz: sabit Güneş'te analitik değer, kısmi gölge, N yıl doğrusallığı |
 | `test_solweig_compare.py` | 11 | SOLWEIG: kulede nokta ışınıyla uyum, Rust = resmi UMEP, `scale` birim tuzağı, 3° erim sınırı |
 | `test_horizon.py` | 6 | Ufuk taraması: analitik duvar açısı, kuzeyden dilim birleşmesi |
@@ -109,3 +110,35 @@ alanları). Sonuç 0,25 m adımla; bant 0,125 / 0,25 / 0,5 m.
   (8,9–9,0), kuzey 50,6 (50,3–50,7), doğu −0,5 (−0,8 – −0,2)
 - Kutunun kendi taban pikselleri: iki konumda da ilk 3 m içinde ışını
   kesen taban pikseli yok (taban DSM'i zeminle ±3 cm, en kötü −9 cm).
+
+## K-022 – Tam piksel geçişi (DDA) üretim çekirdeği (2026-12-13)
+
+Kaynaklar: `annual_dose.json`, `shadow_validation.json`,
+`solweig_comparison.json` (üçü de DDA ile yeniden üretildi).
+
+Yeni testler (`test_shadow_dda.py`, 6 test): analitik kulede gölge kenarı
+±2 cm ✅; köşeyi 2 cm sıyıran ışını DDA yakalıyor, 0,25 m adım kaçırıyor ✅;
+rastgele şehirde 1 mm adım DDA'ya eşit ya da daha güneşli, tersi hiç yok ✅;
+sınırda başlayan nokta ışının girdiği pikseli görüyor ✅; başlangıç
+pikseli, kenar ve ufuk altı ✅. `test_shadow.py`: harita çekirdeği = sabit
+adım (eşleşik) ve DDA haritanın üst kümesi ✅.
+
+| Ölçü (kutu, kWh/yıl) | 0,5 m | 0,25 m | 0,125 m | 0,05 m | DDA (sonuç) |
+|---|---|---|---|---|---|
+| Açık | 3002,5 | 2998,6 | 2996,5 | 2995,3 | **2994,8** |
+| Gölgeli | 2545,6 | 2515,8 | 2487,6 | 2474,4 | **2469,9** |
+| Gölgeli % daha az | 15,22 | 16,10 | 16,98 | 17,39 | **17,53** |
+
+- Tek yönlülük: iki konumda her adımda "adım gölge, DDA güneş" 0 ✅
+- Yüz ızgarası yakınsaması (DDA ile, gölgeli): 0,25 ile 0,125 m arası
+  batı 125,32 / 124,95, güney 357,09 / 356,67 kWh/m² (≤ %0,3) ✅
+- M4: adım–harita 2 × 53 088 karşılaştırmada 0 uyuşmazlık ✅; DDA
+  gölge / harita güneş 1048 (açık), 1370 (gölgeli); ters yön 0 ✅
+- M6 kabul (eşleşik örnekleme, sabit adım): gölgeli +%1,47, açık +%0,39,
+  göreceli −0,89 puan, kenar dışı uyum %99,90 / %99,86 ✅ (önceki koşuyla
+  birebir aynı). Rust = resmi kod: 34,56 milyon pikselde 1 uyuşmazlık.
+- M6 DDA (raporlanır, ölçüt değil): gölgeli 366,67 vs SOLWEIG 383,30
+  (+%4,54), açık 446,36 vs 454,57 (+%1,84); göreceli DDA 17,85, SOLWEIG
+  15,68 (−2,17 puan). "DDA güneş, SOLWEIG gölge" 0.
+- Süre: DDA, 0,25 m adımla aynı (kutu ~8 s/konum, 1171 zemin pikseli
+  ~70 s/konum); 0,05 m adım ~50 s/konum.
