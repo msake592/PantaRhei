@@ -1,0 +1,38 @@
+# M7 parametrik yerleştirme girdisi (python -m pantarhei.reproduce_placement).
+# Koordinatlar RD New (EPSG:28992), metre. Açılar derece.
+
+[box]
+length_m = 2.0     # uzun kenar (yerel u); yaw = 0'da doğu-batı (K-010)
+width_m = 1.0      # kısa kenar (yerel w)
+height_m = 1.5
+pedestal_m = 0.0   # kaide yüksekliği (dolu blok, kutuyla aynı izdüşüm)
+
+[map]
+# İki aday konumu (K-009) kapsayan dikdörtgen; orta nokta ~(132584, 456327).
+x_min = 132534.0
+x_max = 132634.0
+y_min = 456252.0
+y_max = 456402.0
+grid_m = 2.0
+window_half_size_m = 360.0   # harita penceresi, iki konumun orta noktasında
+min_buffer_m = 250.0         # K-014: kenar açık gökyüzü, tampon şart
+
+[search]
+n_candidates = 5
+min_separation_m = 6.0
+refine_half_m = 1.5
+refine_step_m = 0.5
+yaw_step_deg = 15.0
+full_spacing_m = 0.25
+rank_check = 10
+
+[[placement]]
+site = "golgeli"
+
+[[placement]]
+site = "acik"
+
+[[placement]]
+site = "golgeli"
+yaw_deg = 90.0
+name = "golgeli_yaw90"
