@@ -31,6 +31,7 @@ belgelerde geçtiği için korundu). Ayrıntıları git geçmişinde:
 | K-017 | Atmosferik kırılma (M4): ışın **görünür Güneş** yönünden gelir; gölge ve cos θ görünür yükseklikle hesaplanır (`SolarPosition.apparent_elevation_deg`, NOAA hesaplayıcısının parçalı formülü, standart atmosfer). Kırılmasız: h = 5°'te 0,16° → 20 m engelde gölge kenarı ~7 m kayar (eski not ~4 m diyordu; doğrusu H·Δh/sin²h). Doğrulama: SPA'nın bağımsız formülüyle h ≥ 0'da fark ≤ 0,002° (gölgede < 0,1 m). Etki (M3): yıllık yüz farkı ≤ 0,6 kWh/m²; K-015'te atılan 8 ufuk altı saat 1'e iner (0,41 → 0,07 kWh/m²). K-013 ölçütü geometrik yüksekliğe aittir. Alternatifler: kırılmasız + sınırlama notu; TMY sıcaklık/basıncıyla ölçekli kırılma (fark birkaç %, ufka yakın gerçek belirsizlik zaten ±%10–20). **Senin seçimin:** NOAA kırılması, her yerde. |
 | K-018 | Yıllık yüz dozu (M5): her yüz **0,25 m ızgarada** hücre merkezlerinden nokta ışınıyla örneklenir; saatlik güneşli kesir f_t (kısmi gölge) ile D = Σ DNI·max(cos θ,0)·f_t·1 h. Kutunun uzun kenarı doğu-batı. Yakınsama (yüz merkezi / 0,5 / 0,25 / 0,125 m): 0,25 ile 0,125 m arası ≤ 0,3 kWh/m² (%0,2); tek merkez noktası gölgeli konumda batı yüzünde %8, güneyde %2 fazla veriyordu. Maliyet iki konum için ~20 s. Doğrulama: gölgesiz yüzler M3 ile ≤ 0,1 kWh/m²; gölgesiz yatay doz PVGIS'in GHI − DHI toplamından %0,12 düşük. Kanıt: `python -m pantarhei.reproduce_annual_dose` → `decisions/evidence/annual_dose.json`. Alternatifler: yüz merkezi (kısmi gölgeyi görmez); 0,5 m ızgara (≤ %2 fark). **Senin seçimin:** 0,25 m ızgara + yakınsama raporu. |
 | K-019 | Uzun vadeli doz (M5): **TMY tek tipik yıl, N yıllık doz = N × yıllık** (`dose.cumulative_kwh_m2`); yıllar arası oynama ve iklim eğilimi raporlanmaz, sonuç "tipik yıl × N" diye etiketlenir (K-006 korunur). Gerekçe: iki konum ~85 m arayla aynı havayı görür, göreceli oran yıldan yıla az oynar. Alternatif: PVGIS 2005–2023 saatlik seri, her yıl ayrı (yıllar arası yayılım verir; DNI türetme ve doğrulama ek iş, K-006 değişir). **Senin seçimin:** TMY × N. |
+| K-020 | SOLWEIG ile çapraz doğrulama (M6, K-005): **Rust `solweig` 0.1.0b106 ile tüm yıl, resmi `umep-solweig` (git commit bc37351) ile örnek saatlerde eşdeğerlik**; isteğe bağlı `[solweig]` eki, çekirdek bağımlı değil (ikisi de GPL-3.0). Büyüklük (K-004): konumun 10 m çevresindeki zemin piksellerinde (DSM − DTM < 0,5 m) yıllık yatay doğrudan ışınım; kutu DSM'de olmadığı için yüzler karşılaştırılamaz. SOLWEIG kendi SPA Güneşi + kendi gölgesiyle (uçtan uca); tanılama için bizim Güneşimizle de. Eşleştirme: aynı DSM, ağaçlar dahil opak (kanopi katmanı yok); NaN → DSM en düşüğü (engel olamaz); aynı an (damga + 30 dk, kaynak yıl); Rust'ın 3° gölge erimi sınırı kapatıldı. Birim tuzağı: `scale` Rust'ta piksel boyu, resmi kodda 1/piksel (testli). Kabul: yıllık fark ≤ %2, göreceli fark ≤ 1 puan, gölge kenarı dışında saatlik uyum ≥ %99. Sonuç (gölgeli / açık): SOLWEIG +%1,47 / +%0,39; göreceli 15,7 / bizde 16,6 (−0,89 puan); kenar dışı uyum %99,90 / %99,86; Güneş farkı ≤ 0,015°, farkın tamamı gölgeden. Fark kenar piksellerinde ve hep "biz gölge, SOLWEIG güneş" yönünde: nokta ışınının adımı yere yakın alıcıda mikro-rölyefe duyarlı (gölgeli konumda adım 0,125 / 0,25 / 0,5 m → SOLWEIG'e göre −%2,6 / −%1,3 / −%0,5; alıcı +5 cm → −%0,6; SOLWEIG piksel adımıyla, 0,5 m, ilerler). Rust = resmi kod: 24 karede 34,6 milyon pikselde 1 uyuşmazlık. Zamanlama uyarısı: TMY SOLWEIG'in okuyucusuna doğrudan verilse Güneş damga − 30 dk'da hesaplanır (yatayda −%1,5). Kanıt: `python -m pantarhei.reproduce_solweig` → `decisions/evidence/solweig_comparison.json`. Alternatifler: yalnız resmi kod (tüm yıl ~15–30 saat); QGIS UMEP eklentisi (bulutta yok, GUI); kutuyu DSM'e gömüp yüz karşılaştırması. **Senin seçimin:** Rust + resmi kodla kontrol, zemin pikseli, ±%2. |
 
 > Bu tablodaki kararlar eski kayıtlardan özetlendi ve uygulandı; eski
 > kayıtların cevaplarının büyük kısmı Claude tarafından yazılmıştı. Bir
@@ -39,7 +40,15 @@ belgelerde geçtiği için korundu). Ayrıntıları git geçmişinde:
 
 ## Açık kritik sorular
 
-Şu an yok.
+- **Yere yakın alıcıda nokta ışını adımı (M6'da bulundu).** Zemin
+  piksellerinde yıllık sonuç ışın adımına göre ~%2 oynuyor (K-020):
+  ilk örnekler komşu zemin piksellerine düşüyor ve AHN'nin cm düzeyindeki
+  pürüzü alçak ışını kesiyor. M4'teki adım yakınsaması 1,5 m yükseklikteki
+  üst yüz merkezinde yapılmıştı. Kutuda bundan en çok dikey yüzlerin en alt
+  sırası (zeminden 0,125 m) etkilenir (M5'te `sunlit_hours_lowest_row_mean`).
+  Seçenekler: olduğu gibi bırakıp sınırlama olarak yazmak; alıcıyı DSM
+  belirsizliği kadar (~5 cm) yükseltmek; ilk ~0,5 m'yi engel saymamak.
+  Karar senin; çekirdek değişikliği olduğu için M6'da yapılmadı.
 
 ## Yeni kayıt eklemek
 

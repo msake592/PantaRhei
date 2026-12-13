@@ -84,6 +84,8 @@ src/pantarhei/
   reproduce_shadow.py  Gölge tutarlılığı, adım yakınsaması, konum güneşlenmesi -> decisions/evidence/
   dose.py            Yıllık yüz dozu: 0,25 m ızgara, güneşli kesir, kWh/m² (K-018)
   reproduce_annual_dose.py  İki konumun yıllık yüz dozları, yakınsama, PVGIS kontrolü -> decisions/evidence/
+  solweig_compare.py SOLWEIG (UMEP) Güneşi ve gölge maskesi sarmalayıcıları, isteğe bağlı [solweig] (K-020)
+  reproduce_solweig.py  M6 çapraz doğrulama: zemin piksellerinde yıllık yatay doğrudan -> decisions/evidence/
   viz.py             İsteğe bağlı ([viz], matplotlib) gölge animasyonu ve kutup diyagramı -> outputs/
 tests/               pytest testleri (varsayılan olarak çevrimdışı)
 decisions/           README.md: tek, kısa karar kaydı (kesinleşmiş + açık sorular)
@@ -93,7 +95,7 @@ reports/, research_notes/   Malzeme araştırması (kaynaklar, α değeri)
 data/                Ham veri; git dışı (gitignored)
 ```
 
-Sıradaki: M6, SOLWEIG ile çapraz doğrulama (M5 yıllık yüz dozları `reproduce_annual_dose`).
+M6 bitti (SOLWEIG çapraz doğrulaması `reproduce_solweig`, K-020). Sıradaki aşama için `ROADMAP.md`'ye bak, başlamadan kullanıcıya sor.
 
 ## Kurulum, test, çalıştırma
 
@@ -109,6 +111,7 @@ python -m pantarhei.reproduce_solar_validation # güneş konumu doğrulaması ->
 python -m pantarhei.reproduce_unshaded_irradiance # gölgesiz yüz ışınımı -> decisions/evidence/
 python -m pantarhei.reproduce_shadow             # gölge çekirdekleri doğrulaması -> decisions/evidence/ (~3 dk)
 python -m pantarhei.reproduce_annual_dose        # M5 yıllık yüz dozları -> decisions/evidence/ (~1,5 dk)
+pip install -e ".[solweig]" && python -m pantarhei.reproduce_solweig  # M6 -> decisions/evidence/ (~35 dk)
 pip install -e ".[viz]" && python -m pantarhei.viz synthetic|day|polar   # görsel doğrulama -> outputs/
 ```
 
