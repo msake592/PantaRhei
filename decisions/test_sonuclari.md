@@ -142,3 +142,26 @@ adım (eşleşik) ve DDA haritanın üst kümesi ✅.
   15,68 (−2,17 puan). "DDA güneş, SOLWEIG gölge" 0.
 - Süre: DDA, 0,25 m adımla aynı (kutu ~8 s/konum, 1171 zemin pikseli
   ~70 s/konum); 0,05 m adım ~50 s/konum.
+
+Önce / sonra (kutu, gölgeli konum açıktan % daha az):
+
+| | Önce (K-021, 0,25 m adım) | Sonra (K-022, DDA) |
+|---|---|---|
+| Sonuç | %16,1 (bant 15,2–17,0) | **%17,5** (adım parametresi yok) |
+| Kutu toplamı açık / gölgeli (kWh/yıl) | 2998,6 / 2515,8 | 2994,8 / 2469,9 |
+| SOLWEIG farkı, zemin pikselleri (gölgeli / açık) | +%1,47 / +%0,39 | +%4,54 / +%1,84 (raporlanır) |
+
+Adım yakınsaması 15,2 / 16,1 / 17,0 / 17,4 → 17,5: eski bant limiti
+içermiyordu. Bu sayısal (ayrıklaştırma) hatasıydı ve DDA ile kalktı.
+
+**Bilinen sınırlama – SOLWEIG ile kalan fark (model farkı, hata değil):**
+DDA her pikseli DSM yüksekliğinde tam sütun sayar; SOLWEIG (ve harita
+çekirdeği) komşu pikseli yalnızca merkezinde, 0,5 m adımlarla örnekler.
+Zemindeki alıcıda DDA'nın fazladan bulduğu gölgenin %55–82'si alıcıdan
+0,5 m içindeki, 15–25 cm daha yüksek komşu pikselden gelir: sütun duvarı
+alıcıdan ~0,25 m ötede başladığı için alçak Güneş'te gölge verir. Ters
+yönde ("DDA güneş, SOLWEIG gölge") hiç durum yok. İki sonuç aynı DSM'in
+iki ayrıklaştırmasıdır; gerçek değer ölçümsüz bilinemez. Sütun modeli
+yere yakın alıcıda kötümser olabilir; gerekirse yakın alan yüzey modeli
+(bilinear) sonraki adımdır. Kutu toplamında DDA ile 0,25 m adım arası
+fark açık konumda %0,13, gölgeli konumda %1,8.
