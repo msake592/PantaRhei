@@ -138,8 +138,8 @@ SOLWEIG'in rolü artık ağırlıkla doğrulama (K-005).
       +%0,39 (≤ %2); göreceli fark −0,89 puan (≤ 1); gölge kenarı dışında
       saatlik uyum %99,90 / %99,86 (≥ %99). Güneş farkı ≤ 0,015°.
 - [x] Tutarsızlık açıklandı: fark gölge kenarında ve yere yakın alıcıda
-      ışın adımına duyarlılıktan geliyor; açık soru olarak kayıtlı
-      (`decisions/README.md`)
+      ışın adımına duyarlılıktan geliyor; sınırlama + belirsizlik bandı
+      (K-021): kutu "gölgeli % daha az" 16,1, bant 15,2–17,0
 - [ ] İsteğe bağlı: ufuk açısı taramamız SOLWEIG haritasıyla tutarlı mı?
 - [ ] İsteğe bağlı: CityShadeMapper ile dış karşılaştırma (AGPL; yalnızca
       çıktısı kullanılır, koda girmez)
@@ -156,13 +156,18 @@ tutarsızlıklar açıklanmış ya da açık sorun olarak not edilmiş.
 - [ ] Sınırlamalar bölümü: yalnızca doğrudan ışınım; açık/gölgeli farkı
       abartılı; TMY uç değerleri yumuşatır; sonuç maruziyettir, bozunma
       veya ömür tahmini değil; tek bölge;
-      AHN yapraksız dönemde toplandı (K-008, K-009)
+      AHN yapraksız dönemde toplandı (K-008, K-009); yere yakın alıcıda
+      ışın adımı belirsizliği, sonuçlar bantla verilir (K-021)
 
 **Bitti:** README'yi izleyen biri demoyu çalıştırıp aynı sonucu alıyor.
 
 ---
 
 ## MVP sonrası
+
+Parametrik yerleştirme aşamasına (M6 sonrası, M7 öncesi planlanan) not:
+nokta ışını tam piksel geçişine (Amanatides–Woo DDA) çevrilir ve kutu
+tabanı DSM'den maskelenir (K-021).
 
 Yol haritası (bkz. `README.md`): Aşama 2 (difüz, UV, yüzey sıcaklığı, ısıl
 döngü) → Aşama 3 (hasar modeli) → Aşama 4 (iklim senaryoları).

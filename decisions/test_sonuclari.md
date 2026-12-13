@@ -93,3 +93,19 @@ doğrudan ışınım. SOLWEIG `solweig` 0.1.0b106 (Rust), kendi SPA Güneşiyle.
 - Açık soru: nokta ışını adımı (0,125 / 0,25 / 0,5 m) gölgeli konumda
   sonucu SOLWEIG'e göre −%2,6 / −%1,3 / −%0,5 yapıyor (yere yakın alıcı,
   `decisions/README.md`).
+
+## K-021 – Işın adımı belirsizlik bandı (2026-12-13)
+
+Kaynak: `annual_dose.json` (`reproduce_annual_dose`, `ray_step_band`
+alanları). Sonuç 0,25 m adımla; bant 0,125 / 0,25 / 0,5 m.
+
+| Ölçü | 0,125 m | 0,25 m (sonuç) | 0,5 m |
+|---|---|---|---|
+| Kutu toplamı, açık (kWh/yıl) | 2996,5 | 2998,6 | 3002,5 |
+| Kutu toplamı, gölgeli (kWh/yıl) | 2487,6 | 2515,8 | 2545,6 |
+
+- Kutu "gölgeli, açıktan % daha az": **16,1** (bant **15,2–17,0**)
+- Yüzlerde bant: güney 13,3 (11,7–15,1), batı 52,3 (51,2–52,9), üst 8,9
+  (8,9–9,0), kuzey 50,6 (50,3–50,7), doğu −0,5 (−0,8 – −0,2)
+- Kutunun kendi taban pikselleri: iki konumda da ilk 3 m içinde ışını
+  kesen taban pikseli yok (taban DSM'i zeminle ±3 cm, en kötü −9 cm).
