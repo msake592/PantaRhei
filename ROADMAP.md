@@ -151,9 +151,43 @@ SOLWEIG'in rolü artık ağırlıkla doğrulama (K-005).
 **Bitti:** karşılaştırma tablosu var (`decisions/evidence/solweig_comparison.json`);
 tutarsızlıklar açıklanmış ya da açık sorun olarak not edilmiş.
 
-## M7 – Karşılaştırma, görselleştirme, demo ⬜
+## M7 – Parametrik yerleştirme ⬜
+
+Kutu artık sabit değil: konum, yön ve boyut girdi olur.
+
+- [ ] Girdiler (config): kutu konumu (x, y), yönelim, boyut, yükseklik /
+      kaide
+- [ ] Kutu tabanının DSM'den maskelenmesi (kutu ızgaraya oturmaz; K-021,
+      K-022 notları)
+- [ ] Alan boyunca yıllık doz haritası: "en çok / en az güneş nerede"
+- [ ] Yerleştirme ve yönelim eniyilemesi (arama yöntemi seçimi kritik
+      karar; önce seçenekler sunulur)
+
+**Bitti:** verilen bir alanda doz haritası üretiliyor; eniyi/en kötü
+yerleşim raporlanıyor; kutu maskeleme testli.
+
+## M8 – İklim ve bozunma ⬜
+
+Eski "Aşama 2" kapsamı. Yalnızca doğrudan ışınımdan çıkıp daha geniş bir
+maruziyet/bozunma göstergesine geçilir.
+
+- [ ] Difüz ışınım ve UV payı (doğrudan + difüz ayrımı; "toplam ışınım"
+      adı ancak difüz eklenince kullanılır, K-004)
+- [ ] Yüzey sıcaklığı: PVGIS TMY hava sıcaklığı, rüzgâr ve nemden basit
+      enerji dengesi
+- [ ] Göreceli bozunma indeksi: UV dozu × Arrhenius sıcaklık çarpanı,
+      ıslaklık süresi
+- [ ] Sınır: malzeme parametresi/ölçüm olmadan sonuçlar göreceli, mutlak
+      ömür/hasar değil (K-002). Mekanik deformasyon FEA gerektirir,
+      kapsam dışı
+
+**Bitti:** iki konum/yerleşim için göreceli bozunma indeksi üretiliyor;
+varsayımlar ve kaynaklar yazılı.
+
+## M9 – Karşılaştırma, görselleştirme, portfolyo sürümü ⬜
 
 - [ ] "B'de yıllık doğrudan ışınım %X daha düşük" çıktısı, yüz bazında
+- [ ] M7 (yerleştirme) ve M8 (iklim/bozunma) çıktılarını da kapsar: yıllık doz haritası, bozunma indeksi karşılaştırması
 - [ ] Portfolyo animasyonu: iki konum yan yana, güneş yolu diyagramı;
       isteğe bağlı yıllık güneşlenme saati ısı haritası (M4'teki harita
       gölgesiyle; K-016)
@@ -170,10 +204,11 @@ tutarsızlıklar açıklanmış ya da açık sorun olarak not edilmiş.
 
 ## MVP sonrası
 
-Parametrik yerleştirme aşamasına (M6 sonrası, M7 öncesi planlanan) not:
+Parametrik yerleştirme aşamasına (M7) not:
 nokta ışını tam piksel geçişine (Amanatides–Woo DDA) çevrildi (K-022);
 kutu tabanının DSM'den maskelenmesi bu aşamada yapılacak (kutu ızgaraya
 oturmayacak).
 
-Yol haritası (bkz. `README.md`): Aşama 2 (difüz, UV, yüzey sıcaklığı, ısıl
-döngü) → Aşama 3 (hasar modeli) → Aşama 4 (iklim senaryoları).
+Aşama 2 (difüz, UV, yüzey sıcaklığı) M8'e alındı. Sonrası (bkz.
+`README.md`): kaynaklı malzeme parametreleriyle hasar modeli → iklim
+senaryoları.
