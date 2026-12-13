@@ -50,3 +50,26 @@ MATERIAL = Material(
     0.80,
     "US 2011/0151163 A1, TSR %20,3 -> α ≈ 0,80 (K-011)",
 )
+
+
+# M7 (K-023): yerleştirme haritası için iki konumun RD orta noktasında ayrı bir
+# AHN penceresi. Dosya adı anahtarı `MAP_WINDOW_KEY` (fetch.ahn_path).
+MAP_WINDOW_KEY = "harita"
+
+
+AHN_NATIVE_PIXEL_M = 0.5
+
+
+def map_center_rd() -> tuple[float, float]:
+    """İki aday konumun RD New orta noktası, AHN'nin 0,5 m ızgarasına yuvarlanmış (x, y).
+
+    Yuvarlama, pencere sınırlarını AHN'nin kendi piksel ızgarasına oturtur;
+    PDOK WCS hizasız bir pencereyi en yakın komşuyla yeniden örnekler (her
+    piksel ≤ 0,25 m kayar). M4–M6'nın konum pencereleri hizasızdır; M7
+    haritası hizalı pencereyi kullanır ve farkı raporlar (`reproduce_placement`).
+    """
+    pts = [s.rd() for s in SITES.values()]
+    q = AHN_NATIVE_PIXEL_M
+    mx = sum(p[0] for p in pts) / len(pts)
+    my = sum(p[1] for p in pts) / len(pts)
+    return round(mx / q) * q, round(my / q) * q

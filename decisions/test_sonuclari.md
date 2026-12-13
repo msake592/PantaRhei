@@ -25,6 +25,7 @@ Konumlar: **açık** (OSM 911547088) ve **gölgeli** (kısmen gölgeli, OSM
 | `test_horizon.py` | 6 | Ufuk taraması: analitik duvar açısı, kuzeyden dilim birleşmesi |
 | `test_ahn.py` | 12 | DSM/DTM okuma: nodata → NaN, CRS, pencere dışı hata |
 | `test_pvgis.py` | 6 | TMY okuma: birimler, UTC, eksik değer NaN, eksik saat reddi |
+| `test_placement.py` | 12 | M7: yaw 0 = M5 `box_dose` birebir, 90° yüz değişimi, 180° simetrisi (gölgeli sahne), taban maskeleme, geçersiz yerleşim NaN, kaide, paralel = seri, TOML |
 
 ## M2 – Güneş konumu (K-013)
 
@@ -165,3 +166,52 @@ iki ayrıklaştırmasıdır; gerçek değer ölçümsüz bilinemez. Sütun model
 yere yakın alıcıda kötümser olabilir; gerekirse yakın alan yüzey modeli
 (bilinear) sonraki adımdır. Kutu toplamında DDA ile 0,25 m adım arası
 fark açık konumda %0,13, gölgeli konumda %1,8.
+
+## M7 – Parametrik yerleştirme (K-023, 2026-12-13)
+
+`pytest` (çevrimdışı, Python 3.13, `[solweig]` kurulu değil): **99 geçti**,
+7 atlandı (SOLWEIG testleri), 2 ağ testi seçilmedi. Yeni: `test_placement.py`
+(12 test). Kanıt: `python -m pantarhei.reproduce_placement` →
+`decisions/evidence/placement.json` (641 s, 4 çekirdek); harita GeoTIFF ve
+görsel (`python -m pantarhei.viz placement`) git dışı `outputs/m7/`.
+
+Harita: iki konumu kapsayan 100 × 150 m, 2 m ızgara, yaw 0, yüz merkezli
+tarama; pencere AHN ızgarasına hizalı, 360 m (tampon 285 m, K-014).
+
+| Ölçü | Değer |
+|---|---|
+| Harita noktası / geçerli | 3876 / 2406 (geçersiz: taban zemin değil 1020, tabanda DSM/DTM yok 239, merkezde DTM yok 211) |
+| Kutu toplamı yüzdelikleri (kWh/yıl) | p0 377,8 · p5 1528,8 · p25 2275,8 · p50 2752,3 · p75 3028,9 · p95 3069,1 · p100 3083,4 (gölgesiz 3147,6) |
+| En çok doz alan yüz | üst 2382 noktada; doğu 8, batı 9, güney 7 |
+| Açık konum (tarama / tam) | 2993,5 / 2989,1; haritada yüzdelik 67 |
+| Gölgeli konum (tarama / tam) | 2548,2 / 2475,0; haritada yüzdelik 39 |
+| Gölgeli, açıktan % daha az (tam) | 17,2 (M5: 17,5) |
+| En az / en çok yerleşim (tam, yönelim aranmış) | 258,8 (yaw 15) / 3219,7 (yaw 120) kWh/yıl |
+
+Doğrulama:
+
+- yaw 0 yerleşim, M5 `box_dose` ile birebir (sentetik sahne, 0,25 m ve
+  merkez örnekleme) ✅; 90° dönüşte gölgesiz yüz dozları analitik olarak
+  yer değiştirir ✅; 180° dönüşte gölgeli toplam aynı (rel 1e-9) ✅.
+- Maskeleme: taban altındaki alçak cisim (0,3 m) maskelenince sonuç düz
+  zeminle aynı ✅; iki gerçek konumda taban pikselleri DSM = DTM, maskeleme
+  M5'i değiştirmiyor (2994,8 / 2469,9) ✅.
+- Harita penceresi ile M5 penceresi arasında aynı konumda tam hesap farkı:
+  açık −%0,19, gölgeli +%0,21. Kaynak: M5 pencereleri hizasız (PDOK WCS en
+  yakın komşu yeniden örnekler, piksel ≤ 0,25 m kayar; iki konum
+  penceresinde aynı yer farklı AHN pikseline düşebiliyor) ve Güneş harita
+  merkezinde tek kez hesaplanıyor. Göreceli sonuç 17,5 → 17,2.
+- Tarama hatası (yüz merkezi / tam): haritanın en yüksek 10 noktasında
+  −%0,06…+%0,08 (açık alanda tarama yeterli); en düşük 10 noktada medyan
+  +%0,35, aralık −%5,95…+%11,3, Spearman 0,88 (gölge kenarında tek nokta
+  kısmi gölgeyi görmüyor). Gruplar ayrık (en düşük tam 771,7 < en yüksek
+  tam 3079,2) ✅. Gölgeli konumda tarama +%2,96, açıkta +%0,15.
+- Yönelim etkisi: açık alanda kümeler içinde yönelimler arası fark %4,0–4,5;
+  gölgeli/kapalı kümelerde %20–38. İnce arama (±1,5 m, 0,5 m) en düşük
+  kümede taramayı 377,8 → 254,1'e indirdi: gölge manzarası metre ölçeğinde
+  süreksiz, ızgara aralığı sonucu belirler.
+
+Sınırlamalar: harita alanı parkın dışını da (bahçeler, ağaç kuşağı
+kenarı) kapsar; en az doz alan yerleşimler yoğun ağaç kuşağının kuzey ve
+doğu kenarında. AHN yapraksız (K-008) ve ağaç opak; harita "engelli/açık"
+haritasıdır. Sonuç doğrudan ışınımdır (K-004).

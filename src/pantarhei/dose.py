@@ -139,14 +139,34 @@ def face_dose(
     `step_m=None` üretim çekirdeğidir (DDA, K-022); sayı verilirse sabit
     adımlı karşılaştırma çekirdeği kullanılır (yakınsama raporu için).
     """
+    pts = face_sample_points(face, x, y, ground_z, box, spacing_m)
+    return dose_from_points(
+        dsm, face.key, face.normal_enu, box.face_area_m2(face), pts, dni_w_m2, elevation_deg, azimuth_deg, step_m
+    )
+
+
+def dose_from_points(
+    dsm: Raster,
+    face_key: str,
+    normal_enu,
+    area_m2: float,
+    pts: np.ndarray,
+    dni_w_m2: np.ndarray,
+    elevation_deg: np.ndarray,
+    azimuth_deg: np.ndarray,
+    step_m: float | None = None,
+) -> FaceDose:
+    """Verilen örnek noktaları ve dış normalle bir yüzün yıllık dozu (kWh/m²).
+
+    `face_dose` ve döndürülmüş kutu (`placement`, M7) aynı hesabı kullanır.
+    """
     dni = np.asarray(dni_w_m2, dtype=float)
     h = np.asarray(elevation_deg, dtype=float)
     az = np.asarray(azimuth_deg, dtype=float)
-    e = beam_on_surface_w_m2(dni, face.normal_enu, h, az)
+    e = beam_on_surface_w_m2(dni, normal_enu, h, az)
     missing = np.isnan(e)
     beam = ~missing & (e > 0.0)
 
-    pts = face_sample_points(face, x, y, ground_z, box, spacing_m)
     lit = np.zeros((len(pts), int(beam.sum())), dtype=bool)
     missing_dsm = 0
     if beam.any():
@@ -164,8 +184,8 @@ def face_dose(
     shaded[missing] = np.nan
     to_kwh = HOURS_PER_STEP / 1000.0
     return FaceDose(
-        face=face.key,
-        area_m2=box.face_area_m2(face),
+        face=face_key,
+        area_m2=area_m2,
         n_points=len(pts),
         unshaded_kwh_m2=float(np.nansum(e) * to_kwh),
         shaded_kwh_m2=float(np.nansum(shaded) * to_kwh),
