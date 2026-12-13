@@ -2,6 +2,7 @@
   "acceptance": {
     "annual_diff_max_pct": 2.0,
     "annual_ok": true,
+    "evaluated_on": "ours_step vs solweig (matched sampling, K-022); ours_dda difference reported, not gated",
     "hourly_agreement_away_from_edge_min": 0.99,
     "hourly_ok": true,
     "relative_diff_max_pp": 1.0,
@@ -9,18 +10,21 @@
   },
   "description": "M6: yearly horizontal direct beam at ground pixels, ours vs SOLWEIG (K-020)",
   "models": {
-    "ours": "NOAA/Meeus sun + NOAA refraction (K-013, K-017), point ray step 0.25 m (K-016)",
+    "ours_dda": "NOAA/Meeus sun + NOAA refraction (K-013, K-017), point ray, exact pixel traversal DDA (K-016, K-022); production",
+    "ours_step": "same chain, fixed-step point ray 0.25 m (matched sampling; acceptance is evaluated on this)",
     "parity_reference": "umep-solweig @ bc37351c733a shadowingfunction_20",
     "solweig": "solweig 0.1.0b106 (Rust, CPU): NREL SPA sun + SOLWEIG refraction, Ratti-Richens building shadow on the whole DSM as opaque surface, no canopy layer"
   },
   "quantity": "H = sum(DNI * sin(h) * sunlit) * 1 h / 1000, kWh/m2; direct beam only (K-004)",
   "relative": {
     "golgeli_less_than_acik_pct": {
-      "ours": 16.57,
+      "ours_dda": 17.85,
+      "ours_step": 16.57,
       "solweig": 15.68,
       "solweig_with_our_sun": 15.68
     },
-    "solweig_minus_ours_pp": -0.89
+    "solweig_minus_ours_dda_pp": -2.17,
+    "solweig_minus_ours_step_pp": -0.89
   },
   "settings": {
     "nan_dsm": "filled with DSM minimum for SOLWEIG (cannot block); NaN is not an obstacle in ours",
@@ -32,6 +36,11 @@
     "acik": {
       "discretization_sensitivity": {
         "hours_used": 316,
+        "point_ray_dda": {
+          "diff_vs_solweig_pct": -1.72,
+          "mean_kwh_m2_subset": 46.116,
+          "mismatch_fraction": 0.0231
+        },
         "point_ray_step_m": {
           "0.125": {
             "diff_vs_solweig_pct": -0.94,
@@ -63,13 +72,16 @@
         "radius_m": 10.0
       },
       "horizontal_direct_kwh_m2": {
-        "diff_shadow_only_pct": 0.4,
-        "diff_solweig_vs_ours_pct": 0.39,
+        "diff_shadow_only_dda_pct": 1.84,
+        "diff_shadow_only_step_pct": 0.4,
+        "diff_solweig_vs_ours_dda_pct": 1.84,
+        "diff_solweig_vs_ours_step_pct": 0.39,
         "diff_sun_only_pct": -0.0,
-        "mean_ours": 452.79,
+        "mean_ours_dda": 446.36,
+        "mean_ours_step": 452.79,
         "mean_solweig": 454.57,
         "mean_solweig_with_our_sun": 454.58,
-        "pixel_diff_solweig_vs_ours_kwh_m2": {
+        "pixel_diff_solweig_vs_ours_step_kwh_m2": {
           "max": 29.09,
           "min": -0.02,
           "p50": 0.47
@@ -107,6 +119,15 @@
           "ours_shade_solweig_sunlit": 446,
           "ours_sunlit_solweig_shade": 12
         }
+      },
+      "hourly_dda_vs_solweig_same_sun": {
+        "comparisons": 3746952,
+        "dda_shade_solweig_sunlit": 92477,
+        "dda_shade_step_sunlit": 68912,
+        "dda_sunlit_solweig_shade": 0,
+        "dda_sunlit_step_shade": 0,
+        "mismatches": 92477,
+        "mismatches_at_shadow_edge_1px": 51537
       },
       "hours": {
         "beam_hours_ours": 3154,
@@ -237,7 +258,8 @@
         }
       },
       "sunlit_hours_mean": {
-        "ours": 2568.4,
+        "ours_dda": 2510.4,
+        "ours_step": 2568.4,
         "solweig": 2588.2
       },
       "timing_if_tmy_fed_to_solweig_reader": {
@@ -249,6 +271,11 @@
     "golgeli": {
       "discretization_sensitivity": {
         "hours_used": 316,
+        "point_ray_dda": {
+          "diff_vs_solweig_pct": -4.07,
+          "mean_kwh_m2_subset": 37.593,
+          "mismatch_fraction": 0.0372
+        },
         "point_ray_step_m": {
           "0.125": {
             "diff_vs_solweig_pct": -2.57,
@@ -280,13 +307,16 @@
         "radius_m": 10.0
       },
       "horizontal_direct_kwh_m2": {
-        "diff_shadow_only_pct": 1.47,
-        "diff_solweig_vs_ours_pct": 1.47,
+        "diff_shadow_only_dda_pct": 4.54,
+        "diff_shadow_only_step_pct": 1.47,
+        "diff_solweig_vs_ours_dda_pct": 4.54,
+        "diff_solweig_vs_ours_step_pct": 1.47,
         "diff_sun_only_pct": -0.0,
-        "mean_ours": 377.76,
+        "mean_ours_dda": 366.67,
+        "mean_ours_step": 377.76,
         "mean_solweig": 383.3,
         "mean_solweig_with_our_sun": 383.32,
-        "pixel_diff_solweig_vs_ours_kwh_m2": {
+        "pixel_diff_solweig_vs_ours_step_kwh_m2": {
           "max": 50.17,
           "min": -0.11,
           "p50": 2.75
@@ -324,6 +354,15 @@
           "ours_shade_solweig_sunlit": 25,
           "ours_sunlit_solweig_shade": 0
         }
+      },
+      "hourly_dda_vs_solweig_same_sun": {
+        "comparisons": 3693334,
+        "dda_shade_solweig_sunlit": 135891,
+        "dda_shade_step_sunlit": 85306,
+        "dda_sunlit_solweig_shade": 0,
+        "dda_sunlit_step_shade": 0,
+        "mismatches": 135891,
+        "mismatches_at_shadow_edge_1px": 110568
       },
       "hours": {
         "beam_hours_ours": 3154,
@@ -454,7 +493,8 @@
         }
       },
       "sunlit_hours_mean": {
-        "ours": 1816.1,
+        "ours_dda": 1743.2,
+        "ours_step": 1816.1,
         "solweig": 1859.3
       },
       "timing_if_tmy_fed_to_solweig_reader": {

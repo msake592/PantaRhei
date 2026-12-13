@@ -5,7 +5,7 @@ Kullanım:
         [--out decisions/evidence/annual_dose.json]
 
 Hesaplananlar (PVGIS TMY, saat ortası K-015; görünür Güneş K-017; nokta
-ışını K-016; AHN 300 m yarı pencere K-014):
+ışını, DDA K-016/K-022; AHN 300 m yarı pencere K-014):
 - Her yüz: gölgesiz ve gölgeli yıllık doğrudan doz (kWh/m² ve MJ/m²),
   soğurulan doz (α, K-011; yaklaşık), güneşli kesir, eksik saatler.
 - Kutu toplamı: Σ alan · doz (kWh/yıl) ve alan ağırlıklı ortalama.
@@ -13,12 +13,11 @@ Hesaplananlar (PVGIS TMY, saat ortası K-015; görünür Güneş K-017; nokta
 - Ayrıklaştırma: yüz örnekleme aralığı (merkez, 0,5, 0,25, 0,125 m).
 - Zemine yakınlık: dikey yüzlerde en alt sıra noktalarının güneşli saatleri
   (DSM gürültüsüne duyarlılık göstergesi).
-- Işın adımı bandı (K-021): sonuç 0,125 / 0,25 / 0,5 m ışın adımıyla da
-  hesaplanır; yüz, kutu ve konumlar arası "% daha az" için en küçük–en
-  büyük aralık raporlanır. Yere yakın alıcıda (dikey yüzlerin alt sırası)
-  sabit adımlı ışın 1–2 piksellik nesneleri atlayabilir ya da cm'lik
-  pürüze takılabilir; bant bu ayrıklaştırma belirsizliğinin ölçüsüdür,
-  düzeltmesi değildir.
+- Işın çekirdeği (K-022): sonuç tam piksel geçişiyle (DDA) hesaplanır,
+  adım parametresi yoktur. Yakınsama kanıtı olarak sabit adımlı
+  karşılaştırma çekirdeği 0,5 / 0,25 / 0,125 / 0,05 m adımla da koşturulur;
+  adım küçüldükçe sonuç DDA'ya tek yönde yaklaşır (sabit adım gölgeyi
+  yalnızca kaçırır). K-021'in adım bandının yerini aldı.
 - Uzun vade: N yıllık doz = N × tipik yıl (K-019), örnek olarak 10 yıl.
 - Doğrulama: gölgesiz değerler M3 kanıtıyla (`unshaded_irradiance.json`);
   gölgesiz yatay doz TMY'deki GHI − DHI toplamıyla (PVGIS'in kendi
@@ -49,8 +48,7 @@ HALF_SIZE_M = 300.0
 EXAMPLE_YEARS = 10  # N yıllık doz örneği (K-019: TMY × N)
 SPACING_M = 0.25  # sonuç örnekleme aralığı
 CONVERGENCE_SPACINGS = (None, 0.5, 0.25, 0.125)  # None = yüz merkezi
-RAY_STEP_M = 0.25  # sonuç ışın adımı (piksel/2)
-BAND_RAY_STEPS_M = (0.125, 0.25, 0.5)  # belirsizlik bandı (K-021)
+CONVERGENCE_RAY_STEPS_M = (0.5, 0.25, 0.125, 0.05)  # sabit adım -> DDA yakınsaması (K-022)
 FACES = tuple(f for f in BOX_FACES if f.key != "alt")  # alt yüz zeminde, doz 0 (testte)
 
 
@@ -88,13 +86,11 @@ def site_block(raw: Path, key: str, tmy, timings: dict) -> dict:
     main = runs[_label(SPACING_M)]
 
     step_runs = {}
-    for step in BAND_RAY_STEPS_M:
-        if step == RAY_STEP_M:
-            step_runs[f"{step}"] = main
-            continue
+    for step in CONVERGENCE_RAY_STEPS_M:
         t0 = time.perf_counter()
         step_runs[f"{step}"] = box_dose(*args, spacing_m=SPACING_M, step_m=step, faces=FACES)
         timings[f"{key}_ray_step_{step}"] = time.perf_counter() - t0
+    step_runs["dda"] = main
     step_totals = {k: sum(r[f.key].shaded_kwh_m2 * r[f.key].area_m2 for f in FACES) for k, r in step_runs.items()}
 
     faces = {}
@@ -114,7 +110,7 @@ def site_block(raw: Path, key: str, tmy, timings: dict) -> dict:
             "missing_dni_hours": d.missing_dni_hours,
             "missing_dsm_samples": d.missing_dsm_samples,
             "spacing_convergence_kwh_m2": {k: _r(r[f.key].shaded_kwh_m2, 2) for k, r in runs.items()},
-            "ray_step_band_kwh_m2": {k: _r(r[f.key].shaded_kwh_m2, 2) for k, r in step_runs.items()},
+            "ray_step_convergence_kwh_m2": {k: _r(r[f.key].shaded_kwh_m2, 2) for k, r in step_runs.items()},
         }
         if f.normal_enu[2] == 0.0 and d.beam_hours:
             # Satırlar: meshgrid "ij" -> nokta = (u, v), v en hızlı; v = 0 en alt sıra.
@@ -141,7 +137,7 @@ def site_block(raw: Path, key: str, tmy, timings: dict) -> dict:
             "shaded_kwh_per_year": _r(total),
             "unshaded_kwh_per_year": _r(total_unshaded),
             "area_weighted_shaded_kwh_m2": _r(total / area),
-            "ray_step_band_shaded_kwh_per_year": {k: _r(v) for k, v in step_totals.items()},
+            "ray_step_convergence_shaded_kwh_per_year": {k: _r(v) for k, v in step_totals.items()},
             f"shaded_kwh_{EXAMPLE_YEARS}_years_typical": _r(cumulative_kwh_m2(total, EXAMPLE_YEARS), 0),
             "absorbed_kwh_per_year_approx": _r(absorbed_kwh_m2(total, MATERIAL.solar_absorptance))
             if MATERIAL.solar_absorptance is not None
@@ -166,11 +162,12 @@ def compute(raw: Path, m3_evidence: Path) -> tuple[dict, dict]:
     for k in raw_a:
         if raw_a[k] <= 0:
             continue
-        band = [100 * (1 - steps_b[st][k] / steps_a[st][k]) for st in steps_a]
         comparison[k] = {
             "golgeli_over_acik": _r(raw_b[k] / raw_a[k], 3),
             "golgeli_less_than_acik_pct": _r(100 * (1 - raw_b[k] / raw_a[k]), 1),
-            "golgeli_less_than_acik_pct_ray_step_band": [_r(min(band), 1), _r(max(band), 1)],
+            "golgeli_less_than_acik_pct_ray_step_convergence": {
+                st: _r(100 * (1 - steps_b[st][k] / steps_a[st][k]), 2) for st in steps_a
+            },
         }
 
     # Doğrulama 1: gölgesiz yüzler M3 kanıtıyla aynı mı? (M3 konum ortalaması kullanır.)
@@ -194,8 +191,8 @@ def compute(raw: Path, m3_evidence: Path) -> tuple[dict, dict]:
             "half_size_m": HALF_SIZE_M,
             "box_m": {"length_ew": BOX.length_ew_m, "width_ns": BOX.width_ns_m, "height": BOX.height_m},
             "spacing_m": SPACING_M,
-            "ray_step_m": RAY_STEP_M,
-            "ray_step_band_m": list(BAND_RAY_STEPS_M),
+            "ray_kernel": "exact pixel traversal (Amanatides-Woo DDA), pixel = full column (K-022)",
+            "convergence_ray_steps_m": list(CONVERGENCE_RAY_STEPS_M),
             "timing": "hour midpoint (K-015)",
             "elevation": "apparent (K-017)",
             "component": "direct beam only (K-004)",

@@ -10,7 +10,7 @@ import pytest
 from rasterio.transform import from_origin
 
 from pantarhei.loaders.ahn import Raster
-from pantarhei.shadow import point_sunlit, shadow_map
+from pantarhei.shadow import point_sunlit, point_sunlit_step, shadow_map
 
 PIXEL = 0.5
 ORIGIN_X, ORIGIN_Y = 1000.0, 2000.0  # sol üst köşe, RD metre
@@ -143,8 +143,11 @@ def random_city(seed: int = 7, size: int = 300) -> Raster:
 
 
 def test_kernels_agree_on_random_city():
-    """İki çekirdek aynı ayrıklaştırma kuralını (piksel merkezinden en yakın
-    piksel, aynı adım) uyguladığından piksel merkezlerinde aynı sonucu vermeli.
+    """Harita çekirdeği ile sabit adımlı nokta ışını aynı ayrıklaştırma
+    kuralını (piksel merkezinden en yakın piksel, aynı adım) uyguladığından
+    piksel merkezlerinde aynı sonucu vermeli. DDA (`point_sunlit`) aynı
+    ışının geçtiği her pikseli gördüğü için harita gölgesinin üst kümesini
+    verir: haritanın gölge dediği yerde DDA hiç güneş demez.
 
     Azimutlar "yuvarlak" seçilmez: örn. 120°'de cos = −0,5 olduğundan
     d·cos(az)/piksel tam olarak x,5 çıkar ve en yakın piksel bir eşitlik
@@ -163,14 +166,18 @@ def test_kernels_agree_on_random_city():
 
     mismatches = 0
     shaded = 0
+    dda_lit_map_shade = 0
     for r, c in pix:
         x, y = dsm.xy(r, c)
-        lit = point_sunlit(dsm, x, y, dsm.values[r, c], h, az).sunlit
+        lit = point_sunlit_step(dsm, x, y, dsm.values[r, c], h, az).sunlit
+        exact = point_sunlit(dsm, x, y, dsm.values[r, c], h, az).sunlit
         for k in range(len(suns)):
             mismatches += int(lit[k] == maps[k][r, c])
             shaded += int(maps[k][r, c])
+            dda_lit_map_shade += int(exact[k] and maps[k][r, c])
     assert shaded > 0  # sahnede gerçekten gölge var
     assert mismatches == 0
+    assert dda_lit_map_shade == 0
 
 
 def test_core_does_not_import_viz():

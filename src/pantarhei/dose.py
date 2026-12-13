@@ -7,15 +7,16 @@ ortası tek an) güneşli kesirle çarpılıp 1 saatlik adımla toplanmasıdır:
 
 - E_t: gölgesiz doğrudan yüz ışınımı, DNI · max(cos θ, 0) (`irradiance.py`).
 - f_t: yüz üzerindeki örnek noktalarından güneş alanların oranı, [0, 1]
-  (`shadow.point_sunlit`, nokta ışını; K-016). Kısmi gölge bu kesirle
-  temsil edilir.
+  (`shadow.point_sunlit`, tam piksel geçişli nokta ışını; K-016, K-022).
+  Kısmi gölge bu kesirle temsil edilir.
 
 Yalnızca doğrudan bileşen (K-004): sonuç "toplam ışınım" değildir.
 
 Örnekleme (ayrıklaştırma):
 - Yüz, kenar uzunluğu `spacing_m` olan hücrelere bölünür; örnek noktası
-  hücre merkezidir (yüzey üzerinde, dışa ofset yok; ışının ilk örneği
-  `step_m` uzaklıktadır). `spacing_m=None` → yüz merkezinde tek nokta.
+  hücre merkezidir (yüzey üzerinde, dışa ofset yok). Yüz noktası piksel
+  sınırına denk gelirse DDA ışının girdiği (kutunun dışındaki) pikseli
+  kullanır. `spacing_m=None` → yüz merkezinde tek nokta.
 - Hücreler eşit alanlı olduğundan f_t nokta ortalamasıdır.
 
 Geometri (K-010): kutu 2,0 × 1,0 × 1,5 m; uzun kenar doğu-batı (güney ve
@@ -35,7 +36,7 @@ import numpy as np
 
 from pantarhei.irradiance import BOX_FACES, Face, beam_on_surface_w_m2
 from pantarhei.loaders.ahn import Raster
-from pantarhei.shadow import point_sunlit
+from pantarhei.shadow import point_sunlit, point_sunlit_step
 
 # 1 kWh = 3,6 MJ (malzeme yaşlandırma literatürü dozu çoğunlukla MJ/m² verir).
 MJ_PER_KWH = 3.6
@@ -135,6 +136,8 @@ def face_dose(
 
     `elevation_deg` görünür yükseklik olmalıdır (K-017). Işın yalnızca
     E > 0 olan saatlerde atılır (gece ve sırtı dönük saatler maliyetsiz).
+    `step_m=None` üretim çekirdeğidir (DDA, K-022); sayı verilirse sabit
+    adımlı karşılaştırma çekirdeği kullanılır (yakınsama raporu için).
     """
     dni = np.asarray(dni_w_m2, dtype=float)
     h = np.asarray(elevation_deg, dtype=float)
@@ -148,7 +151,10 @@ def face_dose(
     missing_dsm = 0
     if beam.any():
         for i, (px, py, pz) in enumerate(pts):
-            res = point_sunlit(dsm, px, py, pz, h[beam], az[beam], step_m=step_m)
+            if step_m is None:
+                res = point_sunlit(dsm, px, py, pz, h[beam], az[beam])
+            else:
+                res = point_sunlit_step(dsm, px, py, pz, h[beam], az[beam], step_m=step_m)
             lit[i] = res.sunlit
             missing_dsm += res.missing_samples
 

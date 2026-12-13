@@ -80,10 +80,10 @@ src/pantarhei/
   reproduce_solar_validation.py  Güneş konumu doğrulama sayıları -> decisions/evidence/
   irradiance.py      Gölgesiz yüz ışınımı DNI·cosθ, W/m² (saat ortası; K-015)
   reproduce_unshaded_irradiance.py  Gölgesiz yıllık yüz ışınımı -> decisions/evidence/
-  shadow.py          Gölge: nokta ışını + Ratti–Richens harita gölgesi (K-016; görünür Güneş, K-017)
+  shadow.py          Gölge: nokta ışını (DDA, K-022) + Ratti–Richens harita gölgesi (K-016; görünür Güneş, K-017)
   reproduce_shadow.py  Gölge tutarlılığı, adım yakınsaması, konum güneşlenmesi -> decisions/evidence/
   dose.py            Yıllık yüz dozu: 0,25 m ızgara, güneşli kesir, kWh/m² (K-018)
-  reproduce_annual_dose.py  İki konumun yıllık yüz dozları, yakınsama, PVGIS kontrolü -> decisions/evidence/
+  reproduce_annual_dose.py  İki konumun yıllık yüz dozları, ızgara ve adım→DDA yakınsaması, PVGIS kontrolü -> decisions/evidence/
   solweig_compare.py SOLWEIG (UMEP) Güneşi ve gölge maskesi sarmalayıcıları, isteğe bağlı [solweig] (K-020)
   reproduce_solweig.py  M6 çapraz doğrulama: zemin piksellerinde yıllık yatay doğrudan -> decisions/evidence/
   viz.py             İsteğe bağlı ([viz], matplotlib) gölge animasyonu ve kutup diyagramı -> outputs/
@@ -96,7 +96,7 @@ reports/, research_notes/   Malzeme araştırması (kaynaklar, α değeri)
 data/                Ham veri; git dışı (gitignored)
 ```
 
-M6 bitti (SOLWEIG çapraz doğrulaması `reproduce_solweig`, K-020). Sıradaki aşama için `ROADMAP.md`'ye bak, başlamadan kullanıcıya sor.
+M6 bitti (SOLWEIG çapraz doğrulaması `reproduce_solweig`, K-020); nokta ışını tam piksel geçişine çevrildi (K-022). Sıradaki aşama için `ROADMAP.md`'ye bak, başlamadan kullanıcıya sor.
 
 ## Kurulum, test, çalıştırma
 

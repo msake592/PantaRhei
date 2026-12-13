@@ -111,11 +111,12 @@ animasyonda görülüyor.
 - [x] Uzun vadeli doz: N yıl = N × tipik yıl (TMY); yıllar arası oynama
       raporlanmaz (K-019)
 
-Sonuç (gölgeli, kWh/m²; açık / kısmen gölgeli): üst 476,5 / 433,9,
-güney 425,5 / 368,9, batı 270,4 / 129,0, doğu 219,8 / 220,9, kuzey
-11,2 / 5,5. Kutunun toplamı (11 m² dış yüz) 2999 / 2516 kWh/yıl:
-kısmen gölgeli konum %16,1 daha az doğrudan ışınım alır. Kanıt:
-`decisions/evidence/annual_dose.json`.
+Sonuç (gölgeli, kWh/m²; açık / kısmen gölgeli; tam piksel geçişi, K-022):
+üst 476,3 / 433,2, güney 425,3 / 357,1, batı 270,2 / 125,3, doğu
+218,8 / 218,5, kuzey 10,9 / 5,5. Kutunun toplamı (11 m² dış yüz)
+2995 / 2470 kWh/yıl: kısmen gölgeli konum %17,5 daha az doğrudan ışınım
+alır (sabit 0,25 m adımla %16,1 idi; adım küçüldükçe 17,5'e yakınsıyor).
+Kanıt: `decisions/evidence/annual_dose.json`.
 
 **Bitti:** iki konumun her yüzü için değerler üretiliyor; eksik saatler
 raporlanıyor.
@@ -138,8 +139,11 @@ SOLWEIG'in rolü artık ağırlıkla doğrulama (K-005).
       +%0,39 (≤ %2); göreceli fark −0,89 puan (≤ 1); gölge kenarı dışında
       saatlik uyum %99,90 / %99,86 (≥ %99). Güneş farkı ≤ 0,015°.
 - [x] Tutarsızlık açıklandı: fark gölge kenarında ve yere yakın alıcıda
-      ışın adımına duyarlılıktan geliyor; sınırlama + belirsizlik bandı
-      (K-021): kutu "gölgeli % daha az" 16,1, bant 15,2–17,0
+      ışın adımına duyarlılıktan geliyor. Önce sınırlama + bant (K-021),
+      sonra kök çözüm: nokta ışını tam piksel geçişine (DDA) çevrildi
+      (K-022). Kabul artık eşleşik örneklemeli zincirle (sabit adım)
+      değerlendirilir; DDA–SOLWEIG farkı ayrıklaştırma modeli farkı olarak
+      raporlanır
 - [ ] İsteğe bağlı: ufuk açısı taramamız SOLWEIG haritasıyla tutarlı mı?
 - [ ] İsteğe bağlı: CityShadeMapper ile dış karşılaştırma (AGPL; yalnızca
       çıktısı kullanılır, koda girmez)
@@ -156,8 +160,9 @@ tutarsızlıklar açıklanmış ya da açık sorun olarak not edilmiş.
 - [ ] Sınırlamalar bölümü: yalnızca doğrudan ışınım; açık/gölgeli farkı
       abartılı; TMY uç değerleri yumuşatır; sonuç maruziyettir, bozunma
       veya ömür tahmini değil; tek bölge;
-      AHN yapraksız dönemde toplandı (K-008, K-009); yere yakın alıcıda
-      ışın adımı belirsizliği, sonuçlar bantla verilir (K-021)
+      AHN yapraksız dönemde toplandı (K-008, K-009); DSM'in "piksel = tam
+      sütun" modeli yere yakın alıcıda kabadır, noktasal örnekleyen
+      SOLWEIG'den farkı raporlanır (K-022)
 
 **Bitti:** README'yi izleyen biri demoyu çalıştırıp aynı sonucu alıyor.
 
@@ -166,8 +171,9 @@ tutarsızlıklar açıklanmış ya da açık sorun olarak not edilmiş.
 ## MVP sonrası
 
 Parametrik yerleştirme aşamasına (M6 sonrası, M7 öncesi planlanan) not:
-nokta ışını tam piksel geçişine (Amanatides–Woo DDA) çevrilir ve kutu
-tabanı DSM'den maskelenir (K-021).
+nokta ışını tam piksel geçişine (Amanatides–Woo DDA) çevrildi (K-022);
+kutu tabanının DSM'den maskelenmesi bu aşamada yapılacak (kutu ızgaraya
+oturmayacak).
 
 Yol haritası (bkz. `README.md`): Aşama 2 (difüz, UV, yüzey sıcaklığı, ısıl
 döngü) → Aşama 3 (hasar modeli) → Aşama 4 (iklim senaryoları).

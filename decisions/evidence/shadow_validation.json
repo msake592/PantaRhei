@@ -1,15 +1,16 @@
 {
  "settings": {
   "box_top_m": 1.5,
+  "consistency_step_m": 0.25,
   "days": [
    "2025-06-21",
    "2025-12-21"
   ],
-  "default_step_m": 0.25,
   "elevation": "apparent (K-017)",
   "frame_minutes": 30,
   "half_size_m": 300.0,
   "min_elevation_deg": 5.0,
+  "point_kernel": "exact pixel traversal (DDA, K-022)",
   "tmy_file": "pvgis_tmy_usehorizon0.json",
   "tmy_sha256": "73d5835573c5e7d20c3619a7876a87e2271420d47e488206ec481068d1880c8d"
  },
@@ -20,378 +21,420 @@
      "apparent_elevation_deg": 8.19,
      "azimuth_deg": 61.87,
      "map_n_shifts": 823,
+     "neighborhood_dda_shade_map_sunlit": 0,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": false,
-     "site_pixel_sunlit_point": false,
+     "site_pixel_sunlit_point_step": false,
      "time_utc": "2025-06-21T04:30Z"
     },
     {
      "apparent_elevation_deg": 12.32,
      "azimuth_deg": 67.44,
      "map_n_shifts": 542,
+     "neighborhood_dda_shade_map_sunlit": 1,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": false,
-     "site_pixel_sunlit_point": false,
+     "site_pixel_sunlit_point_step": false,
      "time_utc": "2025-06-21T05:00Z"
     },
     {
      "apparent_elevation_deg": 16.64,
      "azimuth_deg": 72.96,
      "map_n_shifts": 396,
+     "neighborhood_dda_shade_map_sunlit": 16,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": false,
-     "site_pixel_sunlit_point": false,
+     "site_pixel_sunlit_point_step": false,
      "time_utc": "2025-06-21T05:30Z"
     },
     {
      "apparent_elevation_deg": 21.09,
      "azimuth_deg": 78.49,
      "map_n_shifts": 307,
+     "neighborhood_dda_shade_map_sunlit": 21,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-06-21T06:00Z"
     },
     {
      "apparent_elevation_deg": 25.63,
      "azimuth_deg": 84.11,
      "map_n_shifts": 247,
+     "neighborhood_dda_shade_map_sunlit": 33,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-06-21T06:30Z"
     },
     {
      "apparent_elevation_deg": 30.22,
      "azimuth_deg": 89.9,
      "map_n_shifts": 203,
+     "neighborhood_dda_shade_map_sunlit": 35,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-06-21T07:00Z"
     },
     {
      "apparent_elevation_deg": 34.82,
      "azimuth_deg": 95.97,
      "map_n_shifts": 170,
+     "neighborhood_dda_shade_map_sunlit": 39,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-06-21T07:30Z"
     },
     {
      "apparent_elevation_deg": 39.36,
      "azimuth_deg": 102.45,
      "map_n_shifts": 144,
+     "neighborhood_dda_shade_map_sunlit": 29,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-06-21T08:00Z"
     },
     {
      "apparent_elevation_deg": 43.78,
      "azimuth_deg": 109.49,
      "map_n_shifts": 123,
+     "neighborhood_dda_shade_map_sunlit": 22,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-06-21T08:30Z"
     },
     {
      "apparent_elevation_deg": 48.01,
      "azimuth_deg": 117.3,
      "map_n_shifts": 106,
+     "neighborhood_dda_shade_map_sunlit": 10,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-06-21T09:00Z"
     },
     {
      "apparent_elevation_deg": 51.93,
      "azimuth_deg": 126.1,
      "map_n_shifts": 92,
+     "neighborhood_dda_shade_map_sunlit": 26,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-06-21T09:30Z"
     },
     {
      "apparent_elevation_deg": 55.4,
      "azimuth_deg": 136.14,
      "map_n_shifts": 81,
+     "neighborhood_dda_shade_map_sunlit": 10,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-06-21T10:00Z"
     },
     {
      "apparent_elevation_deg": 58.24,
      "azimuth_deg": 147.6,
      "map_n_shifts": 73,
+     "neighborhood_dda_shade_map_sunlit": 12,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-06-21T10:30Z"
     },
     {
      "apparent_elevation_deg": 60.26,
      "azimuth_deg": 160.49,
      "map_n_shifts": 67,
+     "neighborhood_dda_shade_map_sunlit": 7,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-06-21T11:00Z"
     },
     {
      "apparent_elevation_deg": 61.27,
      "azimuth_deg": 174.45,
      "map_n_shifts": 65,
+     "neighborhood_dda_shade_map_sunlit": 6,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-06-21T11:30Z"
     },
     {
      "apparent_elevation_deg": 61.14,
      "azimuth_deg": 188.75,
      "map_n_shifts": 65,
+     "neighborhood_dda_shade_map_sunlit": 5,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-06-21T12:00Z"
     },
     {
      "apparent_elevation_deg": 59.89,
      "azimuth_deg": 202.52,
      "map_n_shifts": 68,
+     "neighborhood_dda_shade_map_sunlit": 3,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-06-21T12:30Z"
     },
     {
      "apparent_elevation_deg": 57.67,
      "azimuth_deg": 215.1,
      "map_n_shifts": 75,
+     "neighborhood_dda_shade_map_sunlit": 14,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-06-21T13:00Z"
     },
     {
      "apparent_elevation_deg": 54.67,
      "azimuth_deg": 226.24,
      "map_n_shifts": 84,
+     "neighborhood_dda_shade_map_sunlit": 17,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-06-21T13:30Z"
     },
     {
      "apparent_elevation_deg": 51.08,
      "azimuth_deg": 235.98,
      "map_n_shifts": 95,
+     "neighborhood_dda_shade_map_sunlit": 14,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-06-21T14:00Z"
     },
     {
      "apparent_elevation_deg": 47.08,
      "azimuth_deg": 244.53,
      "map_n_shifts": 110,
+     "neighborhood_dda_shade_map_sunlit": 1,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-06-21T14:30Z"
     },
     {
      "apparent_elevation_deg": 42.8,
      "azimuth_deg": 252.15,
      "map_n_shifts": 128,
+     "neighborhood_dda_shade_map_sunlit": 5,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-06-21T15:00Z"
     },
     {
      "apparent_elevation_deg": 38.35,
      "azimuth_deg": 259.05,
      "map_n_shifts": 149,
+     "neighborhood_dda_shade_map_sunlit": 14,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-06-21T15:30Z"
     },
     {
      "apparent_elevation_deg": 33.79,
      "azimuth_deg": 265.42,
      "map_n_shifts": 177,
+     "neighborhood_dda_shade_map_sunlit": 16,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-06-21T16:00Z"
     },
     {
      "apparent_elevation_deg": 29.19,
      "azimuth_deg": 271.42,
      "map_n_shifts": 212,
+     "neighborhood_dda_shade_map_sunlit": 31,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-06-21T16:30Z"
     },
     {
      "apparent_elevation_deg": 24.6,
      "azimuth_deg": 277.16,
      "map_n_shifts": 259,
+     "neighborhood_dda_shade_map_sunlit": 38,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-06-21T17:00Z"
     },
     {
      "apparent_elevation_deg": 20.08,
      "azimuth_deg": 282.76,
      "map_n_shifts": 324,
+     "neighborhood_dda_shade_map_sunlit": 35,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-06-21T17:30Z"
     },
     {
      "apparent_elevation_deg": 15.65,
      "azimuth_deg": 288.28,
      "map_n_shifts": 423,
+     "neighborhood_dda_shade_map_sunlit": 43,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-06-21T18:00Z"
     },
     {
      "apparent_elevation_deg": 11.38,
      "azimuth_deg": 293.81,
      "map_n_shifts": 589,
+     "neighborhood_dda_shade_map_sunlit": 40,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-06-21T18:30Z"
     },
     {
      "apparent_elevation_deg": 7.3,
      "azimuth_deg": 299.39,
      "map_n_shifts": 926,
+     "neighborhood_dda_shade_map_sunlit": 27,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": false,
-     "site_pixel_sunlit_point": false,
+     "site_pixel_sunlit_point_step": false,
      "time_utc": "2025-06-21T19:00Z"
     },
     {
      "apparent_elevation_deg": 7.09,
      "azimuth_deg": 144.01,
      "map_n_shifts": 953,
+     "neighborhood_dda_shade_map_sunlit": 36,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-12-21T09:00Z"
     },
     {
      "apparent_elevation_deg": 9.55,
      "azimuth_deg": 150.49,
      "map_n_shifts": 705,
+     "neighborhood_dda_shade_map_sunlit": 32,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-12-21T09:30Z"
     },
     {
      "apparent_elevation_deg": 11.57,
      "azimuth_deg": 157.17,
      "map_n_shifts": 579,
+     "neighborhood_dda_shade_map_sunlit": 31,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-12-21T10:00Z"
     },
     {
      "apparent_elevation_deg": 13.09,
      "azimuth_deg": 164.04,
      "map_n_shifts": 510,
+     "neighborhood_dda_shade_map_sunlit": 32,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-12-21T10:30Z"
     },
     {
      "apparent_elevation_deg": 14.08,
      "azimuth_deg": 171.04,
      "map_n_shifts": 473,
+     "neighborhood_dda_shade_map_sunlit": 35,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-12-21T11:00Z"
     },
     {
      "apparent_elevation_deg": 14.51,
      "azimuth_deg": 178.12,
      "map_n_shifts": 458,
+     "neighborhood_dda_shade_map_sunlit": 37,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-12-21T11:30Z"
     },
     {
      "apparent_elevation_deg": 14.38,
      "azimuth_deg": 185.22,
      "map_n_shifts": 462,
+     "neighborhood_dda_shade_map_sunlit": 38,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-12-21T12:00Z"
     },
     {
      "apparent_elevation_deg": 13.68,
      "azimuth_deg": 192.27,
      "map_n_shifts": 487,
+     "neighborhood_dda_shade_map_sunlit": 36,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-12-21T12:30Z"
     },
     {
      "apparent_elevation_deg": 12.44,
      "azimuth_deg": 199.21,
      "map_n_shifts": 537,
+     "neighborhood_dda_shade_map_sunlit": 43,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-12-21T13:00Z"
     },
     {
      "apparent_elevation_deg": 10.68,
      "azimuth_deg": 205.99,
      "map_n_shifts": 629,
+     "neighborhood_dda_shade_map_sunlit": 33,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-12-21T13:30Z"
     },
     {
      "apparent_elevation_deg": 8.44,
      "azimuth_deg": 212.58,
      "map_n_shifts": 798,
+     "neighborhood_dda_shade_map_sunlit": 51,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-12-21T14:00Z"
     },
     {
      "apparent_elevation_deg": 5.79,
      "azimuth_deg": 218.96,
      "map_n_shifts": 1168,
+     "neighborhood_dda_shade_map_sunlit": 74,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-12-21T14:30Z"
     }
    ],
@@ -405,34 +448,41 @@
    },
    "kernel_consistency": {
     "comparisons": 53088,
+    "dda_shade_map_sunlit": 1048,
+    "dda_sunlit_map_shade": 0,
     "mismatches": 0,
     "neighborhood_radius_m": 10.0,
-    "pixels": 1264
+    "pixels": 1264,
+    "point_kernel": "fixed step 0.25 m (matched sampling with the map kernel)"
    },
    "step_convergence": {
     "0.0625": {
-     "hours_differ_from_finest": 0,
+     "hours_differ_from_dda": 1,
      "top_kwh_m2": 476.73
     },
     "0.125": {
-     "hours_differ_from_finest": 1,
+     "hours_differ_from_dda": 2,
      "top_kwh_m2": 476.75
     },
     "0.25": {
-     "hours_differ_from_finest": 6,
+     "hours_differ_from_dda": 7,
      "top_kwh_m2": 476.8
     },
     "0.5": {
-     "hours_differ_from_finest": 16,
+     "hours_differ_from_dda": 17,
      "top_kwh_m2": 477.11
+    },
+    "dda": {
+     "hours_differ_from_dda": 0,
+     "top_kwh_m2": 476.73
     }
    },
    "tmy": {
     "hours_sun_up": 4461,
-    "hours_sunlit": 3714,
-    "missing_dsm_samples": 75429,
-    "sunlit_pct_of_sun_up": 83.3,
-    "top_shaded_kwh_m2": 476.8,
+    "hours_sunlit": 3707,
+    "missing_dsm_samples": 49578,
+    "sunlit_pct_of_sun_up": 83.1,
+    "top_shaded_kwh_m2": 476.7,
     "top_unshaded_kwh_m2": 482.3
    }
   },
@@ -442,378 +492,420 @@
      "apparent_elevation_deg": 8.19,
      "azimuth_deg": 61.87,
      "map_n_shifts": 833,
+     "neighborhood_dda_shade_map_sunlit": 53,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": false,
-     "site_pixel_sunlit_point": false,
+     "site_pixel_sunlit_point_step": false,
      "time_utc": "2025-06-21T04:30Z"
     },
     {
      "apparent_elevation_deg": 12.32,
      "azimuth_deg": 67.44,
      "map_n_shifts": 549,
+     "neighborhood_dda_shade_map_sunlit": 41,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": false,
-     "site_pixel_sunlit_point": false,
+     "site_pixel_sunlit_point_step": false,
      "time_utc": "2025-06-21T05:00Z"
     },
     {
      "apparent_elevation_deg": 16.64,
      "azimuth_deg": 72.96,
      "map_n_shifts": 401,
+     "neighborhood_dda_shade_map_sunlit": 62,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-06-21T05:30Z"
     },
     {
      "apparent_elevation_deg": 21.09,
      "azimuth_deg": 78.49,
      "map_n_shifts": 311,
+     "neighborhood_dda_shade_map_sunlit": 56,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-06-21T06:00Z"
     },
     {
      "apparent_elevation_deg": 25.63,
      "azimuth_deg": 84.11,
      "map_n_shifts": 250,
+     "neighborhood_dda_shade_map_sunlit": 53,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-06-21T06:30Z"
     },
     {
      "apparent_elevation_deg": 30.22,
      "azimuth_deg": 89.9,
      "map_n_shifts": 206,
+     "neighborhood_dda_shade_map_sunlit": 48,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-06-21T07:00Z"
     },
     {
      "apparent_elevation_deg": 34.82,
      "azimuth_deg": 95.97,
      "map_n_shifts": 172,
+     "neighborhood_dda_shade_map_sunlit": 50,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-06-21T07:30Z"
     },
     {
      "apparent_elevation_deg": 39.36,
      "azimuth_deg": 102.45,
      "map_n_shifts": 146,
+     "neighborhood_dda_shade_map_sunlit": 45,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-06-21T08:00Z"
     },
     {
      "apparent_elevation_deg": 43.78,
      "azimuth_deg": 109.49,
      "map_n_shifts": 125,
+     "neighborhood_dda_shade_map_sunlit": 25,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-06-21T08:30Z"
     },
     {
      "apparent_elevation_deg": 48.01,
      "azimuth_deg": 117.3,
      "map_n_shifts": 108,
+     "neighborhood_dda_shade_map_sunlit": 26,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-06-21T09:00Z"
     },
     {
      "apparent_elevation_deg": 51.93,
      "azimuth_deg": 126.1,
      "map_n_shifts": 94,
+     "neighborhood_dda_shade_map_sunlit": 37,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-06-21T09:30Z"
     },
     {
      "apparent_elevation_deg": 55.4,
      "azimuth_deg": 136.14,
      "map_n_shifts": 82,
+     "neighborhood_dda_shade_map_sunlit": 37,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-06-21T10:00Z"
     },
     {
      "apparent_elevation_deg": 58.24,
      "azimuth_deg": 147.6,
      "map_n_shifts": 74,
+     "neighborhood_dda_shade_map_sunlit": 26,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-06-21T10:30Z"
     },
     {
      "apparent_elevation_deg": 60.26,
      "azimuth_deg": 160.49,
      "map_n_shifts": 68,
+     "neighborhood_dda_shade_map_sunlit": 15,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-06-21T11:00Z"
     },
     {
      "apparent_elevation_deg": 61.27,
      "azimuth_deg": 174.45,
      "map_n_shifts": 65,
+     "neighborhood_dda_shade_map_sunlit": 21,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-06-21T11:30Z"
     },
     {
      "apparent_elevation_deg": 61.14,
      "azimuth_deg": 188.75,
      "map_n_shifts": 66,
+     "neighborhood_dda_shade_map_sunlit": 20,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-06-21T12:00Z"
     },
     {
      "apparent_elevation_deg": 59.89,
      "azimuth_deg": 202.52,
      "map_n_shifts": 69,
+     "neighborhood_dda_shade_map_sunlit": 15,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-06-21T12:30Z"
     },
     {
      "apparent_elevation_deg": 57.67,
      "azimuth_deg": 215.1,
      "map_n_shifts": 75,
+     "neighborhood_dda_shade_map_sunlit": 31,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-06-21T13:00Z"
     },
     {
      "apparent_elevation_deg": 54.67,
      "azimuth_deg": 226.23,
      "map_n_shifts": 85,
+     "neighborhood_dda_shade_map_sunlit": 34,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-06-21T13:30Z"
     },
     {
      "apparent_elevation_deg": 51.08,
      "azimuth_deg": 235.97,
      "map_n_shifts": 96,
+     "neighborhood_dda_shade_map_sunlit": 24,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-06-21T14:00Z"
     },
     {
      "apparent_elevation_deg": 47.08,
      "azimuth_deg": 244.53,
      "map_n_shifts": 111,
+     "neighborhood_dda_shade_map_sunlit": 24,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-06-21T14:30Z"
     },
     {
      "apparent_elevation_deg": 42.8,
      "azimuth_deg": 252.15,
      "map_n_shifts": 129,
+     "neighborhood_dda_shade_map_sunlit": 35,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-06-21T15:00Z"
     },
     {
      "apparent_elevation_deg": 38.35,
      "azimuth_deg": 259.05,
      "map_n_shifts": 151,
+     "neighborhood_dda_shade_map_sunlit": 25,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-06-21T15:30Z"
     },
     {
      "apparent_elevation_deg": 33.79,
      "azimuth_deg": 265.42,
      "map_n_shifts": 179,
+     "neighborhood_dda_shade_map_sunlit": 33,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-06-21T16:00Z"
     },
     {
      "apparent_elevation_deg": 29.19,
      "azimuth_deg": 271.42,
      "map_n_shifts": 214,
+     "neighborhood_dda_shade_map_sunlit": 2,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": false,
-     "site_pixel_sunlit_point": false,
+     "site_pixel_sunlit_point_step": false,
      "time_utc": "2025-06-21T16:30Z"
     },
     {
      "apparent_elevation_deg": 24.6,
      "azimuth_deg": 277.16,
      "map_n_shifts": 262,
+     "neighborhood_dda_shade_map_sunlit": 2,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": false,
-     "site_pixel_sunlit_point": false,
+     "site_pixel_sunlit_point_step": false,
      "time_utc": "2025-06-21T17:00Z"
     },
     {
      "apparent_elevation_deg": 20.08,
      "azimuth_deg": 282.76,
      "map_n_shifts": 328,
+     "neighborhood_dda_shade_map_sunlit": 0,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": false,
-     "site_pixel_sunlit_point": false,
+     "site_pixel_sunlit_point_step": false,
      "time_utc": "2025-06-21T17:30Z"
     },
     {
      "apparent_elevation_deg": 15.65,
      "azimuth_deg": 288.28,
      "map_n_shifts": 428,
+     "neighborhood_dda_shade_map_sunlit": 0,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": false,
-     "site_pixel_sunlit_point": false,
+     "site_pixel_sunlit_point_step": false,
      "time_utc": "2025-06-21T18:00Z"
     },
     {
      "apparent_elevation_deg": 11.38,
      "azimuth_deg": 293.81,
      "map_n_shifts": 596,
+     "neighborhood_dda_shade_map_sunlit": 2,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": false,
-     "site_pixel_sunlit_point": false,
+     "site_pixel_sunlit_point_step": false,
      "time_utc": "2025-06-21T18:30Z"
     },
     {
      "apparent_elevation_deg": 7.3,
      "azimuth_deg": 299.39,
      "map_n_shifts": 937,
+     "neighborhood_dda_shade_map_sunlit": 0,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": false,
-     "site_pixel_sunlit_point": false,
+     "site_pixel_sunlit_point_step": false,
      "time_utc": "2025-06-21T19:00Z"
     },
     {
      "apparent_elevation_deg": 7.09,
      "azimuth_deg": 144.01,
      "map_n_shifts": 965,
+     "neighborhood_dda_shade_map_sunlit": 53,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": false,
-     "site_pixel_sunlit_point": false,
+     "site_pixel_sunlit_point_step": false,
      "time_utc": "2025-12-21T09:00Z"
     },
     {
      "apparent_elevation_deg": 9.55,
      "azimuth_deg": 150.49,
      "map_n_shifts": 713,
+     "neighborhood_dda_shade_map_sunlit": 42,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-12-21T09:30Z"
     },
     {
      "apparent_elevation_deg": 11.56,
      "azimuth_deg": 157.17,
      "map_n_shifts": 586,
+     "neighborhood_dda_shade_map_sunlit": 52,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-12-21T10:00Z"
     },
     {
      "apparent_elevation_deg": 13.09,
      "azimuth_deg": 164.04,
      "map_n_shifts": 516,
+     "neighborhood_dda_shade_map_sunlit": 56,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-12-21T10:30Z"
     },
     {
      "apparent_elevation_deg": 14.07,
      "azimuth_deg": 171.04,
      "map_n_shifts": 478,
+     "neighborhood_dda_shade_map_sunlit": 35,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": false,
-     "site_pixel_sunlit_point": false,
+     "site_pixel_sunlit_point_step": false,
      "time_utc": "2025-12-21T11:00Z"
     },
     {
      "apparent_elevation_deg": 14.51,
      "azimuth_deg": 178.12,
      "map_n_shifts": 463,
+     "neighborhood_dda_shade_map_sunlit": 21,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": false,
-     "site_pixel_sunlit_point": false,
+     "site_pixel_sunlit_point_step": false,
      "time_utc": "2025-12-21T11:30Z"
     },
     {
      "apparent_elevation_deg": 14.37,
      "azimuth_deg": 185.22,
      "map_n_shifts": 468,
+     "neighborhood_dda_shade_map_sunlit": 6,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": false,
-     "site_pixel_sunlit_point": false,
+     "site_pixel_sunlit_point_step": false,
      "time_utc": "2025-12-21T12:00Z"
     },
     {
      "apparent_elevation_deg": 13.68,
      "azimuth_deg": 192.27,
      "map_n_shifts": 493,
+     "neighborhood_dda_shade_map_sunlit": 27,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": false,
-     "site_pixel_sunlit_point": false,
+     "site_pixel_sunlit_point_step": false,
      "time_utc": "2025-12-21T12:30Z"
     },
     {
      "apparent_elevation_deg": 12.43,
      "azimuth_deg": 199.21,
      "map_n_shifts": 544,
+     "neighborhood_dda_shade_map_sunlit": 47,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": false,
-     "site_pixel_sunlit_point": false,
+     "site_pixel_sunlit_point_step": false,
      "time_utc": "2025-12-21T13:00Z"
     },
     {
      "apparent_elevation_deg": 10.68,
      "azimuth_deg": 205.99,
      "map_n_shifts": 636,
+     "neighborhood_dda_shade_map_sunlit": 28,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-12-21T13:30Z"
     },
     {
      "apparent_elevation_deg": 8.44,
      "azimuth_deg": 212.58,
      "map_n_shifts": 808,
+     "neighborhood_dda_shade_map_sunlit": 66,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-12-21T14:00Z"
     },
     {
      "apparent_elevation_deg": 5.79,
      "azimuth_deg": 218.96,
      "map_n_shifts": 1183,
+     "neighborhood_dda_shade_map_sunlit": 95,
      "neighborhood_mismatches": 0,
      "site_pixel_sunlit_map": true,
-     "site_pixel_sunlit_point": true,
+     "site_pixel_sunlit_point_step": true,
      "time_utc": "2025-12-21T14:30Z"
     }
    ],
@@ -827,34 +919,41 @@
    },
    "kernel_consistency": {
     "comparisons": 53088,
+    "dda_shade_map_sunlit": 1370,
+    "dda_sunlit_map_shade": 0,
     "mismatches": 0,
     "neighborhood_radius_m": 10.0,
-    "pixels": 1264
+    "pixels": 1264,
+    "point_kernel": "fixed step 0.25 m (matched sampling with the map kernel)"
    },
    "step_convergence": {
     "0.0625": {
-     "hours_differ_from_finest": 0,
+     "hours_differ_from_dda": 5,
      "top_kwh_m2": 433.87
     },
     "0.125": {
-     "hours_differ_from_finest": 6,
+     "hours_differ_from_dda": 11,
      "top_kwh_m2": 434.58
     },
     "0.25": {
-     "hours_differ_from_finest": 12,
+     "hours_differ_from_dda": 17,
      "top_kwh_m2": 434.77
     },
     "0.5": {
-     "hours_differ_from_finest": 30,
+     "hours_differ_from_dda": 35,
      "top_kwh_m2": 435.12
+    },
+    "dda": {
+     "hours_differ_from_dda": 0,
+     "top_kwh_m2": 433.58
     }
    },
    "tmy": {
     "hours_sun_up": 4461,
-    "hours_sunlit": 3077,
-    "missing_dsm_samples": 60497,
-    "sunlit_pct_of_sun_up": 69.0,
-    "top_shaded_kwh_m2": 434.8,
+    "hours_sunlit": 3060,
+    "missing_dsm_samples": 38860,
+    "sunlit_pct_of_sun_up": 68.6,
+    "top_shaded_kwh_m2": 433.6,
     "top_unshaded_kwh_m2": 482.3
    }
   }
