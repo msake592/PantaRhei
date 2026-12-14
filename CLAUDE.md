@@ -97,7 +97,7 @@ src/pantarhei/
   reproduce_climate.py  M8 iki konum + M7 en az/en çok, duyarlılık, SOLWEIG SVF -> decisions/evidence/
   viz.py             İsteğe bağlı ([viz], matplotlib) gölge animasyonu ve kutup diyagramı -> outputs/
   sunshine.py        M9: yıllık olası güneşlenme saati + yatay doğrudan doz haritası (Ratti–Richens, bölge)
-  reproduce_sunshine.py  M9 güneşlenme haritası, her 7. gün + örnekleme hatası -> decisions/evidence/, outputs/m9/
+  reproduce_sunshine.py  M9 güneşlenme haritası (her gün) + 7. gün örnekleme hatası -> decisions/evidence/, outputs/m9/
   figures.py         M9: README figürleri ([viz]) -> docs/figures/
   demo.py            M9: tek komut demo: indir, yeniden hesapla, commit'li kanıtla PASS/FAIL
 docs/figures/        README görselleri (commit'li; python -m pantarhei.figures ile yeniden üretilir)

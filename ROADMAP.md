@@ -210,21 +210,32 @@ gölgeli konumda 64 saat az. Kanıt: `decisions/evidence/climate.json`.
 **Bitti:** iki konum/yerleşim için göreceli bozunma indeksi üretiliyor;
 varsayımlar ve kaynaklar yazılı.
 
-## M9 – Karşılaştırma, görselleştirme, portfolyo sürümü ⬜
+## M9 – Karşılaştırma, görselleştirme, portfolyo sürümü ✅
 
-- [ ] "B'de yıllık doğrudan ışınım %X daha düşük" çıktısı, yüz bazında
-- [ ] M7 (yerleştirme) ve M8 (iklim/bozunma) çıktılarını da kapsar: yıllık doz haritası, bozunma indeksi karşılaştırması
-- [ ] Portfolyo animasyonu: iki konum yan yana, güneş yolu diyagramı;
-      isteğe bağlı yıllık güneşlenme saati ısı haritası (M4'teki harita
-      gölgesiyle; K-016)
-- [ ] Sınırlamalar bölümü: yalnızca doğrudan ışınım; açık/gölgeli farkı
-      abartılı; TMY uç değerleri yumuşatır; sonuç maruziyettir, bozunma
-      veya ömür tahmini değil; tek bölge;
-      AHN yapraksız dönemde toplandı (K-008, K-009); DSM'in "piksel = tam
-      sütun" modeli yere yakın alıcıda kabadır, noktasal örnekleyen
-      SOLWEIG'den farkı raporlanır (K-022)
+K-025. `python -m pantarhei.demo`, `python -m pantarhei.figures`,
+`python -m pantarhei.reproduce_sunshine`.
 
-**Bitti:** README'yi izleyen biri demoyu çalıştırıp aynı sonucu alıyor.
+- [x] "B'de yıllık doğrudan ışınım %X daha düşük" çıktısı, yüz bazında
+      (README tablosu, `docs/figures/headline.png`, `faces.png`; demo
+      sonunda basılır)
+- [x] M7 (yerleştirme) ve M8 (iklim/bozunma) çıktılarını da kapsar: yıllık
+      doz haritası (`placement_map.png`), bozunma indeksi karşılaştırması
+      (`headline.png`, `faces.png`)
+- [x] Portfolyo animasyonu: iki konum yan yana, 21 Haziran ve 21 Aralık
+      (`two_sites.gif`); güneş yolu diyagramı (`sun_path_horizon.png`);
+      yıllık güneşlenme saati ısı haritası (`sunshine_map.png`, harita
+      gölgesi K-016, bölge-kısıtlı `shadow_map(region=...)`)
+- [x] Gün örneklemesi hatası ölçüldü (her 7. gün − her gün): geometrik
+      saat dayanıklı, DNI ağırlıklı doz değil (bkz. `decisions/test_sonuclari.md`)
+- [x] Sınırlamalar bölümü (README): yalnızca doğrudan ışınımın farkı
+      abartması; TMY; maruziyet, ömür değil; tek bölge; AHN yapraksız
+      (K-008, K-009); "piksel = tam sütun" ve SOLWEIG farkı (K-022);
+      harita park dışını da içerir; güneşlenme saati bulutu görmez
+- [x] Tek komut demo: veriyi indirir, M5/M8/M9'u yeniden hesaplar,
+      commit'li kanıtla karşılaştırıp PASS/FAIL basar
+
+**Bitti:** README'yi izleyen biri demoyu çalıştırıp aynı sonucu alıyor
+(temiz klonda `python -m pantarhei.demo` → PASS).
 
 ---
 

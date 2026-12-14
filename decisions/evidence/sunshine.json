@@ -1,0 +1,143 @@
+{
+  "day_sampling_error": {
+    "offset0_beam_rel_error_pct": {
+      "abs_max": 334.61,
+      "abs_p50": 9.46,
+      "abs_p95": 15.85,
+      "mean": -9.67
+    },
+    "offset0_minus_every_day_hours": {
+      "abs_max": 90.2,
+      "abs_p50": 22.2,
+      "abs_p95": 46.6,
+      "mean": -22.35
+    },
+    "offsets_map_mean_beam_kwh_m2": [
+      343.8,
+      388.4,
+      365.9,
+      369.1,
+      364.6,
+      415.1,
+      416.0
+    ],
+    "offsets_map_mean_sunlit_hours": [
+      2636.8,
+      2662.8,
+      2662.7,
+      2662.9,
+      2662.8,
+      2663.0,
+      2663.4
+    ],
+    "offsets_pixel_spread_hours": {
+      "p50": 42.1,
+      "p95": 74.2
+    },
+    "reference": "her gün (7 ofsetin birleşimi)"
+  },
+  "every_7th_day": {
+    "beam_kwh_m2": {
+      "max": 435.3,
+      "mean": 343.8,
+      "min": 0.0,
+      "p05": 108.0,
+      "p50": 378.2,
+      "p95": 434.2
+    },
+    "day_offset": 0,
+    "day_stride": 7,
+    "ground_pixels": 46934,
+    "missing_dsm_samples": 993694334,
+    "n_days": 53,
+    "n_sun_positions": 643,
+    "sites_box_centre_pixel": {
+      "acik": {
+        "beam_kwh_m2": 423.0,
+        "ground": true,
+        "sunlit_hours": 3484.7
+      },
+      "golgeli": {
+        "beam_kwh_m2": 379.7,
+        "ground": true,
+        "sunlit_hours": 2720.3
+      }
+    },
+    "sun_up_hours": 4428.2,
+    "sunlit_hours": {
+      "max": 3884.2,
+      "mean": 2636.8,
+      "min": 0.0,
+      "p05": 668.0,
+      "p50": 2761.6,
+      "p95": 3794.6
+    },
+    "weight": 6.8868
+  },
+  "every_day": {
+    "beam_kwh_m2": {
+      "max": 480.4,
+      "mean": 380.3,
+      "min": 0.0,
+      "p05": 120.5,
+      "p50": 417.2,
+      "p95": 479.4
+    },
+    "day_offset": 0,
+    "day_stride": 1,
+    "ground_pixels": 46934,
+    "missing_dsm_samples": 6901448322,
+    "n_days": 365,
+    "n_sun_positions": 4461,
+    "sites_box_centre_pixel": {
+      "acik": {
+        "beam_kwh_m2": 469.4,
+        "ground": true,
+        "sunlit_hours": 3527.0
+      },
+      "golgeli": {
+        "beam_kwh_m2": 419.9,
+        "ground": true,
+        "sunlit_hours": 2755.0
+      }
+    },
+    "sun_up_hours": 4461.0,
+    "sunlit_hours": {
+      "max": 3896.0,
+      "mean": 2659.1,
+      "min": 0.0,
+      "p05": 680.0,
+      "p50": 2787.0,
+      "p95": 3822.0
+    },
+    "weight": 1.0
+  },
+  "inputs": {
+    "buffer_m": 285.0,
+    "dsm_sha256": "32c520881a39a8f296bcded4c3d2012a5d242cf1204db3304dc86b2992959af1",
+    "dtm_sha256": "08878c5a3ec7e1bcfb7e0c2430d873a368d97a972271d056eec8022ce774c045",
+    "kernel": "Ratti–Richens shadow_map(region), adım = piksel/2 (K-016)",
+    "map_rd": [
+      132534.0,
+      132634.0,
+      456252.0,
+      456402.0
+    ],
+    "pixel_m": [
+      0.5,
+      0.5
+    ],
+    "region_shape": [
+      300,
+      200
+    ],
+    "sun_at": [
+      52.09474,
+      5.060092
+    ],
+    "sunlit_hours_definition": "h > 0 ve gölgede değil (geometrik; bulut dikkate alınmaz)",
+    "time": "TMY saat ortası, görünür yükseklik (K-013, K-015, K-017)",
+    "tmy_sha256": "73d5835573c5e7d20c3619a7876a87e2271420d47e488206ec481068d1880c8d",
+    "window_half_size_m": 360.0
+  }
+}

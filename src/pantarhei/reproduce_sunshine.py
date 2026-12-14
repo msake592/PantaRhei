@@ -9,15 +9,18 @@ penceresinde (yarı kenar 360 m, ≥ 250 m tampon, K-014). Güneş iki konumun
 ortasında hesaplanır (M7 ile aynı). Çekirdek: Ratti–Richens (`shadow_map`,
 yalnız bölge alıcıları); bkz. `sunshine.py`.
 
-Gün örneklemesi (kullanıcı seçimi 3B): başlık sonucu her 7. gün (ofset 0),
-ölçek 365/53. Hata analizi: 7 ofsetin hepsi hesaplanır; birleşimleri tam
-yıldır (her gün), bu yüzden referans ek maliyetsiz çıkar. Raporlanan:
-ofset 0 tahmininin piksel bazında referanstan farkı ve 7 ofset arasındaki
-yayılım (örneklemenin belirsizliği). `--quick` yalnız ofset 0'ı hesaplar
-(~1 dk; demo bunu kullanır) ve kanıtın yalnız başlık bölümünü yazar.
+Gün örneklemesi (kullanıcı seçimi 3B, sonra K-025): 7 ofsetin (her 7. gün,
+ofset 0..6) hepsi hesaplanır; birleşimleri tam yıldır (`every_day`), yani
+her gün referansı ek maliyetsizdir (~10 dk). `every_7th_day` = ofset 0
+(53 gün, ölçek 365/53). Raporlanan: ofset 0'ın piksel bazında her günden
+farkı ve 7 ofset arasındaki yayılım. Bulgu: geometrik güneşlenme saati
+seyrek örneklemeye dayanıklı, DNI ağırlıklı doz değil (bulutlu/açık gün
+örneklemesi). `--quick` yalnız ofset 0'ı hesaplar (~1,5 dk; demo bunu
+kullanır) ve kanıtın yalnız `every_7th_day` bölümünü yazar.
 
 Çıktı: kanıt JSON deterministiktir (yuvarlanmış, sıralı); haritalar git
-dışı `outputs/m9/sunshine.npz`. Süreler yalnız ekrana basılır.
+dışı `outputs/m9/sunshine.npz` (her gün: `sunlit_hours`, `beam_kwh_m2`;
+ofset 0: `week_*`). Süreler yalnız ekrana basılır.
 """
 from __future__ import annotations
 
@@ -69,7 +72,21 @@ def _stats(a: np.ndarray, nd: int = 1) -> dict:
     }
 
 
-def headline_block(sm: SunshineMap, dsm: Raster, region: tuple[slice, slice]) -> dict:
+def combine(maps: list[SunshineMap]) -> SunshineMap:
+    """Ayrık gün kümelerinin (7 ofset) birleşimi: her gün, ağırlık 1."""
+    return SunshineMap(
+        sunlit_hours=sum(m.sunlit_hours / m.weight for m in maps),
+        beam_kwh_m2=sum(m.beam_kwh_m2 / m.weight for m in maps),
+        ground=maps[0].ground,
+        sun_up_hours=sum(m.sun_up_hours / m.weight for m in maps),
+        n_sun_positions=sum(m.n_sun_positions for m in maps),
+        n_days=sum(m.n_days for m in maps),
+        weight=1.0,
+        missing_samples=sum(m.missing_samples for m in maps),
+    )
+
+
+def summary_block(sm: SunshineMap, dsm: Raster, region: tuple[slice, slice], stride: int, offset: int) -> dict:
     sites = {}
     for key, s in SITES.items():
         r, c = dsm.rowcol(*s.rd())
@@ -80,8 +97,8 @@ def headline_block(sm: SunshineMap, dsm: Raster, region: tuple[slice, slice]) ->
             "ground": bool(sm.ground[i, j]),
         }
     return {
-        "day_stride": DAY_STRIDE,
-        "day_offset": HEADLINE_OFFSET,
+        "day_stride": stride,
+        "day_offset": offset,
         "n_days": sm.n_days,
         "weight": _r(sm.weight, 4),
         "n_sun_positions": sm.n_sun_positions,
@@ -94,24 +111,19 @@ def headline_block(sm: SunshineMap, dsm: Raster, region: tuple[slice, slice]) ->
     }
 
 
-def error_block(maps: list[SunshineMap]) -> tuple[dict, np.ndarray, np.ndarray]:
-    """7 ofsetten tam yıl referansı ve ofset 0'ın hatası."""
-    ref_h = sum(m.sunlit_hours / m.weight for m in maps)
-    ref_b = sum(m.beam_kwh_m2 / m.weight for m in maps)
+def error_block(maps: list[SunshineMap], ref: SunshineMap) -> dict:
+    """Ofset 0 tahmininin her gün referansından farkı ve 7 ofset arasındaki yayılım."""
     est = maps[HEADLINE_OFFSET]
     g = est.ground
-    err_h = (est.sunlit_hours - ref_h)[g]
+    err_h = (est.sunlit_hours - ref.sunlit_hours)[g]
     with np.errstate(invalid="ignore", divide="ignore"):
-        rel_b = (100.0 * (est.beam_kwh_m2 - ref_b) / ref_b)[g]
-    rel_b = rel_b[np.isfinite(rel_b)]
-    means_h = [float(np.nanmean(m.sunlit_hours)) for m in maps]
-    means_b = [float(np.nanmean(m.beam_kwh_m2)) for m in maps]
-    spread_h = np.nanmax(np.stack([m.sunlit_hours for m in maps]), 0) - np.nanmin(np.stack([m.sunlit_hours for m in maps]), 0)
-    block = {
-        "reference": "her gün (7 ofsetin birleşimi), ağırlık 1",
-        "reference_sunlit_hours": _stats(ref_h),
-        "reference_beam_kwh_m2": _stats(ref_b),
-        "offset0_minus_reference_hours": {
+        rel_b = (100.0 * (est.beam_kwh_m2 - ref.beam_kwh_m2) / ref.beam_kwh_m2)[g]
+    rel_b = rel_b[np.isfinite(rel_b)]  # referansı 0 olan (hiç güneş almayan) pikseller hariç
+    stack_h = np.stack([m.sunlit_hours[g] for m in maps])
+    spread_h = stack_h.max(0) - stack_h.min(0)
+    return {
+        "reference": "her gün (7 ofsetin birleşimi)",
+        "offset0_minus_every_day_hours": {
             "mean": _r(err_h.mean(), 2),
             "abs_p50": _r(np.percentile(np.abs(err_h), 50), 1),
             "abs_p95": _r(np.percentile(np.abs(err_h), 95), 1),
@@ -123,11 +135,10 @@ def error_block(maps: list[SunshineMap]) -> tuple[dict, np.ndarray, np.ndarray]:
             "abs_p95": _r(np.percentile(np.abs(rel_b), 95), 2),
             "abs_max": _r(np.abs(rel_b).max(), 2),
         },
-        "offsets_map_mean_sunlit_hours": [_r(v) for v in means_h],
-        "offsets_map_mean_beam_kwh_m2": [_r(v) for v in means_b],
-        "offsets_pixel_spread_hours": {"p50": _r(np.nanpercentile(spread_h[g], 50)), "p95": _r(np.nanpercentile(spread_h[g], 95))},
+        "offsets_map_mean_sunlit_hours": [_r(np.nanmean(m.sunlit_hours)) for m in maps],
+        "offsets_map_mean_beam_kwh_m2": [_r(np.nanmean(m.beam_kwh_m2)) for m in maps],
+        "offsets_pixel_spread_hours": {"p50": _r(np.percentile(spread_h, 50)), "p95": _r(np.percentile(spread_h, 95))},
     }
-    return block, ref_h, ref_b
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -165,13 +176,13 @@ def main(argv: list[str] | None = None) -> None:
         t0 = time.perf_counter()
         maps.append(sunshine_map(*args_, day_stride=DAY_STRIDE, day_offset=o))
         print(f"ofset {o}: {time.perf_counter() - t0:.0f} s")
-    head = maps[offsets.index(HEADLINE_OFFSET)]
+    week = maps[offsets.index(HEADLINE_OFFSET)]
 
     evidence = {
         "inputs": {
             "map_rd": [m.x_min, m.x_max, m.y_min, m.y_max],
             "pixel_m": list(dsm.pixel_size_m),
-            "region_shape": list(head.ground.shape),
+            "region_shape": list(week.ground.shape),
             "window_half_size_m": m.window_half_size_m,
             "buffer_m": _r(buffer_m),
             "sun_at": [round(lat, 6), round(lon, 6)],
@@ -182,13 +193,14 @@ def main(argv: list[str] | None = None) -> None:
             "time": "TMY saat ortası, görünür yükseklik (K-013, K-015, K-017)",
             "sunlit_hours_definition": "h > 0 ve gölgede değil (geometrik; bulut dikkate alınmaz)",
         },
-        "headline": headline_block(head, dsm, region),
+        "every_7th_day": summary_block(week, dsm, region, DAY_STRIDE, HEADLINE_OFFSET),
     }
-    arrays = {"sunlit_hours": head.sunlit_hours, "beam_kwh_m2": head.beam_kwh_m2}
+    arrays = {"week_sunlit_hours": week.sunlit_hours, "week_beam_kwh_m2": week.beam_kwh_m2}
     if not args.quick:
-        block, ref_h, ref_b = error_block(maps)
-        evidence["day_sampling_error"] = block
-        arrays.update(ref_sunlit_hours=ref_h, ref_beam_kwh_m2=ref_b)
+        every = combine(maps)
+        evidence["every_day"] = summary_block(every, dsm, region, 1, 0)
+        evidence["day_sampling_error"] = error_block(maps, every)
+        arrays.update(sunlit_hours=every.sunlit_hours, beam_kwh_m2=every.beam_kwh_m2)
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
     if args.quick and args.out.exists():
@@ -204,14 +216,14 @@ def main(argv: list[str] | None = None) -> None:
         **arrays,
         x0_center=x0[0], y0_center=x0[1], pixel_m=dsm.pixel_size_m[0],
     )
-    h = evidence["headline"]
+    h = evidence.get("every_day", evidence["every_7th_day"])
     print(f"zemin pikseli {h['ground_pixels']}, güneşlenme saati ort. {h['sunlit_hours']['mean']} "
           f"(Güneş üstte {h['sun_up_hours']} sa)")
     for k, v in h["sites_box_centre_pixel"].items():
         print(f"  {SITES[k].name}: {v['sunlit_hours']} sa, {v['beam_kwh_m2']} kWh/m²")
     if "day_sampling_error" in evidence and not args.quick:
         e = evidence["day_sampling_error"]
-        print(f"ofset 0 − her gün: saat |hata| p95 {e['offset0_minus_reference_hours']['abs_p95']}, "
+        print(f"ofset 0 − her gün: saat |hata| p95 {e['offset0_minus_every_day_hours']['abs_p95']}, "
               f"doz |hata| p95 %{e['offset0_beam_rel_error_pct']['abs_p95']}")
     print(f"-> {args.out}, {args.map_out / 'sunshine.npz'}")
 

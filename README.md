@@ -59,9 +59,16 @@ next to dense trees, which brings other trade-offs.
 ![Placement map](docs/figures/placement_map.png)
 
 The same area as annual *potential sunshine hours* on the ground (sun above
-the horizon and not blocked; clouds ignored). It is computed from shadow maps
-of every 7th day of the year, and the right panel measures what that
-sampling costs against computing every day:
+the horizon and not blocked; clouds ignored), from a shadow map for every
+daylight hour of the year (4,461 maps, ~10 min). The open site's spot gets
+3,527 h, the shaded one 2,755 h.
+
+A cheaper run that samples only every 7th day works for the geometric hours
+(95% of pixels within 47 h, about 2%). It does **not** work for the
+weather-weighted direct dose: depending on which 7th days are picked, the
+map mean swings between 344 and 416 kWh/m², because the sample catches a
+different mix of clear and cloudy days. The right panels show both errors.
+The demo still uses the 7-day run as a quick check.
 
 ![Sunshine hours map](docs/figures/sunshine_map.png)
 
@@ -80,7 +87,7 @@ The demo:
 1. downloads the raw data (PVGIS typical meteorological year, AHN 0.5 m
    DSM/DTM windows) to `data/raw/`;
 2. recomputes the per-face annual dose (M5), climate and degradation (M8)
-   and the sunshine-hours map (M9);
+   and a quick every-7th-day sunshine map (M9);
 3. compares every number with the committed evidence in
    [`decisions/evidence/`](decisions/evidence/) and prints `PASS`/`FAIL`;
 4. draws the figures into `outputs/demo/figures/`.
@@ -146,7 +153,7 @@ reference:
 | Fixed ray step → exact traversal | convergence study | monotone: box gap 15.2 → 16.1 → 17.0 → 17.4 → **17.5%** |
 | Annual ground direct irradiance | SOLWEIG (UMEP) | within ±2% with matched sampling; the remaining gap is a DSM-model difference, reported |
 | Diffuse model | Perez | Perez minus Hay–Davies, unshaded faces: −3% to +9% (sensitivity, not a pass/fail) |
-| Sunshine map day sampling | every day of the year | see the right panel of the sunshine figure |
+| Sunshine map day sampling | every day of the year | every 7th day: hours p95 error 47 h (~2%), direct dose p95 16% → map uses every day |
 | Whole pipeline | committed evidence | `python -m pantarhei.demo` → PASS |
 
 Results and test logs per milestone:

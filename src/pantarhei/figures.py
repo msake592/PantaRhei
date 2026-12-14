@@ -15,8 +15,9 @@ Figürler (etiketler İngilizce, README dili):
   ekseninde; çift eksen yok).
 - `sun_path_horizon.png`: güneş yolu + DSM ufuk profili (`viz.polar`).
 - `placement_map.png`: M7 doz haritası (`viz.placement`; `m7/placement_map.npz` gerekir).
-- `sunshine_map.png`: yıllık olası güneşlenme saati + gün örneklemesi hatası
-  (`m9/sunshine.npz`; hata paneli yalnız tam koşuda).
+- `sunshine_map.png`: yıllık olası güneşlenme saati (her gün) + her 7. gün
+  örneklemesinin hatası, saat ve DNI ağırlıklı doz için (`m9/sunshine.npz`;
+  hata panelleri yalnız tam koşuda, `--quick` çıktısında yalnız harita).
 - `two_sites.gif`: iki konum yan yana, 21 Haziran ve 21 Aralık, 15 dk adım.
 
 Renk: konum kimliği iki kategorik renkle (açık = turuncu, gölgeli = mavi;
@@ -126,48 +127,64 @@ def faces(evidence: Path, out: Path) -> Path:
 
 
 def sunshine(npz: Path, evidence: Path, out: Path) -> Path:
-    """Yıllık olası güneşlenme saati haritası; tam koşuda örnekleme hatası paneli."""
+    """Yıllık olası güneşlenme saati haritası (her gün; yoksa her 7. gün) ve gün örneklemesi hatası."""
     d = np.load(npz)
     ev = _load(evidence, "sunshine.json")
-    hours = d["sunlit_hours"]
+    every = "sunlit_hours" in d.files and "every_day" in ev
+    hours = d["sunlit_hours"] if every else d["week_sunlit_hours"]
+    block = ev["every_day"] if every else ev["every_7th_day"]
     px = float(d["pixel_m"])
     x0, y0 = float(d["x0_center"]) - px / 2, float(d["y0_center"]) + px / 2
     ext = [x0, x0 + hours.shape[1] * px, y0 - hours.shape[0] * px, y0]
-    has_ref = "ref_sunlit_hours" in d.files and "day_sampling_error" in ev
-    fig, axes = plt.subplots(1, 2 if has_ref else 1, figsize=(11 if has_ref else 6, 6.2), squeeze=False)
-    ax = axes[0, 0]
+    has_err = every and "day_sampling_error" in ev
+    fig = plt.figure(figsize=(12 if has_err else 6, 6.4))
+    gs = fig.add_gridspec(2, 2 if has_err else 1, width_ratios=[1.25, 1] if has_err else [1])
+    ax = fig.add_subplot(gs[:, 0])
     ax.set_facecolor("#d9d9d9")
     im = ax.imshow(np.ma.masked_invalid(hours), cmap="YlOrBr_r", extent=ext, interpolation="nearest")
     fig.colorbar(im, ax=ax, shrink=0.75, label="sunlit hours per year (sun above horizon, not shaded)")
     for key, s in SITES.items():
         x, y = s.rd()
-        v = ev["headline"]["sites_box_centre_pixel"][key]["sunlit_hours"]
+        v = block["sites_box_centre_pixel"][key]["sunlit_hours"]
         ax.plot(x, y, "o", mfc="none", mec=SITE_COLOR[key], ms=12, mew=2.5)
         ax.annotate(f"{SITE_LABEL[key]}\n{v:.0f} h", (x, y), xytext=(10, -4), textcoords="offset points",
                     fontsize=8, color=TEXT, bbox=dict(fc="white", ec="none", alpha=0.8, pad=1.5))
-    h = ev["headline"]
-    ax.set_title(f"Annual potential sunshine, ground pixels (grey: trees/buildings)\n"
-                 f"Ratti–Richens shadows, every {h['day_stride']}th day, hourly; sun up {h['sun_up_hours']:.0f} h/yr",
+    days = "every day" if every else f"every {block['day_stride']}th day"
+    ax.set_title(f"Annual potential sunshine on the ground (grey: trees, buildings)\n"
+                 f"Ratti–Richens shadows, {days}, hourly; sun up {block['sun_up_hours']:.0f} h/yr",
                  loc="left", fontsize=9)
     ax.set_xlabel("RD x (m)")
     ax.set_ylabel("RD y (m)")
     ax.ticklabel_format(useOffset=False, style="plain")
-    if has_ref:
+    if has_err:
         e = ev["day_sampling_error"]
-        err = hours - d["ref_sunlit_hours"]
-        ax2 = axes[0, 1]
-        ax2.hist(err[np.isfinite(err)], bins=80, color=MUTED)
-        ax2.axvline(0, color=TEXT, lw=1)
-        q = e["offset0_minus_reference_hours"]
-        ax2.set_title("Discretisation check: every 7th day − every day\n"
-                      f"|error| p50 {q['abs_p50']:.0f} h, p95 {q['abs_p95']:.0f} h, max {q['abs_max']:.0f} h; "
-                      f"beam dose |error| p95 {e['offset0_beam_rel_error_pct']['abs_p95']:.1f}%",
-                      loc="left", fontsize=9)
-        ax2.set_xlabel("sunlit hours error per pixel (h/yr)")
-        ax2.set_ylabel("ground pixels")
-        ax2.yaxis.grid(True, color=GRID)
-        ax2.set_axisbelow(True)
-    fig.tight_layout()
+        g = np.isfinite(hours)
+        err_h = (d["week_sunlit_hours"] - hours)[g]
+        with np.errstate(invalid="ignore", divide="ignore"):
+            err_b = 100 * (d["week_beam_kwh_m2"] - d["beam_kwh_m2"]) / d["beam_kwh_m2"]
+        err_b = err_b[g & np.isfinite(err_b)]
+        q, qb = e["offset0_minus_every_day_hours"], e["offset0_beam_rel_error_pct"]
+        panels = [
+            (err_h, "sunlit hours: every 7th day − every day (h/yr)",
+             f"Geometric hours: |error| p50 {q['abs_p50']:.0f} h, p95 {q['abs_p95']:.0f} h "
+             f"(mean sunshine {block['sunlit_hours']['mean']:.0f} h)"),
+            (np.clip(err_b, -40, 40), "beam dose: every 7th day vs every day (%, clipped ±40)",
+             f"Weather-weighted dose: |error| p50 {qb['abs_p50']:.0f}%, p95 {qb['abs_p95']:.0f}%; "
+             f"map mean over the 7 offsets {min(e['offsets_map_mean_beam_kwh_m2']):.0f}–"
+             f"{max(e['offsets_map_mean_beam_kwh_m2']):.0f} kWh/m²"),
+        ]
+        for row, (vals, xlabel, title) in enumerate(panels):
+            a2 = fig.add_subplot(gs[row, 1])
+            a2.hist(vals, bins=80, color=MUTED)
+            a2.axvline(0, color=TEXT, lw=1)
+            a2.set_title(title, loc="left", fontsize=8.5)
+            a2.set_xlabel(xlabel)
+            a2.set_ylabel("ground pixels")
+            a2.yaxis.grid(True, color=GRID)
+            a2.set_axisbelow(True)
+        fig.text(0.56, 0.005, "Sparse day sampling is fine for geometry, not for weather: it samples "
+                 "cloudy vs clear days.", fontsize=8, color=MUTED)
+    fig.tight_layout(rect=(0, 0.02, 1, 1))
     return _save(fig, out)
 
 

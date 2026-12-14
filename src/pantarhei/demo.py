@@ -143,7 +143,7 @@ def headline(ev: Path) -> list[str]:
         lines.append(f"  {f:6s} {a:6.1f} → {g:6.1f}   %{c['golgeli_less_than_acik_pct']:.1f}")
     sun = ev / "sunshine.json"
     if sun.exists():
-        s = json.loads(sun.read_text(encoding="utf-8"))["headline"]["sites_box_centre_pixel"]
+        s = json.loads(sun.read_text(encoding="utf-8"))["every_7th_day"]["sites_box_centre_pixel"]
         lines.append("Yıllık olası güneşlenme saati (zemin pikseli, her 7. gün):")
         for k, v in s.items():
             lines.append(f"  {SITES[k].name:15s} {v['sunlit_hours']:.0f} sa")
