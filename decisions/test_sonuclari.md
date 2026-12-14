@@ -364,4 +364,7 @@ gün = 7 ofsetin birleşimi):
   bulutlu/açık gün örneklemesinden gelir (TMY günleri arası DNI oynaması).
 - Kullanıcı kararı: ana harita her gün; 7. gün yalnız demoda hızlı kontrol.
 
-Demo (`python -m pantarhei.demo`): sonuç aşağıda PR açıklamasında.
+Demo (`python -m pantarhei.demo`, veri zaten indirilmiş, 7,5 dk): PASS
+`annual_dose.json` 324 değer, `climate.json` 925 değer (1 dal atlandı:
+SOLWEIG SVF), `sunshine.json` 44 değer (2 dal atlandı: her gün ve
+örnekleme hatası, yalnız tam koşuda); fark 0.
