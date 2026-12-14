@@ -118,8 +118,9 @@ aleyhine.
 
 **B. SOLWEIG SVF'siyle zemin pikseli karşılaştırması** (M6 kurulumu).
 SOLWEIG SVF'yi gölge dökümüyle, farklı ayrıklaştırmayla hesaplar;
-birkaç %'lik fark beklenir. Kabul ölçütü kodlamadan önce kullanıcıya
-sorulur.
+birkaç %'lik fark beklenir. Plan, kabul ölçütünü kodlamadan önce
+sormaktı; ölçüt sonuçlar çıktıktan sonra soruldu ve kullanıcı ölçütsüz
+raporlamayı seçti (aşağıda "Sonradan verilen kararlar").
 
 Doğrulanamayan: yüzey sıcaklığının mutlak değeri (ölçüm yok); yalnız
 makullük kontrolü (koyu plastik NL yazında öğlen ~50–60 °C) ve
