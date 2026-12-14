@@ -96,6 +96,11 @@ src/pantarhei/
   exposure.py        M8: nokta bazlı maruziyet motoru (geometri bir kez, fizik duyarlılık için)
   reproduce_climate.py  M8 iki konum + M7 en az/en çok, duyarlılık, SOLWEIG SVF -> decisions/evidence/
   viz.py             İsteğe bağlı ([viz], matplotlib) gölge animasyonu ve kutup diyagramı -> outputs/
+  sunshine.py        M9: yıllık olası güneşlenme saati + yatay doğrudan doz haritası (Ratti–Richens, bölge)
+  reproduce_sunshine.py  M9 güneşlenme haritası, her 7. gün + örnekleme hatası -> decisions/evidence/, outputs/m9/
+  figures.py         M9: README figürleri ([viz]) -> docs/figures/
+  demo.py            M9: tek komut demo: indir, yeniden hesapla, commit'li kanıtla PASS/FAIL
+docs/figures/        README görselleri (commit'li; python -m pantarhei.figures ile yeniden üretilir)
 configs/             Girdi dosyaları (m7_placement.toml: kutu, harita alanı, arama)
 tests/               pytest testleri (varsayılan olarak çevrimdışı)
 decisions/           README.md: tek, kısa karar kaydı (kesinleşmiş + açık sorular); m8_decisions.md: M8 seçenekleri
@@ -106,7 +111,9 @@ reports/, research_notes/   Malzeme araştırması (kaynaklar, α değeri)
 data/                Ham veri; git dışı (gitignored)
 ```
 
-M8 bitti (iklim ve bozunma, K-024, `decisions/m8_decisions.md`, `reproduce_climate`). Sıradaki aşama (M9) için `ROADMAP.md`'ye bak, başlamadan kullanıcıya sor.
+M9 (portfolyo sürümü, K-025): README baştan yazıldı, `pantarhei.demo` ve
+`pantarhei.figures` eklendi. MVP yol haritası burada biter; sonrası için
+`ROADMAP.md` "MVP sonrası" bölümüne bak, başlamadan kullanıcıya sor.
 
 ## Kurulum, test, çalıştırma
 
@@ -126,6 +133,9 @@ python -m pantarhei.reproduce_placement          # M7 doz haritası + arama -> d
 python -m pantarhei.reproduce_climate            # M8 -> decisions/evidence/climate.json (~75 s; SOLWEIG SVF için [solweig], ~4 dk; --no-solweig)
 pip install -e ".[solweig]" && python -m pantarhei.reproduce_solweig  # M6 -> decisions/evidence/ (~35 dk)
 pip install -e ".[viz]" && python -m pantarhei.viz synthetic|day|polar|placement   # görsel doğrulama -> outputs/
+python -m pantarhei.reproduce_sunshine           # M9 güneşlenme haritası + gün örneklemesi hatası (~10 dk; --quick ~1,5 dk)
+python -m pantarhei.figures                      # README figürleri -> docs/figures/ ([viz]; M7/M9 harita çıktıları gerekir)
+python -m pantarhei.demo [--full]                # indir + yeniden hesapla + kanıtla PASS/FAIL (~10 dk; --full +M7)
 ```
 
 Ayrı bir build adımı yoktur (saf Python paketi); "build" doğrulaması
