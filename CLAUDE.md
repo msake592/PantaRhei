@@ -88,10 +88,17 @@ src/pantarhei/
   reproduce_solweig.py  M6 çapraz doğrulama: zemin piksellerinde yıllık yatay doğrudan -> decisions/evidence/
   placement.py       M7: döndürülmüş kutu, taban maskeleme (DSM → DTM), geçerlilik, TOML girdi (K-023)
   reproduce_placement.py  M7 doz haritası, tarama–tam hatası, ince arama + yönelim -> decisions/evidence/
+  sky.py             M8: yüz noktası SVF'si (DDA ufuk profili + kapalı form integral, K-024)
+  diffuse.py         M8: Hay–Davies difüz, I0 (Spencer), yerden yansıma
+  uv.py              M8: UV-A global payı (kt, hava kütlesi) + doğrudan/difüz ayrımı
+  surface_temp.py    M8: yüzey enerji dengesi (kararlı + örtük Euler toplu), çiy noktası
+  degradation.py     M8: UV^p × Arrhenius göreceli indeks, ıslaklık süresi
+  exposure.py        M8: nokta bazlı maruziyet motoru (geometri bir kez, fizik duyarlılık için)
+  reproduce_climate.py  M8 iki konum + M7 en az/en çok, duyarlılık, SOLWEIG SVF -> decisions/evidence/
   viz.py             İsteğe bağlı ([viz], matplotlib) gölge animasyonu ve kutup diyagramı -> outputs/
 configs/             Girdi dosyaları (m7_placement.toml: kutu, harita alanı, arama)
 tests/               pytest testleri (varsayılan olarak çevrimdışı)
-decisions/           README.md: tek, kısa karar kaydı (kesinleşmiş + açık sorular)
+decisions/           README.md: tek, kısa karar kaydı (kesinleşmiş + açık sorular); m8_decisions.md: M8 seçenekleri
   test_sonuclari.md  Test ve doğrulama sonuçları günlüğü (her taşta en alta yeni bölüm eklenir)
   evidence/          Karar tablosundaki sayıları üreten betiklerin deterministik çıktıları
 ROADMAP.md           Sıralı kilometre taşları (M0..); "bitti" kriterleri
@@ -99,7 +106,7 @@ reports/, research_notes/   Malzeme araştırması (kaynaklar, α değeri)
 data/                Ham veri; git dışı (gitignored)
 ```
 
-M7 bitti (parametrik yerleştirme, doz haritası ve arama `reproduce_placement`, K-023). Sıradaki aşama için `ROADMAP.md`'ye bak, başlamadan kullanıcıya sor.
+M8 sürüyor (iklim ve bozunma, K-024, `decisions/m8_decisions.md`); kod ve kanıt hazır, iki kullanıcı kararı bekliyor (ROADMAP). Sonraki aşama için `ROADMAP.md`'ye bak, başlamadan kullanıcıya sor.
 
 ## Kurulum, test, çalıştırma
 
@@ -116,6 +123,7 @@ python -m pantarhei.reproduce_unshaded_irradiance # gölgesiz yüz ışınımı 
 python -m pantarhei.reproduce_shadow             # gölge çekirdekleri doğrulaması -> decisions/evidence/ (~3 dk)
 python -m pantarhei.reproduce_annual_dose        # M5 yıllık yüz dozları -> decisions/evidence/ (~1,5 dk)
 python -m pantarhei.reproduce_placement          # M7 doz haritası + arama -> decisions/evidence/, outputs/m7/ (~11 dk, 4 çekirdek)
+python -m pantarhei.reproduce_climate            # M8 -> decisions/evidence/climate.json (~75 s; SOLWEIG SVF için [solweig], ~4 dk; --no-solweig)
 pip install -e ".[solweig]" && python -m pantarhei.reproduce_solweig  # M6 -> decisions/evidence/ (~35 dk)
 pip install -e ".[viz]" && python -m pantarhei.viz synthetic|day|polar|placement   # görsel doğrulama -> outputs/
 ```

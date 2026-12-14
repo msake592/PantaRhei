@@ -1,0 +1,1196 @@
+{
+  "decisions": [
+    "K-024",
+    "K-022",
+    "K-018",
+    "K-017",
+    "K-015",
+    "K-011",
+    "K-002",
+    "K-004"
+  ],
+  "inputs": {
+    "absorptance": 0.8,
+    "ea_kj_mol": [
+      30.2,
+      55.0,
+      85.6
+    ],
+    "face_spacing_m": 0.25,
+    "main_index": "Ea=55,p=1",
+    "n_azimuth": 72,
+    "p_values": [
+      0.7,
+      1.0
+    ],
+    "thermal": {
+      "absorptance": 0.8,
+      "emissivity": 0.92,
+      "hc_a_w_m2k": 4.0,
+      "hc_b_w_s_m3k": 4.0,
+      "hc_scale": 1.0,
+      "roughness_m": 0.1,
+      "wind_height_m": 1.5,
+      "wind_ref_height_m": 10.0
+    },
+    "tmy": "pvgis_tmy_usehorizon0.json",
+    "tmy_sha256": "73d5835573c5e7d20c3619a7876a87e2271420d47e488206ec481068d1880c8d"
+  },
+  "milestone": "M8",
+  "perez_vs_haydavies_unshaded": {
+    "bati": {
+      "haydavies_kwh_m2": 317.8,
+      "isotropic_kwh_m2": 290.9,
+      "perez_kwh_m2": 333.0,
+      "perez_minus_haydavies_pct": 4.78
+    },
+    "dogu": {
+      "haydavies_kwh_m2": 288.8,
+      "isotropic_kwh_m2": 290.9,
+      "perez_kwh_m2": 299.9,
+      "perez_minus_haydavies_pct": 3.86
+    },
+    "guney": {
+      "haydavies_kwh_m2": 333.0,
+      "isotropic_kwh_m2": 290.9,
+      "perez_kwh_m2": 364.3,
+      "perez_minus_haydavies_pct": 9.38
+    },
+    "kuzey": {
+      "haydavies_kwh_m2": 243.7,
+      "isotropic_kwh_m2": 290.9,
+      "perez_kwh_m2": 235.6,
+      "perez_minus_haydavies_pct": -3.31
+    },
+    "ust": {
+      "haydavies_kwh_m2": 581.8,
+      "isotropic_kwh_m2": 581.8,
+      "perez_kwh_m2": 581.5,
+      "perez_minus_haydavies_pct": -0.05
+    }
+  },
+  "relative": {
+    "golgeli_vs_acik": {
+      "beam_kwh": 17.53,
+      "index[Ea=30.2,p=0.7]": 11.57,
+      "index[Ea=30.2,p=1]": 13.11,
+      "index[Ea=55,p=0.7]": 12.91,
+      "index[Ea=55,p=1]": 13.76,
+      "index[Ea=85.6,p=0.7]": 13.92,
+      "index[Ea=85.6,p=1]": 14.2,
+      "sky_kwh": 13.31,
+      "total_kwh": 11.27,
+      "tow_surface_hours_diff": -64.0,
+      "uva_kwh": 11.75
+    },
+    "m7_en_az_vs_en_cok": {
+      "beam_kwh": 91.96,
+      "index[Ea=30.2,p=0.7]": 75.66,
+      "index[Ea=30.2,p=1]": 83.11,
+      "index[Ea=55,p=0.7]": 82.89,
+      "index[Ea=55,p=1]": 87.49,
+      "index[Ea=85.6,p=0.7]": 88.15,
+      "index[Ea=85.6,p=1]": 90.24,
+      "sky_kwh": 79.09,
+      "total_kwh": 67.94,
+      "tow_surface_hours_diff": -908.0,
+      "uva_kwh": 75.39
+    }
+  },
+  "results": {
+    "acik": {
+      "box": {
+        "area_m2": 11.0,
+        "beam_kwh": 2994.8,
+        "index[Ea=30.2,p=0.7]": 196812.3,
+        "index[Ea=30.2,p=1]": 462949.3,
+        "index[Ea=55,p=0.7]": 284051.8,
+        "index[Ea=55,p=1]": 722822.2,
+        "index[Ea=85.6,p=0.7]": 564218.9,
+        "index[Ea=85.6,p=1]": 1534356.5,
+        "sky_kwh": 6080.8,
+        "temp_max_c": 71.4,
+        "total_kwh": 7182.9,
+        "tow_surface_hours": 1290.2,
+        "uva_kwh": 339.5
+      },
+      "box_unshaded": {
+        "area_m2": 11.0,
+        "beam_kwh": 3147.6,
+        "index[Ea=30.2,p=0.7]": 219789.4,
+        "index[Ea=30.2,p=1]": 518265.8,
+        "index[Ea=55,p=0.7]": 309244.6,
+        "index[Ea=55,p=1]": 786107.5,
+        "index[Ea=85.6,p=0.7]": 596703.1,
+        "index[Ea=85.6,p=1]": 1621208.7,
+        "sky_kwh": 6952.2,
+        "temp_max_c": 71.2,
+        "total_kwh": 8054.3,
+        "tow_surface_hours": 1690.2,
+        "uva_kwh": 394.1
+      },
+      "faces": {
+        "bati": {
+          "area_m2": 1.5,
+          "beam_kwh_m2": 270.2,
+          "circumsolar_kwh_m2": 72.5,
+          "ground_kwh_m2": 122.5,
+          "hours_above_40c": 294.6,
+          "index": {
+            "Ea=30.2,p=0.7": 18546.0,
+            "Ea=30.2,p=1": 43028.0,
+            "Ea=55,p=0.7": 28445.0,
+            "Ea=55,p=1": 71627.0,
+            "Ea=85.6,p=0.7": 62119.0,
+            "Ea=85.6,p=1": 166826.0
+          },
+          "isotropic_kwh_m2": 200.7,
+          "n_points": 24,
+          "sky_view_mean": 0.424,
+          "temp_max_c": 70.8,
+          "temp_mean_c": 12.8,
+          "total_kwh_m2": 665.9,
+          "tow_surface_hours": 1251.6,
+          "uva_kwh_m2": 30.0
+        },
+        "dogu": {
+          "area_m2": 1.5,
+          "beam_kwh_m2": 218.8,
+          "circumsolar_kwh_m2": 45.2,
+          "ground_kwh_m2": 122.5,
+          "hours_above_40c": 188.4,
+          "index": {
+            "Ea=30.2,p=0.7": 13555.0,
+            "Ea=30.2,p=1": 29289.0,
+            "Ea=55,p=0.7": 18776.0,
+            "Ea=55,p=1": 44338.0,
+            "Ea=85.6,p=0.7": 35564.0,
+            "Ea=85.6,p=1": 90490.0
+          },
+          "isotropic_kwh_m2": 144.6,
+          "n_points": 24,
+          "sky_view_mean": 0.305,
+          "temp_max_c": 70.7,
+          "temp_mean_c": 12.6,
+          "total_kwh_m2": 531.0,
+          "tow_surface_hours": 866.0,
+          "uva_kwh_m2": 22.4
+        },
+        "guney": {
+          "area_m2": 3.0,
+          "beam_kwh_m2": 425.3,
+          "circumsolar_kwh_m2": 94.4,
+          "ground_kwh_m2": 122.5,
+          "hours_above_40c": 334.2,
+          "index": {
+            "Ea=30.2,p=0.7": 22696.0,
+            "Ea=30.2,p=1": 54148.0,
+            "Ea=55,p=0.7": 33023.0,
+            "Ea=55,p=1": 83394.0,
+            "Ea=85.6,p=0.7": 63343.0,
+            "Ea=85.6,p=1": 167912.0
+          },
+          "isotropic_kwh_m2": 205.2,
+          "n_points": 48,
+          "sky_view_mean": 0.433,
+          "temp_max_c": 67.9,
+          "temp_mean_c": 13.8,
+          "total_kwh_m2": 847.3,
+          "tow_surface_hours": 1282.9,
+          "uva_kwh_m2": 38.6
+        },
+        "kuzey": {
+          "area_m2": 3.0,
+          "beam_kwh_m2": 10.9,
+          "circumsolar_kwh_m2": 3.2,
+          "ground_kwh_m2": 122.5,
+          "hours_above_40c": 0.0,
+          "index": {
+            "Ea=30.2,p=0.7": 5426.0,
+            "Ea=30.2,p=1": 7749.0,
+            "Ea=55,p=0.7": 4643.0,
+            "Ea=55,p=1": 6802.0,
+            "Ea=85.6,p=0.7": 4093.0,
+            "Ea=85.6,p=1": 6156.0
+          },
+          "isotropic_kwh_m2": 127.4,
+          "n_points": 48,
+          "sky_view_mean": 0.269,
+          "temp_max_c": 36.7,
+          "temp_mean_c": 11.3,
+          "total_kwh_m2": 264.0,
+          "tow_surface_hours": 712.6,
+          "uva_kwh_m2": 9.7
+        },
+        "ust": {
+          "area_m2": 2.0,
+          "beam_kwh_m2": 476.3,
+          "circumsolar_kwh_m2": 107.0,
+          "ground_kwh_m2": 0.0,
+          "hours_above_40c": 447.8,
+          "index": {
+            "Ea=30.2,p=0.7": 32147.0,
+            "Ea=30.2,p=1": 84390.0,
+            "Ea=55,p=0.7": 50111.0,
+            "Ea=55,p=1": 139142.0,
+            "Ea=85.6,p=0.7": 107693.0,
+            "Ea=85.6,p=1": 313090.0
+          },
+          "isotropic_kwh_m2": 443.4,
+          "n_points": 32,
+          "sky_view_mean": 0.936,
+          "temp_max_c": 71.4,
+          "temp_mean_c": 13.3,
+          "total_kwh_m2": 1026.7,
+          "tow_surface_hours": 2514.9,
+          "uva_kwh_m2": 57.9
+        }
+      },
+      "missing_dsm": {
+        "sky": 574689,
+        "sun": 1833076
+      },
+      "placement": {
+        "ground_z_m": 0.782,
+        "window_half_size_m": 300.0,
+        "x": 132596.6,
+        "y": 456285.71
+      }
+    },
+    "golgeli": {
+      "box": {
+        "area_m2": 11.0,
+        "beam_kwh": 2469.9,
+        "index[Ea=30.2,p=0.7]": 174050.1,
+        "index[Ea=30.2,p=1]": 402259.6,
+        "index[Ea=55,p=0.7]": 247378.1,
+        "index[Ea=55,p=1]": 623373.7,
+        "index[Ea=85.6,p=0.7]": 485690.2,
+        "index[Ea=85.6,p=1]": 1316549.8,
+        "sky_kwh": 5271.4,
+        "temp_max_c": 71.5,
+        "total_kwh": 6373.5,
+        "tow_surface_hours": 1225.7,
+        "uva_kwh": 299.6
+      },
+      "box_unshaded": {
+        "area_m2": 11.0,
+        "beam_kwh": 3147.6,
+        "index[Ea=30.2,p=0.7]": 219790.1,
+        "index[Ea=30.2,p=1]": 518268.1,
+        "index[Ea=55,p=0.7]": 309246.3,
+        "index[Ea=55,p=1]": 786112.8,
+        "index[Ea=85.6,p=0.7]": 596707.7,
+        "index[Ea=85.6,p=1]": 1621222.2,
+        "sky_kwh": 6952.2,
+        "temp_max_c": 71.2,
+        "total_kwh": 8054.3,
+        "tow_surface_hours": 1690.2,
+        "uva_kwh": 394.1
+      },
+      "faces": {
+        "bati": {
+          "area_m2": 1.5,
+          "beam_kwh_m2": 125.3,
+          "circumsolar_kwh_m2": 31.0,
+          "ground_kwh_m2": 122.5,
+          "hours_above_40c": 125.8,
+          "index": {
+            "Ea=30.2,p=0.7": 9631.0,
+            "Ea=30.2,p=1": 19703.0,
+            "Ea=55,p=0.7": 13120.0,
+            "Ea=55,p=1": 30241.0,
+            "Ea=85.6,p=0.7": 25418.0,
+            "Ea=85.6,p=1": 64976.0
+          },
+          "isotropic_kwh_m2": 108.6,
+          "n_points": 24,
+          "sky_view_mean": 0.229,
+          "temp_max_c": 65.7,
+          "temp_mean_c": 12.0,
+          "total_kwh_m2": 387.4,
+          "tow_surface_hours": 579.9,
+          "uva_kwh_m2": 15.3
+        },
+        "dogu": {
+          "area_m2": 1.5,
+          "beam_kwh_m2": 218.5,
+          "circumsolar_kwh_m2": 45.4,
+          "ground_kwh_m2": 122.5,
+          "hours_above_40c": 197.5,
+          "index": {
+            "Ea=30.2,p=0.7": 14453.0,
+            "Ea=30.2,p=1": 31425.0,
+            "Ea=55,p=0.7": 19898.0,
+            "Ea=55,p=1": 47118.0,
+            "Ea=85.6,p=0.7": 37280.0,
+            "Ea=85.6,p=1": 94959.0
+          },
+          "isotropic_kwh_m2": 171.3,
+          "n_points": 24,
+          "sky_view_mean": 0.362,
+          "temp_max_c": 70.5,
+          "temp_mean_c": 12.6,
+          "total_kwh_m2": 557.7,
+          "tow_surface_hours": 1068.6,
+          "uva_kwh_m2": 24.2
+        },
+        "guney": {
+          "area_m2": 3.0,
+          "beam_kwh_m2": 357.1,
+          "circumsolar_kwh_m2": 77.9,
+          "ground_kwh_m2": 122.5,
+          "hours_above_40c": 310.7,
+          "index": {
+            "Ea=30.2,p=0.7": 19343.0,
+            "Ea=30.2,p=1": 45685.0,
+            "Ea=55,p=0.7": 28699.0,
+            "Ea=55,p=1": 72132.0,
+            "Ea=85.6,p=0.7": 56526.0,
+            "Ea=85.6,p=1": 149493.0
+          },
+          "isotropic_kwh_m2": 158.8,
+          "n_points": 48,
+          "sky_view_mean": 0.335,
+          "temp_max_c": 66.6,
+          "temp_mean_c": 13.4,
+          "total_kwh_m2": 716.3,
+          "tow_surface_hours": 987.7,
+          "uva_kwh_m2": 31.7
+        },
+        "kuzey": {
+          "area_m2": 3.0,
+          "beam_kwh_m2": 5.5,
+          "circumsolar_kwh_m2": 1.1,
+          "ground_kwh_m2": 122.5,
+          "hours_above_40c": 0.0,
+          "index": {
+            "Ea=30.2,p=0.7": 6318.0,
+            "Ea=30.2,p=1": 9582.0,
+            "Ea=55,p=0.7": 5392.0,
+            "Ea=55,p=1": 8377.0,
+            "Ea=85.6,p=0.7": 4734.0,
+            "Ea=85.6,p=1": 7536.0
+          },
+          "isotropic_kwh_m2": 167.2,
+          "n_points": 48,
+          "sky_view_mean": 0.353,
+          "temp_max_c": 35.7,
+          "temp_mean_c": 11.2,
+          "total_kwh_m2": 296.3,
+          "tow_surface_hours": 1043.0,
+          "uva_kwh_m2": 12.1
+        },
+        "ust": {
+          "area_m2": 2.0,
+          "beam_kwh_m2": 433.2,
+          "circumsolar_kwh_m2": 95.2,
+          "ground_kwh_m2": 0.0,
+          "hours_above_40c": 432.1,
+          "index": {
+            "Ea=30.2,p=0.7": 30472.0,
+            "Ea=30.2,p=1": 79882.0,
+            "Ea=55,p=0.7": 47790.0,
+            "Ea=55,p=1": 132905.0,
+            "Ea=85.6,p=0.7": 103932.0,
+            "Ea=85.6,p=1": 302781.0
+          },
+          "isotropic_kwh_m2": 430.7,
+          "n_points": 32,
+          "sky_view_mean": 0.91,
+          "temp_max_c": 71.5,
+          "temp_mean_c": 13.0,
+          "total_kwh_m2": 959.1,
+          "tow_surface_hours": 2459.0,
+          "uva_kwh_m2": 54.5
+        }
+      },
+      "missing_dsm": {
+        "sky": 564147,
+        "sun": 1720629
+      },
+      "placement": {
+        "ground_z_m": 1.972,
+        "window_half_size_m": 300.0,
+        "x": 132571.64,
+        "y": 456367.81
+      }
+    },
+    "m7_en_az": {
+      "box": {
+        "area_m2": 11.0,
+        "beam_kwh": 258.8,
+        "index[Ea=30.2,p=0.7]": 52359.6,
+        "index[Ea=30.2,p=1]": 85641.9,
+        "index[Ea=55,p=0.7]": 52912.2,
+        "index[Ea=55,p=1]": 98138.9,
+        "index[Ea=85.6,p=0.7]": 72189.6,
+        "index[Ea=85.6,p=1]": 160799.1,
+        "sky_kwh": 1404.2,
+        "temp_max_c": 71.9,
+        "total_kwh": 2506.3,
+        "tow_surface_hours": 588.7,
+        "uva_kwh": 92.4
+      },
+      "box_unshaded": {
+        "area_m2": 11.0,
+        "beam_kwh": 3155.5,
+        "index[Ea=30.2,p=0.7]": 220274.9,
+        "index[Ea=30.2,p=1]": 519625.6,
+        "index[Ea=55,p=0.7]": 310083.4,
+        "index[Ea=55,p=1]": 788280.8,
+        "index[Ea=85.6,p=0.7]": 597705.0,
+        "index[Ea=85.6,p=1]": 1623133.4,
+        "sky_kwh": 6965.1,
+        "temp_max_c": 71.2,
+        "total_kwh": 8067.2,
+        "tow_surface_hours": 1689.5,
+        "uva_kwh": 394.8
+      },
+      "faces": {
+        "bati": {
+          "area_m2": 1.5,
+          "beam_kwh_m2": 0.0,
+          "circumsolar_kwh_m2": 0.0,
+          "ground_kwh_m2": 122.5,
+          "hours_above_40c": 0.0,
+          "index": {
+            "Ea=30.2,p=0.7": 2361.0,
+            "Ea=30.2,p=1": 2385.0,
+            "Ea=55,p=0.7": 1918.0,
+            "Ea=55,p=1": 1973.0,
+            "Ea=85.6,p=0.7": 1573.0,
+            "Ea=85.6,p=1": 1648.0
+          },
+          "isotropic_kwh_m2": 40.4,
+          "n_points": 24,
+          "sky_view_mean": 0.085,
+          "temp_max_c": 32.0,
+          "temp_mean_c": 11.3,
+          "total_kwh_m2": 162.9,
+          "tow_surface_hours": 180.4,
+          "uva_kwh_m2": 3.2
+        },
+        "dogu": {
+          "area_m2": 1.5,
+          "beam_kwh_m2": 79.8,
+          "circumsolar_kwh_m2": 16.7,
+          "ground_kwh_m2": 122.5,
+          "hours_above_40c": 95.3,
+          "index": {
+            "Ea=30.2,p=0.7": 7059.0,
+            "Ea=30.2,p=1": 13640.0,
+            "Ea=55,p=0.7": 9781.0,
+            "Ea=55,p=1": 22072.0,
+            "Ea=85.6,p=0.7": 19920.0,
+            "Ea=85.6,p=1": 50669.0
+          },
+          "isotropic_kwh_m2": 80.4,
+          "n_points": 24,
+          "sky_view_mean": 0.17,
+          "temp_max_c": 71.9,
+          "temp_mean_c": 11.8,
+          "total_kwh_m2": 299.3,
+          "tow_surface_hours": 393.5,
+          "uva_kwh_m2": 10.3
+        },
+        "guney": {
+          "area_m2": 3.0,
+          "beam_kwh_m2": 0.2,
+          "circumsolar_kwh_m2": 0.0,
+          "ground_kwh_m2": 122.5,
+          "hours_above_40c": 0.2,
+          "index": {
+            "Ea=30.2,p=0.7": 890.0,
+            "Ea=30.2,p=1": 602.0,
+            "Ea=55,p=0.7": 727.0,
+            "Ea=55,p=1": 510.0,
+            "Ea=85.6,p=0.7": 608.0,
+            "Ea=85.6,p=1": 455.0
+          },
+          "isotropic_kwh_m2": 4.9,
+          "n_points": 48,
+          "sky_view_mean": 0.01,
+          "temp_max_c": 34.1,
+          "temp_mean_c": 11.3,
+          "total_kwh_m2": 127.6,
+          "tow_surface_hours": 33.3,
+          "uva_kwh_m2": 0.8
+        },
+        "kuzey": {
+          "area_m2": 3.0,
+          "beam_kwh_m2": 11.0,
+          "circumsolar_kwh_m2": 2.3,
+          "ground_kwh_m2": 122.5,
+          "hours_above_40c": 0.0,
+          "index": {
+            "Ea=30.2,p=0.7": 5536.0,
+            "Ea=30.2,p=1": 8002.0,
+            "Ea=55,p=0.7": 4713.0,
+            "Ea=55,p=1": 6980.0,
+            "Ea=85.6,p=0.7": 4117.0,
+            "Ea=85.6,p=1": 6247.0
+          },
+          "isotropic_kwh_m2": 133.4,
+          "n_points": 48,
+          "sky_view_mean": 0.282,
+          "temp_max_c": 34.4,
+          "temp_mean_c": 11.2,
+          "total_kwh_m2": 269.2,
+          "tow_surface_hours": 762.8,
+          "uva_kwh_m2": 10.1
+        },
+        "ust": {
+          "area_m2": 2.0,
+          "beam_kwh_m2": 52.8,
+          "circumsolar_kwh_m2": 11.1,
+          "ground_kwh_m2": 0.0,
+          "hours_above_40c": 30.4,
+          "index": {
+            "Ea=30.2,p=0.7": 9476.0,
+            "Ea=30.2,p=1": 17896.0,
+            "Ea=55,p=0.7": 9521.0,
+            "Ea=55,p=1": 19800.0,
+            "Ea=85.6,p=0.7": 12888.0,
+            "Ea=85.6,p=1": 31109.0
+          },
+          "isotropic_kwh_m2": 247.5,
+          "n_points": 32,
+          "sky_view_mean": 0.523,
+          "temp_max_c": 62.9,
+          "temp_mean_c": 10.8,
+          "total_kwh_m2": 311.4,
+          "tow_surface_hours": 1613.4,
+          "uva_kwh_m2": 19.8
+        }
+      },
+      "missing_dsm": {
+        "sky": 716407,
+        "sun": 2764131
+      },
+      "placement": {
+        "ground_z_m": 1.111,
+        "window_half_size_m": 360.0,
+        "x": 132631.5,
+        "y": 456337.0,
+        "yaw_deg": 15.0
+      }
+    },
+    "m7_en_cok": {
+      "box": {
+        "area_m2": 11.0,
+        "beam_kwh": 3219.7,
+        "index[Ea=30.2,p=0.7]": 215158.1,
+        "index[Ea=30.2,p=1]": 506948.7,
+        "index[Ea=55,p=0.7]": 309190.2,
+        "index[Ea=55,p=1]": 784773.8,
+        "index[Ea=85.6,p=0.7]": 609170.5,
+        "index[Ea=85.6,p=1]": 1647944.8,
+        "sky_kwh": 6714.9,
+        "temp_max_c": 71.2,
+        "total_kwh": 7817.0,
+        "tow_surface_hours": 1496.8,
+        "uva_kwh": 375.5
+      },
+      "box_unshaded": {
+        "area_m2": 11.0,
+        "beam_kwh": 3290.9,
+        "index[Ea=30.2,p=0.7]": 226086.6,
+        "index[Ea=30.2,p=1]": 534248.4,
+        "index[Ea=55,p=0.7]": 321196.5,
+        "index[Ea=55,p=1]": 815904.6,
+        "index[Ea=85.6,p=0.7]": 624164.2,
+        "index[Ea=85.6,p=1]": 1689103.4,
+        "sky_kwh": 7135.8,
+        "temp_max_c": 71.2,
+        "total_kwh": 8237.9,
+        "tow_surface_hours": 1689.2,
+        "uva_kwh": 402.0
+      },
+      "faces": {
+        "bati": {
+          "area_m2": 1.5,
+          "beam_kwh_m2": 48.7,
+          "circumsolar_kwh_m2": 10.1,
+          "ground_kwh_m2": 122.5,
+          "hours_above_40c": 1.0,
+          "index": {
+            "Ea=30.2,p=0.7": 8182.0,
+            "Ea=30.2,p=1": 13793.0,
+            "Ea=55,p=0.7": 7475.0,
+            "Ea=55,p=1": 13039.0,
+            "Ea=85.6,p=0.7": 7257.0,
+            "Ea=85.6,p=1": 13149.0
+          },
+          "isotropic_kwh_m2": 191.8,
+          "n_points": 24,
+          "sky_view_mean": 0.405,
+          "temp_max_c": 43.2,
+          "temp_mean_c": 11.5,
+          "total_kwh_m2": 373.1,
+          "tow_surface_hours": 1190.8,
+          "uva_kwh_m2": 16.1
+        },
+        "dogu": {
+          "area_m2": 1.5,
+          "beam_kwh_m2": 413.6,
+          "circumsolar_kwh_m2": 98.3,
+          "ground_kwh_m2": 122.5,
+          "hours_above_40c": 366.8,
+          "index": {
+            "Ea=30.2,p=0.7": 23031.0,
+            "Ea=30.2,p=1": 55217.0,
+            "Ea=55,p=0.7": 34338.0,
+            "Ea=55,p=1": 87309.0,
+            "Ea=85.6,p=0.7": 68147.0,
+            "Ea=85.6,p=1": 181933.0
+          },
+          "isotropic_kwh_m2": 207.4,
+          "n_points": 24,
+          "sky_view_mean": 0.438,
+          "temp_max_c": 68.8,
+          "temp_mean_c": 13.7,
+          "total_kwh_m2": 841.7,
+          "tow_surface_hours": 1293.0,
+          "uva_kwh_m2": 38.5
+        },
+        "guney": {
+          "area_m2": 3.0,
+          "beam_kwh_m2": 169.1,
+          "circumsolar_kwh_m2": 48.1,
+          "ground_kwh_m2": 122.5,
+          "hours_above_40c": 170.7,
+          "index": {
+            "Ea=30.2,p=0.7": 14184.0,
+            "Ea=30.2,p=1": 30120.0,
+            "Ea=55,p=0.7": 18784.0,
+            "Ea=55,p=1": 43415.0,
+            "Ea=85.6,p=0.7": 33817.0,
+            "Ea=85.6,p=1": 84386.0
+          },
+          "isotropic_kwh_m2": 205.2,
+          "n_points": 48,
+          "sky_view_mean": 0.433,
+          "temp_max_c": 65.2,
+          "temp_mean_c": 12.2,
+          "total_kwh_m2": 544.9,
+          "tow_surface_hours": 1288.4,
+          "uva_kwh_m2": 24.4
+        },
+        "kuzey": {
+          "area_m2": 3.0,
+          "beam_kwh_m2": 352.1,
+          "circumsolar_kwh_m2": 72.4,
+          "ground_kwh_m2": 122.5,
+          "hours_above_40c": 285.2,
+          "index": {
+            "Ea=30.2,p=0.7": 19933.0,
+            "Ea=30.2,p=1": 46340.0,
+            "Ea=55,p=0.7": 29107.0,
+            "Ea=55,p=1": 72485.0,
+            "Ea=85.6,p=0.7": 58052.0,
+            "Ea=85.6,p=1": 153081.0
+          },
+          "isotropic_kwh_m2": 202.0,
+          "n_points": 48,
+          "sky_view_mean": 0.427,
+          "temp_max_c": 68.7,
+          "temp_mean_c": 13.4,
+          "total_kwh_m2": 749.0,
+          "tow_surface_hours": 1239.2,
+          "uva_kwh_m2": 33.6
+        },
+        "ust": {
+          "area_m2": 2.0,
+          "beam_kwh_m2": 481.2,
+          "circumsolar_kwh_m2": 108.1,
+          "ground_kwh_m2": 0.0,
+          "hours_above_40c": 456.0,
+          "index": {
+            "Ea=30.2,p=0.7": 32995.0,
+            "Ea=30.2,p=1": 87026.0,
+            "Ea=55,p=0.7": 51399.0,
+            "Ea=55,p=1": 143277.0,
+            "Ea=85.6,p=0.7": 110229.0,
+            "Ea=85.6,p=1": 321461.0
+          },
+          "isotropic_kwh_m2": 467.2,
+          "n_points": 32,
+          "sky_view_mean": 0.987,
+          "temp_max_c": 71.2,
+          "temp_mean_c": 13.3,
+          "total_kwh_m2": 1056.5,
+          "tow_surface_hours": 2578.3,
+          "uva_kwh_m2": 59.7
+        }
+      },
+      "missing_dsm": {
+        "sky": 702452,
+        "sun": 3704457
+      },
+      "placement": {
+        "ground_z_m": 1.976,
+        "window_half_size_m": 360.0,
+        "x": 132572.5,
+        "y": 456258.0,
+        "yaw_deg": 120.0
+      }
+    }
+  },
+  "sensitivity": {
+    "eps_0.85": {
+      "acik": {
+        "area_m2": 11.0,
+        "beam_kwh": 2994.8,
+        "index[Ea=30.2,p=0.7]": 201370.1,
+        "index[Ea=30.2,p=1]": 474940.3,
+        "index[Ea=55,p=0.7]": 299104.3,
+        "index[Ea=55,p=1]": 764097.7,
+        "index[Ea=85.6,p=0.7]": 622464.1,
+        "index[Ea=85.6,p=1]": 1699506.0,
+        "sky_kwh": 6080.8,
+        "temp_max_c": 73.9,
+        "total_kwh": 7182.9,
+        "tow_surface_hours": 1214.5,
+        "uva_kwh": 339.5
+      },
+      "golgeli": {
+        "area_m2": 11.0,
+        "beam_kwh": 2469.9,
+        "index[Ea=30.2,p=0.7]": 177923.9,
+        "index[Ea=30.2,p=1]": 412421.2,
+        "index[Ea=55,p=0.7]": 260180.1,
+        "index[Ea=55,p=1]": 658478.6,
+        "index[Ea=85.6,p=0.7]": 535319.7,
+        "index[Ea=85.6,p=1]": 1457514.6,
+        "sky_kwh": 5271.4,
+        "temp_max_c": 74.0,
+        "total_kwh": 6373.5,
+        "tow_surface_hours": 1152.2,
+        "uva_kwh": 299.6
+      },
+      "golgeli_vs_acik": {
+        "beam_kwh": 17.53,
+        "index[Ea=30.2,p=0.7]": 11.64,
+        "index[Ea=30.2,p=1]": 13.16,
+        "index[Ea=55,p=0.7]": 13.01,
+        "index[Ea=55,p=1]": 13.82,
+        "index[Ea=85.6,p=0.7]": 14.0,
+        "index[Ea=85.6,p=1]": 14.24,
+        "sky_kwh": 13.31,
+        "total_kwh": 11.27,
+        "tow_surface_hours_diff": -62.0,
+        "uva_kwh": 11.75
+      }
+    },
+    "eps_0.97": {
+      "acik": {
+        "area_m2": 11.0,
+        "beam_kwh": 2994.8,
+        "index[Ea=30.2,p=0.7]": 193777.8,
+        "index[Ea=30.2,p=1]": 454977.2,
+        "index[Ea=55,p=0.7]": 274335.9,
+        "index[Ea=55,p=1]": 696228.6,
+        "index[Ea=85.6,p=0.7]": 528277.8,
+        "index[Ea=85.6,p=1]": 1432639.2,
+        "sky_kwh": 6080.8,
+        "temp_max_c": 69.7,
+        "total_kwh": 7182.9,
+        "tow_surface_hours": 1342.0,
+        "uva_kwh": 339.5
+      },
+      "golgeli": {
+        "area_m2": 11.0,
+        "beam_kwh": 2469.9,
+        "index[Ea=30.2,p=0.7]": 171470.8,
+        "index[Ea=30.2,p=1]": 395504.2,
+        "index[Ea=55,p=0.7]": 239115.3,
+        "index[Ea=55,p=1]": 600760.8,
+        "index[Ea=85.6,p=0.7]": 455080.7,
+        "index[Ea=85.6,p=1]": 1229782.1,
+        "sky_kwh": 5271.4,
+        "temp_max_c": 69.8,
+        "total_kwh": 6373.5,
+        "tow_surface_hours": 1271.4,
+        "uva_kwh": 299.6
+      },
+      "golgeli_vs_acik": {
+        "beam_kwh": 17.53,
+        "index[Ea=30.2,p=0.7]": 11.51,
+        "index[Ea=30.2,p=1]": 13.07,
+        "index[Ea=55,p=0.7]": 12.84,
+        "index[Ea=55,p=1]": 13.71,
+        "index[Ea=85.6,p=0.7]": 13.86,
+        "index[Ea=85.6,p=1]": 14.16,
+        "sky_kwh": 13.31,
+        "total_kwh": 11.27,
+        "tow_surface_hours_diff": -71.0,
+        "uva_kwh": 11.75
+      }
+    },
+    "hc_x0.7": {
+      "acik": {
+        "area_m2": 11.0,
+        "beam_kwh": 2994.8,
+        "index[Ea=30.2,p=0.7]": 228817.4,
+        "index[Ea=30.2,p=1]": 547932.5,
+        "index[Ea=55,p=0.7]": 392629.5,
+        "index[Ea=55,p=1]": 1021393.5,
+        "index[Ea=85.6,p=0.7]": 994190.2,
+        "index[Ea=85.6,p=1]": 2752573.4,
+        "sky_kwh": 6080.8,
+        "temp_max_c": 78.5,
+        "total_kwh": 7182.9,
+        "tow_surface_hours": 1615.5,
+        "uva_kwh": 339.5
+      },
+      "golgeli": {
+        "area_m2": 11.0,
+        "beam_kwh": 2469.9,
+        "index[Ea=30.2,p=0.7]": 201367.7,
+        "index[Ea=30.2,p=1]": 474685.3,
+        "index[Ea=55,p=0.7]": 340207.6,
+        "index[Ea=55,p=1]": 878606.3,
+        "index[Ea=85.6,p=0.7]": 853536.2,
+        "index[Ea=85.6,p=1]": 2359693.1,
+        "sky_kwh": 5271.4,
+        "temp_max_c": 78.6,
+        "total_kwh": 6373.5,
+        "tow_surface_hours": 1519.0,
+        "uva_kwh": 299.6
+      },
+      "golgeli_vs_acik": {
+        "beam_kwh": 17.53,
+        "index[Ea=30.2,p=0.7]": 12.0,
+        "index[Ea=30.2,p=1]": 13.37,
+        "index[Ea=55,p=0.7]": 13.35,
+        "index[Ea=55,p=1]": 13.98,
+        "index[Ea=85.6,p=0.7]": 14.15,
+        "index[Ea=85.6,p=1]": 14.27,
+        "sky_kwh": 13.31,
+        "total_kwh": 11.27,
+        "tow_surface_hours_diff": -96.0,
+        "uva_kwh": 11.75
+      }
+    },
+    "hc_x1.3": {
+      "acik": {
+        "area_m2": 11.0,
+        "beam_kwh": 2994.8,
+        "index[Ea=30.2,p=0.7]": 177550.9,
+        "index[Ea=30.2,p=1]": 411934.3,
+        "index[Ea=55,p=0.7]": 227267.5,
+        "index[Ea=55,p=1]": 567477.7,
+        "index[Ea=85.6,p=0.7]": 377954.2,
+        "index[Ea=85.6,p=1]": 1009604.0,
+        "sky_kwh": 6080.8,
+        "temp_max_c": 66.0,
+        "total_kwh": 7182.9,
+        "tow_surface_hours": 1067.2,
+        "uva_kwh": 339.5
+      },
+      "golgeli": {
+        "area_m2": 11.0,
+        "beam_kwh": 2469.9,
+        "index[Ea=30.2,p=0.7]": 157598.5,
+        "index[Ea=30.2,p=1]": 358758.4,
+        "index[Ea=55,p=0.7]": 198798.4,
+        "index[Ea=55,p=1]": 490516.9,
+        "index[Ea=85.6,p=0.7]": 326307.2,
+        "index[Ea=85.6,p=1]": 867178.7,
+        "sky_kwh": 5271.4,
+        "temp_max_c": 65.8,
+        "total_kwh": 6373.5,
+        "tow_surface_hours": 995.1,
+        "uva_kwh": 299.6
+      },
+      "golgeli_vs_acik": {
+        "beam_kwh": 17.53,
+        "index[Ea=30.2,p=0.7]": 11.24,
+        "index[Ea=30.2,p=1]": 12.91,
+        "index[Ea=55,p=0.7]": 12.53,
+        "index[Ea=55,p=1]": 13.56,
+        "index[Ea=85.6,p=0.7]": 13.66,
+        "index[Ea=85.6,p=1]": 14.11,
+        "sky_kwh": 13.31,
+        "total_kwh": 11.27,
+        "tow_surface_hours_diff": -72.0,
+        "uva_kwh": 11.75
+      }
+    },
+    "lumped_5mm": {
+      "acik": {
+        "area_m2": 11.0,
+        "beam_kwh": 2994.8,
+        "index[Ea=30.2,p=0.7]": 193992.2,
+        "index[Ea=30.2,p=1]": 455260.8,
+        "index[Ea=55,p=0.7]": 275094.1,
+        "index[Ea=55,p=1]": 697902.9,
+        "index[Ea=85.6,p=0.7]": 531908.3,
+        "index[Ea=85.6,p=1]": 1442872.2,
+        "sky_kwh": 6080.8,
+        "temp_max_c": 70.4,
+        "total_kwh": 7182.9,
+        "tow_surface_hours": 1236.9,
+        "uva_kwh": 339.5
+      },
+      "golgeli": {
+        "area_m2": 11.0,
+        "beam_kwh": 2469.9,
+        "index[Ea=30.2,p=0.7]": 171314.7,
+        "index[Ea=30.2,p=1]": 394839.7,
+        "index[Ea=55,p=0.7]": 238811.2,
+        "index[Ea=55,p=1]": 599719.8,
+        "index[Ea=85.6,p=0.7]": 455450.8,
+        "index[Ea=85.6,p=1]": 1231562.0,
+        "sky_kwh": 5271.4,
+        "temp_max_c": 70.5,
+        "total_kwh": 6373.5,
+        "tow_surface_hours": 1173.2,
+        "uva_kwh": 299.6
+      },
+      "golgeli_vs_acik": {
+        "beam_kwh": 17.53,
+        "index[Ea=30.2,p=0.7]": 11.69,
+        "index[Ea=30.2,p=1]": 13.27,
+        "index[Ea=55,p=0.7]": 13.19,
+        "index[Ea=55,p=1]": 14.07,
+        "index[Ea=85.6,p=0.7]": 14.37,
+        "index[Ea=85.6,p=1]": 14.65,
+        "sky_kwh": 13.31,
+        "total_kwh": 11.27,
+        "tow_surface_hours_diff": -64.0,
+        "uva_kwh": 11.75
+      }
+    },
+    "uv_clear_diffuse_0.40": {
+      "acik": {
+        "area_m2": 11.0,
+        "beam_kwh": 2994.8,
+        "index[Ea=30.2,p=0.7]": 197368.4,
+        "index[Ea=30.2,p=1]": 466187.2,
+        "index[Ea=55,p=0.7]": 285459.9,
+        "index[Ea=55,p=1]": 729260.9,
+        "index[Ea=85.6,p=0.7]": 567991.9,
+        "index[Ea=85.6,p=1]": 1550140.2,
+        "sky_kwh": 6080.8,
+        "temp_max_c": 71.4,
+        "total_kwh": 7182.9,
+        "tow_surface_hours": 1290.2,
+        "uva_kwh": 340.8
+      },
+      "golgeli": {
+        "area_m2": 11.0,
+        "beam_kwh": 2469.9,
+        "index[Ea=30.2,p=0.7]": 174245.4,
+        "index[Ea=30.2,p=1]": 404404.0,
+        "index[Ea=55,p=0.7]": 248318.3,
+        "index[Ea=55,p=1]": 628217.5,
+        "index[Ea=85.6,p=0.7]": 488562.0,
+        "index[Ea=85.6,p=1]": 1328924.7,
+        "sky_kwh": 5271.4,
+        "temp_max_c": 71.5,
+        "total_kwh": 6373.5,
+        "tow_surface_hours": 1225.7,
+        "uva_kwh": 300.0
+      },
+      "golgeli_vs_acik": {
+        "beam_kwh": 17.53,
+        "index[Ea=30.2,p=0.7]": 11.72,
+        "index[Ea=30.2,p=1]": 13.25,
+        "index[Ea=55,p=0.7]": 13.01,
+        "index[Ea=55,p=1]": 13.86,
+        "index[Ea=85.6,p=0.7]": 13.98,
+        "index[Ea=85.6,p=1]": 14.27,
+        "sky_kwh": 13.31,
+        "total_kwh": 11.27,
+        "tow_surface_hours_diff": -64.0,
+        "uva_kwh": 11.97
+      }
+    },
+    "uv_clear_diffuse_0.50": {
+      "acik": {
+        "area_m2": 11.0,
+        "beam_kwh": 2994.8,
+        "index[Ea=30.2,p=0.7]": 196231.5,
+        "index[Ea=30.2,p=1]": 459711.4,
+        "index[Ea=55,p=0.7]": 282616.4,
+        "index[Ea=55,p=1]": 716383.5,
+        "index[Ea=85.6,p=0.7]": 560405.1,
+        "index[Ea=85.6,p=1]": 1518572.8,
+        "sky_kwh": 6080.8,
+        "temp_max_c": 71.4,
+        "total_kwh": 7182.9,
+        "tow_surface_hours": 1290.2,
+        "uva_kwh": 338.2
+      },
+      "golgeli": {
+        "area_m2": 11.0,
+        "beam_kwh": 2469.9,
+        "index[Ea=30.2,p=0.7]": 173828.8,
+        "index[Ea=30.2,p=1]": 400115.1,
+        "index[Ea=55,p=0.7]": 246411.1,
+        "index[Ea=55,p=1]": 618529.9,
+        "index[Ea=85.6,p=0.7]": 482782.7,
+        "index[Ea=85.6,p=1]": 1304175.0,
+        "sky_kwh": 5271.4,
+        "temp_max_c": 71.5,
+        "total_kwh": 6373.5,
+        "tow_surface_hours": 1225.7,
+        "uva_kwh": 299.2
+      },
+      "golgeli_vs_acik": {
+        "beam_kwh": 17.53,
+        "index[Ea=30.2,p=0.7]": 11.42,
+        "index[Ea=30.2,p=1]": 12.96,
+        "index[Ea=55,p=0.7]": 12.81,
+        "index[Ea=55,p=1]": 13.66,
+        "index[Ea=85.6,p=0.7]": 13.85,
+        "index[Ea=85.6,p=1]": 14.12,
+        "sky_kwh": 13.31,
+        "total_kwh": 11.27,
+        "tow_surface_hours_diff": -64.0,
+        "uva_kwh": 11.53
+      }
+    }
+  },
+  "solweig_svf_ground": {
+    "acik": {
+      "n_pixels": 1188,
+      "plus_5cm": {
+        "abs_diff_max": 0.187,
+        "abs_diff_p50": 0.0079,
+        "abs_diff_p95": 0.0503,
+        "diff_mean": -0.0103,
+        "diff_rel_mean_pct": -1.17,
+        "ours_lower_share_pct": 68.7,
+        "ours_mean": 0.8669
+      },
+      "solweig_mean": 0.8771,
+      "surface": {
+        "abs_diff_max": 0.1895,
+        "abs_diff_p50": 0.0092,
+        "abs_diff_p95": 0.0801,
+        "diff_mean": -0.0167,
+        "diff_rel_mean_pct": -1.9,
+        "ours_lower_share_pct": 75.4,
+        "ours_mean": 0.8605
+      }
+    },
+    "golgeli": {
+      "n_pixels": 1171,
+      "plus_5cm": {
+        "abs_diff_max": 0.2662,
+        "abs_diff_p50": 0.0095,
+        "abs_diff_p95": 0.0852,
+        "diff_mean": -0.0174,
+        "diff_rel_mean_pct": -2.1,
+        "ours_lower_share_pct": 74.6,
+        "ours_mean": 0.813
+      },
+      "solweig_mean": 0.8304,
+      "surface": {
+        "abs_diff_max": 0.2996,
+        "abs_diff_p50": 0.0116,
+        "abs_diff_p95": 0.1066,
+        "diff_mean": -0.0246,
+        "diff_rel_mean_pct": -2.96,
+        "ours_lower_share_pct": 82.5,
+        "ours_mean": 0.8058
+      }
+    },
+    "golgeli_vs_acik_less_pct": {
+      "ours_plus_5cm": 6.22,
+      "ours_surface": 6.35,
+      "solweig": 5.33
+    },
+    "patches": 153,
+    "radius_m": 10.0,
+    "solweig_version": "0.1.0b106"
+  },
+  "svf_azimuth_convergence": {
+    "acik": {
+      "bati": {
+        "144": 0.4232,
+        "36": 0.4195,
+        "72": 0.4239
+      },
+      "dogu": {
+        "144": 0.3022,
+        "36": 0.3045,
+        "72": 0.3053
+      },
+      "guney": {
+        "144": 0.4322,
+        "36": 0.4315,
+        "72": 0.4333
+      },
+      "kuzey": {
+        "144": 0.2684,
+        "36": 0.2691,
+        "72": 0.2691
+      },
+      "ust": {
+        "144": 0.9354,
+        "36": 0.9352,
+        "72": 0.9365
+      }
+    },
+    "golgeli": {
+      "bati": {
+        "144": 0.2299,
+        "36": 0.2275,
+        "72": 0.2293
+      },
+      "dogu": {
+        "144": 0.3629,
+        "36": 0.3647,
+        "72": 0.3617
+      },
+      "guney": {
+        "144": 0.336,
+        "36": 0.3384,
+        "72": 0.3355
+      },
+      "kuzey": {
+        "144": 0.3533,
+        "36": 0.3593,
+        "72": 0.3532
+      },
+      "ust": {
+        "144": 0.9107,
+        "36": 0.9148,
+        "72": 0.9096
+      }
+    }
+  },
+  "weather": {
+    "annual_kwh_m2": {
+      "dhi": 582.0,
+      "diffuse_share_pct": 54.7,
+      "dni": 963.9,
+      "ghi": 1064.8
+    },
+    "horizontal_unshaded_beam_plus_dhi_vs_ghi_pct": -0.067,
+    "iso9223_tow_hours": 4742,
+    "temp_air_c": {
+      "max": 29.2,
+      "mean": 10.6
+    },
+    "uva": {
+      "beam_ratio_c_b_pct": 4.069,
+      "clear_hours": 773,
+      "diffuse_share_annual_pct": 67.4,
+      "global_fraction_energy_pct": 5.66,
+      "global_fraction_mean_pct": 5.92,
+      "global_h_kwh_m2": 60.23,
+      "kt_clipped_hours": 150,
+      "negative_diffuse_hours": 0
+    },
+    "wall_time_constant_5mm_min": {
+      "daylight_hours_over_30min_pct": 0.0,
+      "daylight_median": 8.5,
+      "daylight_p95": 12.5
+    }
+  }
+}

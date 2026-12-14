@@ -26,6 +26,9 @@ COLUMNS = {
     "G(h)": "ghi_w_m2",  # yatay düzlemde toplam ışınım, W/m²
     "T2m": "temp_air_c",  # 2 m hava sıcaklığı, °C
     "WS10m": "wind_speed_m_s",  # 10 m rüzgâr hızı, m/s
+    "RH": "rel_humidity_pct",  # bağıl nem, % (M8: çiy noktası, ıslaklık süresi)
+    "IR(h)": "lw_down_w_m2",  # yatay düzleme gelen uzun dalga gök ışınımı, W/m² (M8)
+    "SP": "pressure_pa",  # yüzey basıncı, Pa (M8)
 }
 TIME_COLUMN = "time(UTC)"
 HOURS_PER_YEAR = 8760

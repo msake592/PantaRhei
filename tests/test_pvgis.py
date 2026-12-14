@@ -16,6 +16,9 @@ def make_payload(times: list[str], dni: list) -> dict:
             "Gb(n)": d,
             "Gd(h)": 50.0,
             "WS10m": 3.0,
+            "RH": 80.0,
+            "IR(h)": 300.0,
+            "SP": 101300.0,
         }
         for t, d in zip(times, dni)
     ]

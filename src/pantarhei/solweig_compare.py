@@ -258,3 +258,21 @@ def near_shadow_edge(sunlit: np.ndarray, radius_px: int = 1) -> np.ndarray:
             any_sun |= shifted
             any_shade |= shade
     return any_sun & any_shade
+
+
+# --- M8: gökyüzü görüş faktörü (K-024 6B) ---------------------------------
+
+def rust_svf(dsm: PreparedDsm) -> np.ndarray:
+    """SOLWEIG (Rust) yatay SVF'si, 153 yama (patch_option 2), kanopi yok.
+
+    Yamalar gölge dökümüyle değerlendirilir; en alçak yama bandı ~6° olduğu
+    için erim sınırı 1°'ye çekilir (K-020'deki 3° sınırı burada etkisiz).
+    """
+    from solweig.rustalgos import skyview
+
+    _cpu_only()
+    zeros = np.zeros_like(dsm.heights_m)
+    result = skyview.SkyviewRunner().calculate_svf(
+        dsm.heights_m, zeros, zeros, dsm.pixel_size_m, False, dsm.max_height_m, 2, 1.0
+    )
+    return np.asarray(result.svf, dtype=float)

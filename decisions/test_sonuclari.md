@@ -215,3 +215,108 @@ Sınırlamalar: harita alanı parkın dışını da (bahçeler, ağaç kuşağı
 kenarı) kapsar; en az doz alan yerleşimler yoğun ağaç kuşağının kuzey ve
 doğu kenarında. AHN yapraksız (K-008) ve ağaç opak; harita "engelli/açık"
 haritasıdır. Sonuç doğrudan ışınımdır (K-004).
+
+## M8 – İklim ve bozunma (K-024, 2026-12-14)
+
+`pytest` (çevrimdışı, Python 3.13, `[solweig]` kurulu): **139 geçti**, 2 ağ
+testi seçilmedi. Yeni: `test_sky.py` (10), `test_climate.py` (23). Kanıt:
+`python -m pantarhei.reproduce_climate` → `decisions/evidence/climate.json`
+(~75 s; SOLWEIG SVF dahil ~4 dk).
+
+Seçimler ve kaynaklar: `decisions/m8_decisions.md`. Bütün sonuçlar göreceli
+(K-002); "toplam ışınım" artık difüz dahil (K-004).
+
+Hava (PVGIS TMY, yıllık): GHI 1064,8, DHI 582,0 (%54,7 difüz), DNI 963,9
+kWh/m². ISO 9223 ıslaklık süresi 4742 saat. Hava sıcaklığı ort. 10,6 °C,
+en çok 29,2 °C.
+
+Kutu toplamları (11 m², kWh/yıl; indeks Ea = 55 kJ/mol, p = 1, göreceli birim):
+
+| Ölçü | Açık | Kısmen gölgeli | Gölgeli % daha az |
+|---|---|---|---|
+| Doğrudan (M5) | 2994,8 | 2469,9 | 17,53 |
+| Gök (doğrudan + difüz) | 6080,8 | 5271,4 | 13,31 |
+| Toplam (+ yerden yansıma) | 7182,9 | 6373,5 | 11,27 |
+| UV-A | 339,5 | 299,6 | 11,75 |
+| Bozunma indeksi | 722 822 | 623 374 | 13,76 |
+| Yüzey ıslaklık süresi (saat, alan ort.) | 1290 | 1226 | 64 saat az |
+| Yüzey sıcaklığı, en çok (°C) | 71,4 | 71,5 | – |
+
+İndeksin Ea × p bandı (gölgeli % daha az): Ea 30,2 / 55 / 85,6 kJ/mol ile
+p = 1'de 13,1 / 13,8 / 14,2; p = 0,7'de 11,6 / 12,9 / 13,9. Doğrudan
+ışınımdaki %17,5'lik fark, difüz ve UV eklenince %11–14'e iner.
+
+Yüzler (açık / gölgeli): F_gök üst 0,936 / 0,910, güney 0,433 / 0,335,
+batı 0,424 / 0,229, doğu 0,305 / 0,362, kuzey 0,269 / 0,353. Toplam ışınım
+(kWh/m²) üst 1026,7 / 959,1, güney 847,3 / 716,3, batı 665,9 / 387,4, doğu
+531,0 / 557,7, kuzey 264,0 / 296,3. Gölgeli konumun kuzey ve doğu yüzleri
+açıktan fazla alır (açık konumun kuzeyinde ve doğusunda daha yüksek ufuk).
+
+M7 yerleşimleri (harita penceresi, taban maskeli): en az doğrudan doz alan
+(yaw 15) / en çok (yaw 120): doğrudan 258,8 / 3219,7; gök 1404,2 / 6714,9;
+toplam 2506,3 / 7817,0; UV-A 92,4 / 375,5; indeks 98 139 / 784 774
+(%87,5 az); ıslaklık 589 / 1497 saat.
+
+Doğrulama:
+
+- Hay–Davies, pvlib `haydavies` ile 5 yüzde birebir (≤ 1e-6 W/m²); yerden
+  yansıma `get_ground_diffuse` ile birebir; Spencer I0 ve Young (1994) hava
+  kütlesi pvlib ile birebir ✅.
+- Gölgesiz yatay: Σ doğrudan + Σ DHI, PVGIS GHI'den −%0,067 ✅. Doğrudan
+  bileşen M5 ile birebir (2994,8 / 2469,9) ✅.
+- SVF analitik: engelsiz yatay 1, dikey 0,5, eğik (1 + cos β)/2; düzgün
+  ufukta kapalı form; uzun kanyon tabanı cos(atan(2H/W)) (Oke 1987) 360
+  azimutta ±0,01 ✅. Ufuk profili DDA nokta ışınıyla tutarlı (ufuk ± 0,05°
+  testi, 50+ ışın) ✅.
+- SVF azimut yakınsaması: 72 ile 144 azimut arası yüz ortalaması farkı
+  ≤ 0,004 (en çok gölgeli üst: 0,9096 / 0,9107) ✅.
+- Enerji dengesi: bilinen T*'ı geri bulma (1e-6 K), güneşsiz denge = T_hava,
+  doğrusallaştırılmış kapalı çözüm, açık gece hava altına soğuma; toplu
+  model sabit zorlamada kararlı çözüme yakınsar; örtük Euler Δt = 3600 s
+  ≫ τ'da sınırlı (açık Euler bu adımda patlar) ✅.
+- Kararlı kabul: 5 mm PE duvarın zaman sabiti gündüz medyan 8,5 dk, %95'lik
+  12,5 dk; 30 dk'yı aşan gündüz saati yok. Toplu model en büyük sıcaklığı
+  71,4 → 70,4 °C değiştirir, göreceli indeksi 13,76 → 14,07 ✅.
+- UV-A: yatay global 60,2 kWh/m² (GHI'nin %5,66'sı; Laguarda & Abal LES
+  ortalaması %5,6); doğrudan oranı c_b %4,07 (773 açık saatten); yıllık UV-A
+  difüz payı %67,4; negatif difüz saati 0; kt kırpılan saat 150.
+
+Duyarlılık (gölgeli % daha az, indeks Ea 55 / p 1; açık konum en çok °C;
+açık konum yüzey ıslaklık saati):
+
+| Varyant | İndeks farkı | En çok °C | Islaklık (s) |
+|---|---|---|---|
+| Ana (ISO 6946 h_c, ε 0,92, kararlı) | 13,76 | 71,4 | 1290 |
+| h_c × 0,7 / × 1,3 | 13,98 / 13,56 | 78,5 / 66,0 | 1616 / 1067 |
+| ε 0,85 / 0,97 | 13,82 / 13,71 | 73,9 / 69,7 | 1215 / 1342 |
+| Toplu model (5 mm) | 14,07 | 70,4 | 1237 |
+| UV açık gün difüz payı 0,40 / 0,50 | 13,86 / 13,66 | – | – |
+
+Göreceli indeks farkı bütün varyantlarda %13,6–14,1; mutlak sıcaklık ve
+ıslaklık süresi parametreye çok duyarlı (en çok sıcaklık 66–79 °C,
+ıslaklık ±%25). Sonuç olarak yalnızca göreceli değerler raporlanabilir.
+
+Model belirsizliği (gölgesiz yüz, yıllık gök difüzü, Perez − Hay–Davies):
+güney +%9,4, batı +%4,8, doğu +%3,9, kuzey −%3,3, üst −%0,05. Perez dikey
+yüzlerde güneye bakanı daha da artırır; konumlar arası farka etkisi
+ölçülmedi (Perez'in ufuk bandı engelle modellenmedi).
+
+SOLWEIG SVF (zemin pikselleri, 10 m, 153 yama; Rust 0.1.0b106): bizimki
+ortalama −0,0167 (−%1,9) açık, −0,0246 (−%3,0) gölgeli; medyan |fark|
+0,009 / 0,012; %95'lik 0,080 / 0,107; piksellerin %75 / %83'ünde bizimki
+düşük. Alıcı +5 cm: −%1,2 / −%2,1. Konumlar arası SVF farkı bizde %6,35,
+SOLWEIG'de %5,33. Fark K-022'deki sütun modeli etkisiyle aynı yönde (yere
+yakın alıcının dibindeki komşu piksel alçak gökyüzünü kapatır). Ölçüt
+kararı kullanıcıda.
+
+Eksik veri: DSM NaN örnekleri sayıldı (açık konum gök ışınlarında 574 689,
+güneş ışınlarında 1 833 076; pencerenin %6,7'si veri yok, su vb.), engel
+sayılmadı. TMY'de eksik değer yok.
+
+Sınırlamalar: yerden yansıma gölgesiz GHI ile (gölgeli yerde fazla; M7 en
+az yerleşimde toplamın %44'ü yansıma, bu yüzden karşılaştırmada "gök"
+satırı esas); engellerin yansıması ve ısıl yayımı (hava sıcaklığında kara
+cisim kabulü) basit; iki konum aynı rüzgârı görür; arka yüz yalıtılmış
+(tepe sıcaklıkları üst sınır); yağış yok, ıslaklık yalnızca yoğuşma; UV
+katsayıları başka iklimlerden (Uruguay, İspanya); geniş bant UV-A, PE etki
+spektrumu yok; AHN yapraksız (K-008), yazın F_gök yüksek.
