@@ -173,20 +173,37 @@ Kanıt: `decisions/evidence/placement.json`.
 **Bitti:** verilen bir alanda doz haritası üretiliyor; eniyi/en kötü
 yerleşim raporlanıyor; kutu maskeleme testli.
 
-## M8 – İklim ve bozunma ⬜
+## M8 – İklim ve bozunma 🟨
 
 Eski "Aşama 2" kapsamı. Yalnızca doğrudan ışınımdan çıkıp daha geniş bir
-maruziyet/bozunma göstergesine geçilir.
+maruziyet/bozunma göstergesine geçilir. Seçimler ve kaynaklar:
+`decisions/m8_decisions.md` (K-024).
 
-- [ ] Difüz ışınım ve UV payı (doğrudan + difüz ayrımı; "toplam ışınım"
-      adı ancak difüz eklenince kullanılır, K-004)
-- [ ] Yüzey sıcaklığı: PVGIS TMY hava sıcaklığı, rüzgâr ve nemden basit
-      enerji dengesi
-- [ ] Göreceli bozunma indeksi: UV dozu × Arrhenius sıcaklık çarpanı,
-      ıslaklık süresi
+- [x] Difüz ışınım: Hay–Davies; circumsolar pay DDA güneşli kesriyle,
+      izotropik pay yüz noktası SVF'siyle (ufuk profili + kapalı form,
+      `sky.py`, `diffuse.py`); yerden yansıma ρ = 0,23. "Toplam ışınım"
+      adı artık difüz dahil (K-004)
+- [x] UV-A payı: kt'ye bağlı global pay (Laguarda & Abal 2019) + açık gün
+      difüz payıyla doğrudan/difüz ayrımı (Román ve ark. 2013) (`uv.py`)
+- [x] Yüzey sıcaklığı: saatlik kararlı enerji dengesi (PVGIS sıcaklık,
+      rüzgâr, IR(h); ISO 6946 h_c), toplu model duyarlılığı
+      (`surface_temp.py`)
+- [x] Göreceli bozunma indeksi: UV^p × Arrhenius, Ea 30–86 kJ/mol ve
+      p ∈ {0,7; 1} (Fairbrother ve ark. 2019); yüzey ıslaklık süresi
+      (çiy noktası) ayrı (`degradation.py`, `exposure.py`)
+- [x] Doğrulama: pvlib (Hay–Davies, I0, hava kütlesi) birebir, SVF
+      analitik/kanyon, PVGIS GHI tutarlılığı, enerji dengesi kapalı çözüm,
+      SOLWEIG SVF karşılaştırması (`reproduce_climate`)
+- [ ] Kullanıcı onayı bekleyen: UV ayrım yöntemi; SOLWEIG SVF farkının
+      ölçütlü mü raporlu mu değerlendirileceği
 - [ ] Sınır: malzeme parametresi/ölçüm olmadan sonuçlar göreceli, mutlak
       ömür/hasar değil (K-002). Mekanik deformasyon FEA gerektirir,
       kapsam dışı
+
+Sonuç (kutu, gölgeli konum açıktan % daha az): doğrudan 17,5; gök
+(doğrudan + difüz) 13,3; toplam 11,3; UV-A 11,8; bozunma indeksi 13,8
+(Ea × p bandı 11,6–14,2; duyarlılıkta 13,6–14,1). Yüzey ıslaklık süresi
+gölgeli konumda 64 saat az. Kanıt: `decisions/evidence/climate.json`.
 
 **Bitti:** iki konum/yerleşim için göreceli bozunma indeksi üretiliyor;
 varsayımlar ve kaynaklar yazılı.

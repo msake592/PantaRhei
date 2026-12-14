@@ -133,15 +133,22 @@ duyarlılık bandı.
 yerleşimi de eklenir (kutu başına birkaç saniye; küçük, geri alınabilir
 seçim).
 
-## Kaynak bekleyen parametreler
+## Parametreler ve kaynakları
 
-Kodlanmadan önce kaynağı bulunur; bulunamayan kullanıcıya bildirilir.
+| Parametre | Değer | Kaynak | Durum |
+|---|---|---|---|
+| Global UV-A / GHI | a0·kt^a1·m^a2, (0,054; −0,24; −0,20) | Laguarda & Abal 2019, ISES SWC, F21, LES (Uruguay), h > 7° | kullanıldı |
+| Açık gün UV-A difüz payı | 0,45 (bant 0,40 / 0,50) | Román ve ark. 2013, Tellus B 65, 19578 (Granada) | **kullanıcı onayı bekliyor** (iki kaynağın birleşimi) |
+| Çim UV albedosu | 0,015 | Turner & Parisi 2018 derlemesi (Diffey ve ark. 1995: %1,2–1,8) | kullanıldı |
+| Zemin albedosu | 0,23 | FAO-56 referans çim | kullanıldı |
+| PE uzun dalga ε | 0,92 (bant 0,85 / 0,97) | Engineering ToolBox "polyethylene, black plastic" (zayıf) | kullanıldı, bantla |
+| h_c | 4 + 4·v (± %30) | ISO 6946 Ek C; yayılım Mirsadeghi ve ark. 2013 | kullanıldı |
+| Rüzgâr profili | z = 1,5 m, z0 = 0,1 m | log profil, Wieringa sınıfı | kullanıldı (küçük seçim) |
+| Ea | 30,2 / 55 / 85,6 kJ/mol | Fairbrother ve ark. 2019 (HDPE, NIST) | kullanıldı |
+| p | 0,7 / 1 | aynı çalışma: 0,54–1,2 | kullanıldı |
+| Duvar (toplu model) | 5 mm, ρ 950, c 1900 | varsayım, yalnız duyarlılık | kullanıldı |
+| SOLWEIG SVF kabulü | – | – | **kullanıcı kararı bekliyor** (öneri: ölçütsüz rapor) |
 
-| Parametre | Kullanıldığı yer | Durum |
-|---|---|---|
-| UV payı (doğrudan / difüz) | 3B | aranıyor |
-| PE uzun dalga yayıcılığı ε | 4A | aranıyor |
-| h_c rüzgâr bağıntısı | 4A | aranıyor |
-| Zemin albedosu (çim) | 1B | aranıyor |
-| PE fotooksidasyon Ea aralığı | 5B | aranıyor |
-| SOLWEIG SVF kabul ölçütü | 6B | kullanıcıya sorulacak |
+Küçük seçim (kayıtsız): yüzey sıcaklığı ve indeks yüz noktası başına
+hesaplanıp sonra ortalanır (Arrhenius dışbükey; önce ortalamak indeksi
+düşük verir). Sonuçlar: `test_sonuclari.md` M8 bölümü.
