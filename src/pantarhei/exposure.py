@@ -243,6 +243,9 @@ def box_totals(faces: dict[str, FaceExposure]) -> dict[str, float]:
         "area_m2": area,
         "beam_kwh": sum(f.area_m2 * f.beam_kwh_m2 for f in faces.values()),
         "total_kwh": sum(f.area_m2 * f.total_kwh_m2 for f in faces.values()),
+        # Gökten gelen (doğrudan + difüz), yerden yansıyan hariç: konumdan bağımsız sabit
+        # yansıma terimi (ρ = 0,23) toplam farkı seyreltir; UV'de bu terim küçük (ρ_UV = 0,015).
+        "sky_kwh": sum(f.area_m2 * (f.total_kwh_m2 - f.ground_kwh_m2) for f in faces.values()),
         "uva_kwh": sum(f.area_m2 * f.uva_kwh_m2 for f in faces.values()),
         "tow_surface_hours": sum(f.area_m2 * f.tow_surface_hours for f in faces.values()) / area,
         "temp_max_c": max(f.temp_max_c for f in faces.values()),
