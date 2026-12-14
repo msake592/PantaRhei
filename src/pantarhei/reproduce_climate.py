@@ -110,10 +110,10 @@ def placement_geometries(dsm: Raster, dtm: Raster, p: Placement, w: Weather) -> 
     return geo, info
 
 
-def evaluate(geo: dict[str, PointGeometry], w: Weather, uv, thermal=ThermalParams(), model="steady") -> dict:
+def evaluate(geo: dict[str, PointGeometry], w: Weather, uv, thermal=ThermalParams(), model="steady", uv_mode="split") -> dict:
     faces = {}
     for k, g in geo.items():
-        f = point_fields(g, w, uv, thermal, model=model)
+        f = point_fields(g, w, uv, thermal, model=model, uv_mode=uv_mode)
         faces[k] = summarize_face(g, f, w)
     return faces
 
@@ -276,6 +276,8 @@ def main(argv: list[str] | None = None) -> None:
     base = ThermalParams()
     variants = {
         "hc_x0.7": (replace(base, hc_scale=0.7), "steady", None),
+        # 3A: doğrudan/difüz UV ayrımı yok, yüze UV = f_UV × yüz ışınımı (kullanıcı isteği).
+        "uv_global_fraction_3A": (base, "steady", "3A"),
         "hc_x1.3": (replace(base, hc_scale=1.3), "steady", None),
         "eps_0.85": (replace(base, emissivity=0.85), "steady", None),
         "eps_0.97": (replace(base, emissivity=0.97), "steady", None),
@@ -289,7 +291,10 @@ def main(argv: list[str] | None = None) -> None:
         block = {}
         for key in ("acik", "golgeli"):
             w = weathers[key]
-            faces = evaluate(geos[key], w, w.uv(cdf), thermal, model)
+            if cdf == "3A":
+                faces = evaluate(geos[key], w, w.uv(), thermal, model, uv_mode="global_fraction")
+            else:
+                faces = evaluate(geos[key], w, w.uv(cdf), thermal, model)
             block[key] = totals_block(faces)
         block["golgeli_vs_acik"] = relative_block(block["acik"], block["golgeli"])
         sens[name] = block

@@ -173,7 +173,7 @@ Kanıt: `decisions/evidence/placement.json`.
 **Bitti:** verilen bir alanda doz haritası üretiliyor; eniyi/en kötü
 yerleşim raporlanıyor; kutu maskeleme testli.
 
-## M8 – İklim ve bozunma 🟨
+## M8 – İklim ve bozunma ✅
 
 Eski "Aşama 2" kapsamı. Yalnızca doğrudan ışınımdan çıkıp daha geniş bir
 maruziyet/bozunma göstergesine geçilir. Seçimler ve kaynaklar:
@@ -194,9 +194,11 @@ maruziyet/bozunma göstergesine geçilir. Seçimler ve kaynaklar:
 - [x] Doğrulama: pvlib (Hay–Davies, I0, hava kütlesi) birebir, SVF
       analitik/kanyon, PVGIS GHI tutarlılığı, enerji dengesi kapalı çözüm,
       SOLWEIG SVF karşılaştırması (`reproduce_climate`)
-- [ ] Kullanıcı onayı bekleyen: UV ayrım yöntemi; SOLWEIG SVF farkının
-      ölçütlü mü raporlu mu değerlendirileceği
-- [ ] Sınır: malzeme parametresi/ölçüm olmadan sonuçlar göreceli, mutlak
+- [x] Kullanıcı kararları (2026-12-14): UV ayrımı iki kaynaklı model,
+      3A (ayrımsız) duyarlılık satırıyla (indeks farkı 13,8 → 12,5);
+      SOLWEIG SVF farkı ölçütsüz raporlanır (zemin pikseli, yüz SVF'sini
+      doğrulamaz)
+- [x] Sınır: malzeme parametresi/ölçüm olmadan sonuçlar göreceli, mutlak
       ömür/hasar değil (K-002). Mekanik deformasyon FEA gerektirir,
       kapsam dışı
 

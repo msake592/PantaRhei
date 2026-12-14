@@ -160,7 +160,10 @@ def point_fields(
     uv_albedo: float = GRASS_UV_ALBEDO,
     model: str = "steady",
     wall: WallParams = WallParams(),
+    uv_mode: str = "split",
 ) -> PointFields:
+    """`uv_mode="split"`: doğrudan/difüz ayrımlı UV-A (K-024 3B, ana). `"global_fraction"`:
+    3A duyarlılık satırı, yüze UV = f_UV(t) × yüz kısa dalga ışınımı (ayrım yok)."""
     sky = hay_davies_sky(w.dni_w_m2, w.dhi_w_m2, w.dni_extra_w_m2)
     cs = circumsolar_w_m2(w.dhi_w_m2, sky.anisotropy, g.cos_theta, w.elevation_deg)
     f_gnd = ground_view_factor(g.normal_enu)
@@ -175,6 +178,10 @@ def point_fields(
         + (uv_albedo * uv.global_h_w_m2 * f_gnd)[None, :]
     )
     sw = beam + circ + iso + gnd
+    if uv_mode == "global_fraction":
+        uv_field = np.nan_to_num(uv.fraction)[None, :] * sw
+    elif uv_mode != "split":
+        raise ValueError("uv_mode 'split' ya da 'global_fraction' olmalı")
     args = (sw, w.lw_down_w_m2[None, :], w.temp_air_c[None, :], w.wind_speed_m_s[None, :], svf)
     if model == "steady":
         temp = steady_surface_temp_c(*args, p=thermal)
