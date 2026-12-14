@@ -332,3 +332,39 @@ cisim kabulü) basit; iki konum aynı rüzgârı görür; arka yüz yalıtılmı
 (tepe sıcaklıkları üst sınır); yağış yok, ıslaklık yalnızca yoğuşma; UV
 katsayıları başka iklimlerden (Uruguay, İspanya); geniş bant UV-A, PE etki
 spektrumu yok; AHN yapraksız (K-008), yazın F_gök yüksek.
+
+## M9 – Portfolyo sürümü (2026-12-14, K-025)
+
+Testler: `pytest` → 145 geçti, 7 atlandı ([solweig] kurulu değil),
+2 seçimsiz (ağ). Yeni: `shadow_map(region=...)` tam haritanın kesitiyle
+birebir aynı (4 Güneş konumu, kenar ve NaN bloğu dahil); güneşlenme
+haritası analitik sahnede (açık zemin = Güneş üstte saatleri, doz =
+Σ DNI·sin h; bina kuzeyi hep gölgede; özdeş günlerde 7. gün örneklemesi
+her günle birebir); demo karşılaştırıcısının toleransı ve atlanan dallar.
+
+Yeniden üretim (bulutta, temiz veri indirmesiyle; Python 3.13, numpy 2.5,
+pandas 3.0, pyproj 3.8, rasterio 1.5): M5 `annual_dose.json` 324 değer,
+M8 `climate.json` 925 değer (SOLWEIG SVF dalı atlandı), M7
+`placement.json` 515 değer, commit'li kanıtla **birebir** aynı (fark 0).
+
+Güneşlenme haritası (M7 harita alanı, 46 934 zemin pikseli, 0,5 m; her
+gün, 4 461 Güneş konumu, ~10 dk tek çekirdek): ortalama 2 659 sa/yıl
+(Güneş üstte 4 461 sa); kutu merkezi pikseli açık 3 527 sa, kısmen
+gölgeli 2 755 sa; yatay doğrudan doz harita ortalaması 380 kWh/m².
+Bölge-kısıtlı çekirdek tam pencereye göre ~35 kat ucuz (200 × 300 piksel
+yerine 1440²); tam yıl başta 1–3 sa sanılıyordu.
+
+Gün örneklemesi (her 7. gün, ofset 0, 53 gün, ölçek 365/53; referans her
+gün = 7 ofsetin birleşimi):
+- Geometrik saat: |hata| p50 22 sa, p95 47 sa, en çok 90 sa; ortalama
+  −22 sa (−%0,8; ofset 0 hem ilk hem son günü, ikisi de kış, içerir).
+  7 ofsetin harita ortalaması 2 637–2 663 sa.
+- DNI ağırlıklı doz: |hata| p50 %9,5, p95 %15,9; ofsete göre harita
+  ortalaması 344–416 kWh/m² (referans 380). Hata geometriden değil,
+  bulutlu/açık gün örneklemesinden gelir (TMY günleri arası DNI oynaması).
+- Kullanıcı kararı: ana harita her gün; 7. gün yalnız demoda hızlı kontrol.
+
+Demo (`python -m pantarhei.demo`, veri zaten indirilmiş, 7,5 dk): PASS
+`annual_dose.json` 324 değer, `climate.json` 925 değer (1 dal atlandı:
+SOLWEIG SVF), `sunshine.json` 44 değer (2 dal atlandı: her gün ve
+örnekleme hatası, yalnız tam koşuda); fark 0.

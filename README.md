@@ -1,65 +1,200 @@
 # PantaRhei
 
-How will an object age under the sun, depending on where you place it?
+**Where should a plastic object stand so that it ages the least under the sun?**
 
-PantaRhei is a proof-of-concept tool that compares the long-term solar
-exposure of 3D objects placed at real-world locations. Under the hood it
-computes surface-level sunlight over time with a physics-based engine,
-accounting for shading by surrounding buildings and trees.
+PantaRhei compares the long-term solar exposure of a 3D object placed at
+different real-world spots. It ray-traces sunlight against a 0.5 m
+elevation model of buildings and trees for every hour of a typical year
+and sums it per face. Then it adds diffuse sky light, UV, surface
+temperature and a relative degradation index.
 
-> **Status:** early development. Data loaders (PVGIS TMY, AHN) are done;
-> the core exposure engine is in progress. See [ROADMAP.md](ROADMAP.md).
+The pilot is a 2.0 × 1.0 × 1.5 m green polyethylene box at two candidate
+spots about 85 m apart in a park in Utrecht (Leidsche Rijn, NL): one open,
+one partly shaded by trees.
 
-## Example question
+![Two sites side by side on 21 June and 21 December](docs/figures/two_sites.gif)
 
-*Where in this neighbourhood should a plastic playground go so that its
-plastic parts last longer? What changes if I move it from spot A to
-spot B, and which faces wear out first?*
+*Two sites, two days (top: 21 June, bottom: 21 December), same local time
+in every frame. Blue shows shadow cast by the AHN surface model. The dot is
+the box's top face, gold when it is in the sun.*
 
-The answer is a **relative comparison**, e.g. "the slide receives X%
-less annual direct irradiance at B than at A", not an absolute lifetime
-prediction. Absolute damage estimates are only produced when sourced
-material coefficients exist.
+## The answer
 
-## Approach
+The answer is a **relative comparison**, not a lifetime prediction (see
+[Limitations](#limitations)).
 
-Two scales:
+![Headline result](docs/figures/headline.png)
 
-1. **Site scale:** candidate locations in the pilot area are picked by
-   a horizon-angle scan of a digital surface model (buildings and
-   trees). A sun/shade map from
-   [SOLWEIG](https://github.com/UMEP-dev/solweig) is used to cross-check
-   our results.
-2. **Object scale:** per-face exposure of a simple 3D object: sun
-   position → surface normal → direct normal irradiance × cos θ →
-   shadow test (ray casting) → hourly → annual accumulation (kWh/m²).
-   The two candidate locations share the same sun position, so the
-   difference between them comes from shading; the difference between
-   faces comes from the angle of incidence.
+| Whole box, per year | Open site | Partly shaded site | Shaded site gets |
+|---|---:|---:|---:|
+| Direct (beam) irradiance | 2995 kWh | 2470 kWh | **17.5% less** |
+| Total irradiance (direct + diffuse sky + ground) | 7183 kWh | 6374 kWh | **11.3% less** |
+| UV-A dose | 339.5 kWh | 299.6 kWh | **11.8% less** |
+| Relative degradation index (UV^p × Arrhenius, Ea = 55 kJ/mol, p = 1) | | | **13.8% less** |
 
-Climate input: an hourly Typical Meteorological Year from PVGIS.
+The direct-only gap (17.5%) overstates the real difference: more than half
+of the light here is diffuse (54.7% of annual horizontal irradiance), and
+diffuse light reaches shaded surfaces too. That is why the gap shrinks to
+about 11–14% once the sky, UV and temperature are included.
 
-## Roadmap
+### Per face
 
-| Stage | Scope |
+![Per-face comparison](docs/figures/faces.png)
+
+The faces do not age evenly. The **west face** loses most at the shaded site
+(−54% direct), because trees block the afternoon sun. The **east and north
+faces get slightly more** total light and UV at the shaded site. Their sky
+view is larger there (east 0.36 vs 0.31, north 0.35 vs 0.27), so they
+collect more diffuse light. A direct-only model would miss this.
+
+### Where in the park?
+
+The two candidate spots sit at the 39th (shaded) and 67th (open) percentile
+of the map. A full
+placement search over a 100 × 150 m area (2 m grid, then a local refinement
+and box orientation) finds spots that get up to **92% less** direct
+irradiance than the worst spot (259 vs 3220 kWh/yr). Most of them are right
+next to dense trees, which brings other trade-offs.
+
+![Placement map](docs/figures/placement_map.png)
+
+The same area as annual *potential sunshine hours* on the ground (sun above
+the horizon and not blocked; clouds ignored), from a shadow map for every
+daylight hour of the year (4,461 maps, ~10 min). The open site's spot gets
+3,527 h, the shaded one 2,755 h.
+
+A cheaper run that samples only every 7th day works for the geometric hours
+(95% of pixels within 47 h, about 2%). It does **not** work for the
+weather-weighted direct dose: depending on which 7th days are picked, the
+map mean swings between 344 and 416 kWh/m², because the sample catches a
+different mix of clear and cloudy days. The right panels show both errors.
+The demo still uses the 7-day run as a quick check.
+
+![Sunshine hours map](docs/figures/sunshine_map.png)
+
+## Run the demo
+
+Requires Python ≥ 3.11 and internet access to PVGIS
+(`re.jrc.ec.europa.eu`) and PDOK (`service.pdok.nl`).
+
+```bash
+pip install -e ".[dev,viz]"
+python -m pantarhei.demo          # ~10 min, single core
+```
+
+The demo:
+
+1. downloads the raw data (PVGIS typical meteorological year, AHN 0.5 m
+   DSM/DTM windows) to `data/raw/`;
+2. recomputes the per-face annual dose (M5), climate and degradation (M8)
+   and a quick every-7th-day sunshine map (M9);
+3. compares every number with the committed evidence in
+   [`decisions/evidence/`](decisions/evidence/) and prints `PASS`/`FAIL`;
+4. draws the figures into `outputs/demo/figures/`.
+
+The run passes when every value matches to within 0.1% or one unit of its
+last printed digit. Input files are checked by their SHA-256 hashes, so if
+PVGIS or PDOK change their data, the demo says so instead of silently
+producing different numbers. `python -m pantarhei.demo --full` adds the
+placement map (another ~11 min on 4 cores). Every figure in this README is
+rebuilt with `python -m pantarhei.figures`.
+
+Last checked with Python 3.13, numpy 2.5, pandas 3.0, pyproj 3.8,
+rasterio 1.5. Dependencies are not pinned; the demo prints the versions it
+ran with.
+
+## How it works
+
+```
+PVGIS TMY (hourly DNI, DHI, GHI, T, wind, RH)       AHN 0.5 m DSM / DTM
+        │                                                   │
+  sun position (NOAA, apparent elevation)          shadow kernels:
+        │                                            • point ray, exact pixel
+        │                                              traversal (Amanatides–Woo)
+        │                                            • map shadow (Ratti–Richens)
+        └───────────────┬───────────────────────────────────┘
+                        ▼
+   per-face sample grid (0.25 m) → sunlit fraction per hour
+                        ▼
+   beam = DNI·cosθ·sunlit   sky = Hay–Davies with face sky-view factor
+   ground reflection        UV-A share (beam/diffuse split)
+                        ▼
+   surface energy balance → temperature, time of wetness
+                        ▼
+   annual dose per face (kWh/m²), relative degradation index
+```
+
+| Module | What it does |
 |---|---|
-| MVP | One object, two candidate locations (open + shaded), direct irradiance, annual accumulation, absorbed energy for one sourced material |
-| 2 | Diffuse irradiance, UV dose, surface temperature, thermal cycle count |
-| 3 | Damage/ageing model for one material, sourced coefficients only |
-| 4 | Future climate scenarios (CMIP6/SSP), results reported as ranges |
+| `solar.py` | Sun position (NOAA/Meeus), UTC, apparent elevation with refraction |
+| `shadow.py` | Point-ray shadow (exact DDA traversal) and Ratti–Richens shadow map |
+| `dose.py` | Per-face annual dose on a 0.25 m grid |
+| `placement.py` | Rotated box anywhere on the map, footprint masking, validity check |
+| `sky.py`, `diffuse.py`, `uv.py` | Sky-view factor, Hay–Davies diffuse, ground reflection, UV-A |
+| `surface_temp.py`, `degradation.py` | Surface temperature, dew point, relative degradation index |
+| `sunshine.py` | Annual sunshine-hours map |
+| `demo.py`, `figures.py` | One-command reproduction and the figures above |
 
-## Known limitations
+Each critical choice (algorithm, numerical scheme, data source, validation
+approach) is recorded with its alternatives in
+[`decisions/README.md`](decisions/README.md) (in Turkish). The milestones are
+in [`ROADMAP.md`](ROADMAP.md).
 
-- The MVP models **direct irradiance only**. Shaded surfaces still
-  receive diffuse light (and a large share of UV is diffuse), so MVP
-  open-vs-shaded comparisons overstate the difference. Results are not
-  labelled "total irradiance" until diffuse and reflected components are
-  added.
-- One pilot area with good elevation data; not a general-purpose tool.
-- No lifetime or damage predictions without sourced material data.
+## Validation
 
-Key design decisions are recorded in
-[decisions/](decisions/README.md).
+Every result is checked against an analytic case or an independent
+reference:
+
+| What | Reference | Result |
+|---|---|---|
+| Sun position | NREL SPA (pvlib) | max 0.008° elevation, 0.013° azimuth; shadow edge shift ≤ 0.33 m at h ≥ 5° |
+| Point-ray vs map shadow kernels | each other, real DSM, two solstices | 0 mismatches |
+| Shadow length and direction | analytic tower (H / tan h) | within 1 m |
+| Fixed ray step → exact traversal | convergence study | monotone: box gap 15.2 → 16.1 → 17.0 → 17.4 → **17.5%** |
+| Annual ground direct irradiance | SOLWEIG (UMEP) | within ±2% with matched sampling; the remaining gap is a DSM-model difference, reported |
+| Diffuse model | Perez | Perez minus Hay–Davies, unshaded faces: −3% to +9% (sensitivity, not a pass/fail) |
+| Sunshine map day sampling | every day of the year | every 7th day: hours p95 error 47 h (~2%), direct dose p95 16% → map uses every day |
+| Whole pipeline | committed evidence | `python -m pantarhei.demo` → PASS |
+
+Results and test logs per milestone:
+[`decisions/test_sonuclari.md`](decisions/test_sonuclari.md).
+
+## Limitations
+
+- **Exposure, not lifetime.** The output is relative exposure. The
+  degradation index ranks spots (UV^p × Arrhenius, with literature ranges
+  for p and Ea); it is not a lifetime or damage prediction. No sourced
+  dose–damage coefficients exist for this material.
+- **Direct-only numbers overstate the gap.** The M5 headline (17.5%) uses
+  direct light only. Including diffuse light, the gap is 11–14%.
+- **A typical year smooths extremes.** PVGIS TMY is one synthetic typical
+  year. Long-term dose is N × that year; year-to-year variation and climate
+  trends are not included.
+- **Leaf-off elevation data.** AHN was flown in winter with bare trees,
+  so tree shadows in summer are probably underestimated and the shaded site
+  is likely sunnier in the model than in reality.
+- **"Pixel = full column" model.** Each 0.5 m DSM pixel is treated as a
+  solid column. This is coarse for receivers close to the ground, where a
+  10–25 cm bump in the neighbouring pixel can cast a shadow. SOLWEIG samples
+  pixel centres instead; the difference (+1.8% to +4.5% on ground pixels) is
+  reported, not hidden.
+- **One region, one object.** One park, one box, one material (green PE,
+  absorptance ≈ 0.80 from a single patent sample). It is not a general tool.
+- **The placement map is not restricted to the park.** Some "best" spots are
+  next to dense trees or outside the playground area.
+- **Sunshine hours are geometric.** Clouds are ignored. The map shows when
+  the sun *could* reach the ground; the direct dose (kWh/m²) uses the TMY's
+  real cloudiness.
+
+## Repository layout
+
+```
+src/pantarhei/      engine, reproduce_* scripts (one per milestone), demo, figures
+configs/            placement input (box, map area, search)
+decisions/          decision log, evidence JSON, test log
+docs/figures/       README figures (python -m pantarhei.figures)
+tests/              offline pytest suite
+```
 
 ## License
 

@@ -190,3 +190,26 @@ def test_core_does_not_import_viz():
         "sys.exit(int('matplotlib' in sys.modules or 'pantarhei.viz' in sys.modules))"
     )
     assert subprocess.run([sys.executable, "-c", code]).returncode == 0
+
+
+@pytest.mark.parametrize("h, az", [(4.0, 135.0), (25.0, 200.0), (60.0, 290.0), (12.0, 0.0)])
+def test_region_map_equals_full_map_crop(h, az):
+    """M9: `region` yalnız alt bölgeyi hesaplar; sonuç tam haritanın kesitiyle birebir aynı.
+
+    Bölge pencere kenarına değiyor (kenar kuralı, K-014) ve NaN bloğunu kapsıyor.
+    """
+    dsm = random_city()
+    region = (slice(0, 120), slice(150, 300))
+    full = shadow_map(dsm, h, az)
+    part = shadow_map(dsm, h, az, region=region)
+    np.testing.assert_array_equal(part.shadow, full.shadow[region])
+    np.testing.assert_array_equal(part.valid, full.valid[region])
+    assert part.n_shifts == full.n_shifts
+
+
+def test_region_must_be_contiguous_and_nonempty():
+    dsm = random_city(size=50)
+    with pytest.raises(ValueError):
+        shadow_map(dsm, 30.0, 180.0, region=(slice(0, 10, 2), slice(0, 10)))
+    with pytest.raises(ValueError):
+        shadow_map(dsm, 30.0, 180.0, region=(slice(5, 5), slice(0, 10)))

@@ -142,15 +142,26 @@ def point_sunlit_step(
     return PointShadow(sunlit=sunlit, missing_samples=missing, max_ray_length_m=longest)
 
 
-def _shifted(values: np.ndarray, d_row: int, d_col: int) -> np.ndarray:
-    """out[r, c] = values[r + d_row, c + d_col]; pencere dışı NaN."""
+def _shifted_region(
+    values: np.ndarray, rs: slice, cs: slice, d_row: int, d_col: int
+) -> tuple[np.ndarray, tuple[slice, slice]]:
+    """Bölge [rs, cs] için out[i, j] = values[rs.start + i + d_row, cs.start + j + d_col].
+
+    Pencere dışına düşen örnek NaN olur. İkinci dönüş değeri, çıktının
+    pencere içinde kalan (yani gerçekten örneklenen) kısmının dilimidir.
+    """
     rows, cols = values.shape
-    out = np.full_like(values, np.nan)
-    r0, r1 = max(0, -d_row), min(rows, rows - d_row)
-    c0, c1 = max(0, -d_col), min(cols, cols - d_col)
-    if r0 < r1 and c0 < c1:
-        out[r0:r1, c0:c1] = values[r0 + d_row : r1 + d_row, c0 + d_col : c1 + d_col]
-    return out
+    h, w = rs.stop - rs.start, cs.stop - cs.start
+    out = np.full((h, w), np.nan, dtype=values.dtype)
+    i0, i1 = max(0, -(rs.start + d_row)), min(h, rows - (rs.start + d_row))
+    j0, j1 = max(0, -(cs.start + d_col)), min(w, cols - (cs.start + d_col))
+    if i0 < i1 and j0 < j1:
+        out[i0:i1, j0:j1] = values[
+            rs.start + d_row + i0 : rs.start + d_row + i1, cs.start + d_col + j0 : cs.start + d_col + j1
+        ]
+    else:
+        i0 = i1 = j0 = j1 = 0
+    return out, (slice(i0, i1), slice(j0, j1))
 
 
 def shadow_map(
@@ -158,18 +169,33 @@ def shadow_map(
     elevation_deg: float,
     azimuth_deg: float,
     step_m: float | None = None,
+    region: tuple[slice, slice] | None = None,
 ) -> ShadowMap:
-    """Tek Güneş konumu için bütün DSM'in gölge maskesi (Ratti–Richens).
+    """Tek Güneş konumu için DSM'in gölge maskesi (Ratti–Richens).
 
     k. adımda uzaklık d = k·step; piksel kaydırması en yakın tamsayıya
     yuvarlanır (bu, `point_sunlit_step`'in piksel merkezinden en yakın piksel
     örneklemesiyle aynı kuraldır). Pencere dışına kayan örnek NaN olur ve
     engel sayılmaz (K-014: kenar açık gökyüzü). Karmaşıklık
     O(satır·sütun·adım), adım ≈ (max − min DSM) / (tan h · step).
+
+    `region` = (satır dilimi, sütun dilimi) verilirse yalnızca o alt bölgenin
+    alıcıları hesaplanır (dönen diziler bölge boyutundadır); engeller yine
+    bütün pencereden örneklenir. Sonuç, tam haritanın aynı bölgesiyle
+    birebir aynıdır, maliyet bölge alanıyla orantılıdır (M9 güneşlenme
+    haritası). Dilimler adımsız ve pencere içinde olmalı.
     """
     values = dsm.values
-    valid = ~np.isnan(values)
-    shadow = np.zeros(values.shape, dtype=bool)
+    rows, cols = values.shape
+    if region is None:
+        rs, cs = slice(0, rows), slice(0, cols)
+    else:
+        rs, cs = (slice(*sl.indices(n)[:2]) for sl, n in zip(region, (rows, cols)))
+        if any(sl.step not in (None, 1) for sl in region) or rs.start >= rs.stop or cs.start >= cs.stop:
+            raise ValueError("region: adımsız, boş olmayan dilimler olmalı")
+    target = values[rs, cs]
+    valid = ~np.isnan(target)
+    shadow = np.zeros(target.shape, dtype=bool)
     if elevation_deg <= 0:
         return ShadowMap(shadow=valid.copy(), valid=valid, missing_samples=0, n_shifts=0)
 
@@ -183,7 +209,6 @@ def shadow_map(
     length = min(relief / tan_h, max_len)
     n = int(np.floor(length / step))
 
-    rows, cols = values.shape
     missing = 0
     for k in range(1, n + 1):
         d = k * step
@@ -191,14 +216,11 @@ def shadow_map(
         d_row = int(np.floor(0.5 + sign_y * d * np.cos(a) / px_y))
         if (d_row, d_col) == (0, 0):
             continue  # alıcının kendi pikseli: kendini gölgeleyemez
-        shifted = _shifted(values, d_row, d_col)
+        shifted, (ii, jj) = _shifted_region(values, rs, cs, d_row, d_col)
         # Yalnızca pencere içindeki NaN'ı say (pencere dışı da NaN ama veri eksiği değil).
-        r0, r1 = max(0, -d_row), min(rows, rows - d_row)
-        c0, c1 = max(0, -d_col), min(cols, cols - d_col)
-        if r0 < r1 and c0 < c1:
-            missing += int((np.isnan(shifted[r0:r1, c0:c1]) & valid[r0:r1, c0:c1]).sum())
+        missing += int((np.isnan(shifted[ii, jj]) & valid[ii, jj]).sum())
         with np.errstate(invalid="ignore"):
-            shadow |= (shifted - d * tan_h) > values
+            shadow |= (shifted - d * tan_h) > target
     shadow &= valid
     return ShadowMap(shadow=shadow, valid=valid, missing_samples=missing, n_shifts=n)
 
