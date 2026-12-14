@@ -42,6 +42,8 @@ from pantarhei.solar import solar_position  # noqa: E402
 OUT = Path("outputs")
 RAW = Path("data/raw")
 HALF_SIZE_M = 300.0
+# Figür etiketleri İngilizce (config.SITES adları Türkçe kalır; kod/CLI çıktısı için).
+SITE_LABEL = {"golgeli": "Partly shaded", "acik": "Open"}
 SHADOW_CMAP = ListedColormap([(0, 0, 0, 0), (0.05, 0.1, 0.35, 0.55)])
 
 
@@ -75,7 +77,7 @@ def _sun_arrow(ax, az_deg: float) -> None:
         "", xy=(0.88 + 0.08 * np.sin(a), 0.88 + 0.08 * np.cos(a)), xytext=(0.88, 0.88),
         xycoords="axes fraction", arrowprops=dict(arrowstyle="->", color="orange", lw=2),
     )
-    ax.text(0.88, 0.76, "Güneş", color="orange", ha="center", transform=ax.transAxes, fontsize=8)
+    ax.text(0.88, 0.76, "Sun", color="orange", ha="center", transform=ax.transAxes, fontsize=8)
 
 
 def synthetic(out: Path, fps: int = 4) -> Path:
@@ -110,10 +112,10 @@ def synthetic(out: Path, fps: int = 4) -> Path:
         for cx, cy in corners:
             ax.plot([cx, cx + dx], [cy, cy + dy], color="red", lw=0.8)
         ax.plot(*(corners + [dx, dy]).T.tolist() + [], "r.", ms=4)
-        ax.set_title(f"Sentetik kule (H = 20 m) — {t:%H:%M} UTC, h = {h:.1f}°, az = {az:.0f}°\n"
-                     "mavi: harita gölgesi, kırmızı: analitik H / tan h", fontsize=9)
-        ax.set_xlabel("x (m, doğu →)")
-        ax.set_ylabel("y (m, kuzey ↑)")
+        ax.set_title(f"Synthetic tower (H = 20 m) — {t:%H:%M} UTC, h = {h:.1f}°, az = {az:.0f}°\n"
+                     "blue: map shadow, red: analytic H / tan h", fontsize=9)
+        ax.set_xlabel("x (m, east →)")
+        ax.set_ylabel("y (m, north ↑)")
         _sun_arrow(ax, az)
 
     anim = animation.FuncAnimation(fig, draw, frames=len(frames))
@@ -153,12 +155,12 @@ def day(date: str, site_key: str, out: Path, minutes: int = 15, view_half_m: flo
         for key, (x, y, z) in markers.items():
             lit = point_sunlit(dsm, x, y, z, h, az).sunlit[0]
             ax.plot(x, y, "o", ms=9, mfc="gold" if lit else "navy", mec="white")
-            ax.annotate(SITES[key].name, (x, y), xytext=(6, 6), textcoords="offset points", color="white", fontsize=8)
+            ax.annotate(SITE_LABEL[key], (x, y), xytext=(6, 6), textcoords="offset points", color="white", fontsize=8)
         local = t.tz_convert("Europe/Amsterdam")
-        ax.set_title(f"{SITES[site_key].name} çevresi — {local:%Y-%m-%d %H:%M} yerel, h = {h:.1f}°, az = {az:.0f}°\n"
-                     "mavi: harita gölgesi; nokta: kutu üst yüzü (sarı güneşte, lacivert gölgede)", fontsize=9)
-        ax.set_xlabel("RD x (m, doğu →)")
-        ax.set_ylabel("RD y (m, kuzey ↑)")
+        ax.set_title(f"Around the {SITE_LABEL[site_key].lower()} site — {local:%Y-%m-%d %H:%M} local, h = {h:.1f}°, az = {az:.0f}°\n"
+                     "blue: map shadow; dot: box top face (yellow sunlit, navy shaded)", fontsize=9)
+        ax.set_xlabel("RD x (m, east →)")
+        ax.set_ylabel("RD y (m, north ↑)")
         ax.ticklabel_format(useOffset=False, style="plain")
         _sun_arrow(ax, az)
 
@@ -184,7 +186,7 @@ def polar(out: Path, days: tuple[str, ...] = ("2025-03-20", "2025-06-21", "2025-
         prof = horizon_profile(dsm, x, y, float(dtm.values[r, c]) + 1.5)
         th = np.radians(np.append(prof.azimuth_deg, 360.0))
         hz = np.append(prof.horizon_deg, prof.horizon_deg[0])
-        ax.fill_between(th, 90.0 - np.clip(hz, 0, None), 90.0, color="dimgray", alpha=0.6, label="ufuk (DSM)")
+        ax.fill_between(th, 90.0 - np.clip(hz, 0, None), 90.0, color="dimgray", alpha=0.6, label="horizon (DSM)")
         for d in days:
             times = pd.date_range(f"{d} 00:00", periods=24 * 12, freq="5min", tz="UTC")
             sun = solar_position(times, site.lat, site.lon)
@@ -195,7 +197,7 @@ def polar(out: Path, days: tuple[str, ...] = ("2025-03-20", "2025-06-21", "2025-
         ax.set_rlim(0, 90)
         ax.set_rticks([30, 60])
         ax.set_yticklabels(["60°", "30°"])  # yarıçap = 90° − yükseklik
-        ax.set_title(site.name, pad=18)
+        ax.set_title(SITE_LABEL[key], pad=18)
     np.atleast_1d(axes)[-1].legend(loc="lower right", bbox_to_anchor=(1.35, -0.1), fontsize=8)
     out.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out, dpi=120, bbox_inches="tight")
@@ -232,19 +234,19 @@ def placement(out: Path, map_npz: Path = OUT / "m7" / "placement_map.npz",
     fig, (ax, axh) = plt.subplots(1, 2, figsize=(12, 7), gridspec_kw={"width_ratios": [1.1, 1]})
     ax.imshow(hs, cmap="gray", extent=ext, origin="upper")
     im = ax.imshow(np.ma.masked_invalid(total), cmap="magma", extent=ext, origin="upper", alpha=0.8)
-    fig.colorbar(im, ax=ax, shrink=0.7, label="kutu toplamı, kWh/yıl (yaw 0, tarama)")
+    fig.colorbar(im, ax=ax, shrink=0.7, label="box total, kWh/yr (yaw 0, screening)")
     for key, site in SITES.items():
         x, y = site.rd()
         ax.plot(x, y, "o", mfc="none", mec="cyan", ms=12, mew=2)
-        ax.text(x + 3, y + 3, site.name, color="cyan", fontsize=9)
+        ax.text(x + 3, y + 3, SITE_LABEL[key], color="cyan", fontsize=9)
     for label, color in (("best", "lime"), ("worst", "red")):
         ch = ev["search"][label][0]["chosen"]
         _box_outline(ax, ch["x"], ch["y"], ch["yaw_deg"], box_l * 3, box_w * 3, color=color, lw=2)
         right = ch["x"] > (ext[0] + ext[1]) / 2  # metni haritanın içine doğru yaz
         ax.text(ch["x"] + (-4 if right else 4), ch["y"] - 6,
-                f"{'en az' if label == 'best' else 'en çok'}: {ch['total_kwh']:.0f}",
+                f"{'lowest' if label == 'best' else 'highest'}: {ch['total_kwh']:.0f}",
                 color=color, fontsize=9, ha="right" if right else "left")
-    ax.set_title("Yıllık doğrudan ışınım, kutu toplamı\n(geçersiz: ağaç/bina/su altı; kutu çerçevesi 3× büyütülmüş)")
+    ax.set_title("Annual direct irradiation, box total\n(invalid: under trees/buildings/water; box outline drawn 3× enlarged)")
     ax.set_xlabel("RD x (m)")
     ax.set_ylabel("RD y (m)")
 
@@ -254,10 +256,10 @@ def placement(out: Path, map_npz: Path = OUT / "m7" / "placement_map.npz",
         pb = ev["placements"].get(key)
         if pb and pb["screen"]["valid"]:
             v = pb["screen"]["total_kwh"]
-            axh.axvline(v, color=color, lw=2, label=f"{SITES[key].name}: {v:.0f} (yüzdelik {pb['map_percentile_screen']:.0f})")
-    axh.set_xlabel("kutu toplamı, kWh/yıl")
-    axh.set_ylabel("harita noktası sayısı")
-    axh.set_title("Haritadaki dağılım ve iki aday konum")
+            axh.axvline(v, color=color, lw=2, label=f"{SITE_LABEL[key]}: {v:.0f} (percentile {pb['map_percentile_screen']:.0f})")
+    axh.set_xlabel("box total, kWh/yr")
+    axh.set_ylabel("number of map points")
+    axh.set_title("Distribution over the map and the two candidate sites")
     axh.legend(fontsize=8)
     fig.tight_layout()
     out.parent.mkdir(parents=True, exist_ok=True)
