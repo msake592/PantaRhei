@@ -103,6 +103,13 @@ Last checked with Python 3.13, numpy 2.5, pandas 3.0, pyproj 3.8,
 rasterio 1.5. Dependencies are not pinned; the demo prints the versions it
 ran with.
 
+**macOS + iCloud:** If `python -m pantarhei.demo` says
+`No module named 'pantarhei'` after `pip install -e`, the repo is
+probably in an iCloud-synced folder (e.g. `~/Documents`). Python 3.13
+skips hidden `.pth` files, and iCloud can hide them. Either create the
+virtual environment outside iCloud (`python -m venv ~/.venvs/pantarhei`)
+or run with `PYTHONPATH=src`.
+
 ## How it works
 
 ```
