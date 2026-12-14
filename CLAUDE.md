@@ -106,7 +106,7 @@ reports/, research_notes/   Malzeme araştırması (kaynaklar, α değeri)
 data/                Ham veri; git dışı (gitignored)
 ```
 
-M8 sürüyor (iklim ve bozunma, K-024, `decisions/m8_decisions.md`); kod ve kanıt hazır, iki kullanıcı kararı bekliyor (ROADMAP). Sonraki aşama için `ROADMAP.md`'ye bak, başlamadan kullanıcıya sor.
+M8 bitti (iklim ve bozunma, K-024, `decisions/m8_decisions.md`, `reproduce_climate`). Sıradaki aşama (M9) için `ROADMAP.md`'ye bak, başlamadan kullanıcıya sor.
 
 ## Kurulum, test, çalıştırma
 

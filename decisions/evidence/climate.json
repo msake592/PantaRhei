@@ -1052,6 +1052,51 @@
         "tow_surface_hours_diff": -64.0,
         "uva_kwh": 11.53
       }
+    },
+    "uv_global_fraction_3A": {
+      "acik": {
+        "area_m2": 11.0,
+        "beam_kwh": 2994.8,
+        "index[Ea=30.2,p=0.7]": 219949.0,
+        "index[Ea=30.2,p=1]": 530202.9,
+        "index[Ea=55,p=0.7]": 311760.7,
+        "index[Ea=55,p=1]": 812056.4,
+        "index[Ea=85.6,p=0.7]": 608833.7,
+        "index[Ea=85.6,p=1]": 1694178.0,
+        "sky_kwh": 6080.8,
+        "temp_max_c": 71.4,
+        "total_kwh": 7182.9,
+        "tow_surface_hours": 1290.2,
+        "uva_kwh": 399.6
+      },
+      "golgeli": {
+        "area_m2": 11.0,
+        "beam_kwh": 2469.9,
+        "index[Ea=30.2,p=0.7]": 197374.2,
+        "index[Ea=30.2,p=1]": 468529.0,
+        "index[Ea=55,p=0.7]": 274914.5,
+        "index[Ea=55,p=1]": 710472.1,
+        "index[Ea=85.6,p=0.7]": 529309.2,
+        "index[Ea=85.6,p=1]": 1470972.6,
+        "sky_kwh": 5271.4,
+        "temp_max_c": 71.5,
+        "total_kwh": 6373.5,
+        "tow_surface_hours": 1225.7,
+        "uva_kwh": 359.6
+      },
+      "golgeli_vs_acik": {
+        "beam_kwh": 17.53,
+        "index[Ea=30.2,p=0.7]": 10.26,
+        "index[Ea=30.2,p=1]": 11.63,
+        "index[Ea=55,p=0.7]": 11.82,
+        "index[Ea=55,p=1]": 12.51,
+        "index[Ea=85.6,p=0.7]": 13.06,
+        "index[Ea=85.6,p=1]": 13.17,
+        "sky_kwh": 13.31,
+        "total_kwh": 11.27,
+        "tow_surface_hours_diff": -64.0,
+        "uva_kwh": 10.01
+      }
     }
   },
   "solweig_svf_ground": {

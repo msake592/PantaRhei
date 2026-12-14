@@ -229,3 +229,22 @@ def test_index_ratio_independent_of_t_ref():
 def test_tow_counts():
     assert int(surface_tow_hours(np.array([1.0, 5.0, 2.0]), np.array([2.0, 2.0, 2.0]))) == 2
     assert iso9223_tow_hours([85, 90, 70, 95], [5, -1, 10, 3]) == 2
+
+
+def test_global_fraction_uv_mode_is_proportional_to_shortwave():
+    """3A: yüze UV = f_UV × kısa dalga; konumdan bağımsız f ile UV oranı ışınım oranına eşit."""
+    from pantarhei.exposure import PointGeometry, Weather, point_fields
+
+    times, sun, h, ext, ghi, dni, dhi = synthetic_hours(300, seed=9)
+    n = len(h)
+    w = Weather(dni, dhi, ghi, np.full(n, 15.0), np.full(n, 3.0), np.full(n, 80.0), np.full(n, 320.0),
+                h, np.asarray(sun.azimuth_deg), ext)
+    up = np.array([0.0, 0.0, 1.0])
+    cos_t = cos_incidence(up, h, np.asarray(sun.azimuth_deg))
+    beam = np.where(h > 0, dni * np.maximum(cos_t, 0), 0.0)
+    g = PointGeometry("ust", (0.0, 0.0, 1.0), 2.0, np.zeros((1, 3)), np.array([0.8]), np.ones((1, n)), beam, cos_t, 0, 0)
+    uv = w.uv()
+    f = point_fields(g, w, uv, uv_mode="global_fraction")
+    assert np.allclose(f.uv, np.nan_to_num(uv.fraction)[None, :] * f.shortwave)
+    with pytest.raises(ValueError):
+        point_fields(g, w, uv, uv_mode="bogus")

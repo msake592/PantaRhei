@@ -218,8 +218,8 @@ haritasıdır. Sonuç doğrudan ışınımdır (K-004).
 
 ## M8 – İklim ve bozunma (K-024, 2026-12-14)
 
-`pytest` (çevrimdışı, Python 3.13, `[solweig]` kurulu): **139 geçti**, 2 ağ
-testi seçilmedi. Yeni: `test_sky.py` (10), `test_climate.py` (23). Kanıt:
+`pytest` (çevrimdışı, Python 3.13, `[solweig]` kurulu): **140 geçti**, 2 ağ
+testi seçilmedi. Yeni: `test_sky.py` (10), `test_climate.py` (24). Kanıt:
 `python -m pantarhei.reproduce_climate` → `decisions/evidence/climate.json`
 (~75 s; SOLWEIG SVF dahil ~4 dk).
 
@@ -291,8 +291,17 @@ açık konum yüzey ıslaklık saati):
 | ε 0,85 / 0,97 | 13,82 / 13,71 | 73,9 / 69,7 | 1215 / 1342 |
 | Toplu model (5 mm) | 14,07 | 70,4 | 1237 |
 | UV açık gün difüz payı 0,40 / 0,50 | 13,86 / 13,66 | – | – |
+| UV 3A: global pay × yüz ışınımı, ayrım yok | 12,51 | – | – |
 
-Göreceli indeks farkı bütün varyantlarda %13,6–14,1; mutlak sıcaklık ve
+3A satırı (2026-12-14, kullanıcı isteği): ayrım kalkınca gölgeli konumun UV-A
+açığı %11,75 → %10,01, indeks farkı %13,76 → %12,51 (Ea × p bandı 10,3–13,2).
+Beklenenin tersine ayrım farkı büyütüyor. Sebep yerden yansıma: 3A'da UV
+yansıması geniş bant albedosuyla (0,23) hesaplanır ve iki konumda aynı olan
+bu terim farkı seyreltir; ayrımlı modelde UV albedosu 0,015. Gökten gelen
+kısımda ayrımın etkisi ters yönde (difüzce zengin UV farkı küçültür), ama
+yansıma etkisi daha büyük.
+
+Göreceli indeks farkı 3A dışındaki bütün varyantlarda %13,6–14,1; mutlak sıcaklık ve
 ıslaklık süresi parametreye çok duyarlı (en çok sıcaklık 66–79 °C,
 ıslaklık ±%25). Sonuç olarak yalnızca göreceli değerler raporlanabilir.
 
@@ -305,9 +314,12 @@ SOLWEIG SVF (zemin pikselleri, 10 m, 153 yama; Rust 0.1.0b106): bizimki
 ortalama −0,0167 (−%1,9) açık, −0,0246 (−%3,0) gölgeli; medyan |fark|
 0,009 / 0,012; %95'lik 0,080 / 0,107; piksellerin %75 / %83'ünde bizimki
 düşük. Alıcı +5 cm: −%1,2 / −%2,1. Konumlar arası SVF farkı bizde %6,35,
-SOLWEIG'de %5,33. Fark K-022'deki sütun modeli etkisiyle aynı yönde (yere
-yakın alıcının dibindeki komşu piksel alçak gökyüzünü kapatır). Ölçüt
-kararı kullanıcıda.
+SOLWEIG'de %5,33 (modelimiz konum farkını biraz büyütüyor olabilir). Fark
+K-022'deki sütun modeli etkisiyle aynı yönde (yere yakın alıcının dibindeki
+komşu piksel alçak gökyüzünü kapatır). Kullanıcı kararı (2026-12-14):
+ölçüt yok, yalnız rapor; ölçüt sonuçlar görüldükten sonra konmadı.
+Karşılaştırma zemin pikselinde yatay SVF'dir, kutu yüzü SVF'sini
+doğrulamaz; yüz SVF'sinin doğrulaması analitik testlerdir.
 
 Eksik veri: DSM NaN örnekleri sayıldı (açık konum gök ışınlarında 574 689,
 güneş ışınlarında 1 833 076; pencerenin %6,7'si veri yok, su vb.), engel

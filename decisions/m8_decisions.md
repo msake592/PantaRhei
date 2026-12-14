@@ -118,8 +118,9 @@ aleyhine.
 
 **B. SOLWEIG SVF'siyle zemin pikseli karşılaştırması** (M6 kurulumu).
 SOLWEIG SVF'yi gölge dökümüyle, farklı ayrıklaştırmayla hesaplar;
-birkaç %'lik fark beklenir. Kabul ölçütü kodlamadan önce kullanıcıya
-sorulur.
+birkaç %'lik fark beklenir. Plan, kabul ölçütünü kodlamadan önce
+sormaktı; ölçüt sonuçlar çıktıktan sonra soruldu ve kullanıcı ölçütsüz
+raporlamayı seçti (aşağıda "Sonradan verilen kararlar").
 
 Doğrulanamayan: yüzey sıcaklığının mutlak değeri (ölçüm yok); yalnız
 makullük kontrolü (koyu plastik NL yazında öğlen ~50–60 °C) ve
@@ -133,12 +134,23 @@ duyarlılık bandı.
 yerleşimi de eklenir (kutu başına birkaç saniye; küçük, geri alınabilir
 seçim).
 
+## Sonradan verilen kararlar (2026-12-14)
+
+- **UV ayrımı:** iki kaynaklı model (Laguarda & Abal 2019 global UV-A +
+  Román ve ark. 2013 açık gün difüz payı) onaylandı. Ayrımın kendi
+  etkisini göstermek için 3A (yüze UV = f_UV × yüz kısa dalga ışınımı,
+  ayrım yok) duyarlılık tablosuna ayrı satır olarak eklendi.
+- **SOLWEIG SVF:** ölçüt yok, yalnız rapor. Ölçüt sonuçlar görüldükten
+  sonra konmadı. Karşılaştırma zemin pikselinde yatay SVF'dir; kutu yüzü
+  SVF'sini doğrulamaz (SOLWEIG yüz SVF'si vermez). Yüz SVF'sinin
+  doğrulaması analitik testlerdir (engelsiz 1 / 0,5, kanyon, yakınsama).
+
 ## Parametreler ve kaynakları
 
 | Parametre | Değer | Kaynak | Durum |
 |---|---|---|---|
 | Global UV-A / GHI | a0·kt^a1·m^a2, (0,054; −0,24; −0,20) | Laguarda & Abal 2019, ISES SWC, F21, LES (Uruguay), h > 7° | kullanıldı |
-| Açık gün UV-A difüz payı | 0,45 (bant 0,40 / 0,50) | Román ve ark. 2013, Tellus B 65, 19578 (Granada) | **kullanıcı onayı bekliyor** (iki kaynağın birleşimi) |
+| Açık gün UV-A difüz payı | 0,45 (bant 0,40 / 0,50) | Román ve ark. 2013, Tellus B 65, 19578 (Granada) | **kullanıcı onayladı** (2026-12-14): iki kaynaklı model + 3A duyarlılık satırı |
 | Çim UV albedosu | 0,015 | Turner & Parisi 2018 derlemesi (Diffey ve ark. 1995: %1,2–1,8) | kullanıldı |
 | Zemin albedosu | 0,23 | FAO-56 referans çim | kullanıldı |
 | PE uzun dalga ε | 0,92 (bant 0,85 / 0,97) | Engineering ToolBox "polyethylene, black plastic" (zayıf) | kullanıldı, bantla |
@@ -147,7 +159,7 @@ seçim).
 | Ea | 30,2 / 55 / 85,6 kJ/mol | Fairbrother ve ark. 2019 (HDPE, NIST) | kullanıldı |
 | p | 0,7 / 1 | aynı çalışma: 0,54–1,2 | kullanıldı |
 | Duvar (toplu model) | 5 mm, ρ 950, c 1900 | varsayım, yalnız duyarlılık | kullanıldı |
-| SOLWEIG SVF kabulü | – | – | **kullanıcı kararı bekliyor** (öneri: ölçütsüz rapor) |
+| SOLWEIG SVF kabulü | ölçüt yok, yalnız rapor | – | **kullanıcı seçti** (2026-12-14) |
 
 Küçük seçim (kayıtsız): yüzey sıcaklığı ve indeks yüz noktası başına
 hesaplanıp sonra ortalanır (Arrhenius dışbükey; önce ortalamak indeksi
