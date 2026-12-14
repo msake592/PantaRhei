@@ -182,14 +182,21 @@ def test_kernels_agree_on_random_city():
 
 def test_core_does_not_import_viz():
     """K-016: çekirdek viz'e (matplotlib) bağlı değildir."""
+    import os
     import subprocess
     import sys
+    from pathlib import Path
 
     code = (
         "import sys, pantarhei.shadow, pantarhei.irradiance, pantarhei.reproduce_shadow; "
         "sys.exit(int('matplotlib' in sys.modules or 'pantarhei.viz' in sys.modules))"
     )
-    assert subprocess.run([sys.executable, "-c", code]).returncode == 0
+    # Alt süreç editable kurulumun .pth dosyasına bağlı kalmasın (macOS + iCloud
+    # gizli .pth'yi atlayabilir): src yolu PYTHONPATH'in başına eklenir.
+    src = str(Path(__file__).resolve().parents[1] / "src")
+    env = dict(os.environ)
+    env["PYTHONPATH"] = os.pathsep.join(filter(None, [src, env.get("PYTHONPATH")]))
+    assert subprocess.run([sys.executable, "-c", code], env=env).returncode == 0
 
 
 @pytest.mark.parametrize("h, az", [(4.0, 135.0), (25.0, 200.0), (60.0, 290.0), (12.0, 0.0)])
