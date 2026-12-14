@@ -244,3 +244,78 @@ K-025. `python -m pantarhei.demo`, `python -m pantarhei.figures`,
 Aşama 2 (difüz, UV, yüzey sıcaklığı) M8'e alındı. Sonrası (bkz.
 `README.md`): kaynaklı malzeme parametreleriyle hasar modeli → iklim
 senaryoları.
+Sıra K-003'e uyar: önce hasar modeli (M10), sonra iklim senaryoları
+(M11). M10'un 0. adımı tutmazsa M11 göreceli indeksle öne alınabilir.
+Taşlar taslaktır; ⬜ "açık" işaretli seçimler kullanıcı karar verene
+kadar kesinleşmiş sayılmaz.
+
+## M10 – Kaynaklı hasar modeli (tek malzeme) ⬜
+
+Amaç: M8'in göreceli bozunma indeksini, kaynaklı bir doz–hasar
+ilişkisiyle bir hasar ölçütüne ulaşma süresine (yıl) çevirmek. Sonuç
+tek sayı değil, belirsizlik bandıyla verilir. K-001/K-002 bu taşta
+yeni bir karar satırıyla güncellenir.
+
+Kaynaklar (hakemli, aynı laboratuvar, aynı malzeme):
+- Fairbrother ve ark. 2019, Polym. Degrad. Stab. 165, 153–160 (NIST
+  SPHERE, HDPE; 30/40/50 °C × UV şiddeti; doz–hasar ilişkileri,
+  fototermal aktivasyon enerjileri; **Güney Florida dış ortam
+  maruziyeti**)
+- Hsueh ve ark. 2020, Polym. Degrad. Stab. 174 (aynı HDPE; kopma
+  uzamasında p = 0,54; karbonilde Ea ≈ 86 kJ/mol)
+- Gu ve ark. 2008, *Service Life Prediction for Polymeric Materials*,
+  Springer (laboratuvar–dış ortam bağlama yöntemi: toplam etkin doz,
+  toplanabilirlik, karşılıklılık)
+- Standartlar parametre değil yöntem verir: ISO 4892, ASTM G154/G155.
+  ASTM G151-19 §4.1.3 laboratuvar saatinden dış ortam yılına "hızlanma
+  faktörü" önermez; bu kısayol kullanılmaz.
+
+- [ ] 0. Tam metin kontrolü: gevrekleşme (ya da seçilen ölçüt) dozu ve
+      Florida dış ortam süresi sayı olarak var mı? Yoksa veri seti
+      yazarlardan istenir ya da derinlik A'ya düşer (aşağıda)
+- [ ] ⬜ açık: derinlik. A = göreceli kalır ("ömür tüketim hızı %X
+      daha yavaş"); **B = tek ölçütle kalibre (öneri)**: ömür = ölçüt
+      dozu / konumun yıllık etkin dozu; C = mekanistik (foto-oksidasyon
+      kinetiği, stabilizan tükenmesi, oksijen difüzyonu) kapsam dışı
+- [ ] ⬜ açık: hasar ölçütü (ör. kopma uzamasının %50'ye düşmesi,
+      karbonil indeksi eşiği); tam metinde hangisi sayısal veriliyorsa
+- [ ] Malzeme: yalnız HDPE. Parametreler kaynağıyla ayrı bir veri
+      dosyasında (yeni malzeme = veri girişi, kod değil). İkinci malzeme
+      yalnız aynı kalitede tutarlı bir veri setiyle
+- [ ] Hasar fonksiyonu yüzey elemanı başına (nokta UV ve sıcaklık zaman
+      serisi), sonra yüz ortalaması (Arrhenius doğrusal değil, M8 ile
+      aynı sıra). Kutu yüzüne bağlanmaz
+- [ ] Belirsizlik: Ea × p × ölçüt dozu bandı; konumlar arası oran ve
+      mutlak süre ayrı raporlanır
+- [ ] Doğrulama: aynı zincir Miami PVGIS TMY ile çalıştırılır, Florida
+      dış ortam süresiyle karşılaştırılır (bağımsız referans)
+- [ ] Sınırlar yazılır: laboratuvar 30–50 °C, Utrecht yüzeyleri çoğu
+      zaman daha soğuk (Arrhenius dış değerleme); SPHERE spektrumu ≠
+      güneş UV'si; kalın cidarda hasar yüzeyde (ölçüt "yüzey
+      gevrekleşmesi"); ıslaklık ve yağmur modele girmez
+
+**Bitti:** iki konum için HDPE ölçüt süresi bantla üretiliyor; Florida
+karşılaştırması raporlanmış; kaynaklar ve sınırlar yazılı; README
+"Limitations" güncel.
+
+## M11 – İklim senaryoları ⬜
+
+Amaç: aynı zinciri gelecekteki iklimle çalıştırıp (M10 varsa) ölçüt
+süresinin, yoksa göreceli indeksin nasıl değiştiğini göstermek.
+
+- [ ] ⬜ açık: iklim verisi kaynağı (ör. KNMI'23 senaryoları; gelecek
+      TMY üretme yöntemi). Seçenekler bu taşa başlarken sunulur
+- [ ] Sıcaklık artışı Arrhenius'u kalibrasyon aralığından daha da
+      uzaklaştırabilir; geçerlilik aralığı M10'dan alınır ve aşılan
+      saatler raporlanır
+
+**Bitti:** en az bir senaryo için iki konumun sonucu, bugünkü TMY'ye
+göre fark olarak raporlanmış; veri kaynağı ve yöntem kayıtlı.
+
+## Sonra (sırasız): nesne şekli
+
+Hasar modeli yüzey elemanı başına çalıştığı için şekil değişikliği
+sonradan modüler eklenebilir; M10'da ek iş gerekmez. Gerekecekler:
+girintili şekillerde nesnenin kendi gölgesi (`dose.py` dışbükeylik
+varsayar), nesnenin kendi parçalarının SVF'ye etkisi, dikdörtgen
+olmayan taban izi (`placement.py`), eğik yüzler (K-010).
