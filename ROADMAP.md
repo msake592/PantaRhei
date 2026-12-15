@@ -308,7 +308,8 @@ Kaynaklar (hakemli, aynı laboratuvar, aynı malzeme):
       mutlak süre ayrı raporlanır
 - [x] Doğrulama: aynı zincir Homestead PVGIS-ERA5 2016 saatlik verisiyle
       çalıştırılır, Florida dış ortam süresiyle karşılaştırılır (K-029:
-      eğim ve panel ısıl modeli)
+      eğim ve panel ısıl modeli). Sonuç: tahmin/gözlem 0,77 (bant
+      0,65–1,04), geçti; α = 0,80 satırı 0,50 (raporlu)
 - [x] Sınırlar yazılır: laboratuvar 30–50 °C, Utrecht yüzeyleri çoğu
       zaman daha soğuk (Arrhenius dış değerleme); SPHERE spektrumu ≠
       güneş UV'si; kalın cidarda hasar yüzeyde (ölçüt "yüzey

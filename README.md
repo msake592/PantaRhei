@@ -72,6 +72,37 @@ The demo still uses the 7-day run as a quick check.
 
 ![Sunshine hours map](docs/figures/sunshine_map.png)
 
+### How long until it turns brittle? (M10)
+
+A sourced damage model turns exposure into time. Kinetics come from one
+NIST study of **unstabilized reference HDPE** (Fairbrother et al. 2019,
+[PMC11494731](https://pmc.ncbi.nlm.nih.gov/articles/PMC11494731/)): failure
+is elongation at break below 20%, damage rate ∝ UV^0.79 × Arrhenius
+(Ea = 30.2 kJ/mol), calibrated on lab doses at 30/40/50 °C. Our UV-A
+(315–400 nm) is converted to the study's 295–400 nm band hour by hour with
+SPECTRL2. Damage is computed per surface element, then averaged per face.
+
+| Box, top face (fastest) | Open site | Partly shaded site |
+|---|---:|---:|
+| Time to embrittlement (yearly average) | 125 days | 132 days |
+| Band (Ea × p × criterion dose) | 100–164 days | 105–172 days |
+| Started on 1 June / 1 September | 54 / 247 days | 58 / 249 days |
+
+These are **months, not years**, because the reference material has no UV
+stabilizer. It is a yardstick, not a product lifetime. The start season
+matters more than the site (4.6× between a June and a September start).
+Across the whole box, the shaded site lasts 14% longer (west face 2×).
+
+**Validation (Florida 2016, fixed before running: predicted / observed
+within 0.67–1.5).** The same chain was run with hourly ERA5 weather for
+the study's outdoor exposure near Homestead (failed after 1512 h). The UV
+chain matches the measured dose (58.5 vs 56.7 MJ/m², 295–385 nm). With our
+Utrecht thermal assumptions (green PE, absorptance 0.80) the panel runs far
+too hot (81 °C vs 54 °C measured) and the check **fails (0.50)**. With one
+effective absorptance fitted to the measured panel temperature statistics
+(0.41), the check **passes (0.77, band 0.65–1.04)**. Both rows are reported;
+the fit was chosen after the first run failed (decision K-029).
+
 ## Run the demo
 
 Requires Python ≥ 3.11 and internet access to PVGIS
@@ -161,6 +192,8 @@ reference:
 | Annual ground direct irradiance | SOLWEIG (UMEP) | within ±2% with matched sampling; the remaining gap is a DSM-model difference, reported |
 | Diffuse model | Perez | Perez minus Hay–Davies, unshaded faces: −3% to +9% (sensitivity, not a pass/fail) |
 | Sunshine map day sampling | every day of the year | every 7th day: hours p95 error 47 h (~2%), direct dose p95 16% → map uses every day |
+| Damage model (M10) | Florida 2016 outdoor exposure, same material | predicted / observed 0.77 (band 0.65–1.04), acceptance 0.67–1.5 fixed in advance; 0.50 without the temperature fit |
+| UV chain (M10) | measured outdoor UV dose, 295–385 nm | 58.5 vs 56.7 MJ/m² (+3%) |
 | Whole pipeline | committed evidence | `python -m pantarhei.demo` → PASS |
 
 Results and test logs per milestone:
@@ -168,10 +201,23 @@ Results and test logs per milestone:
 
 ## Limitations
 
-- **Exposure, not lifetime.** The output is relative exposure. The
-  degradation index ranks spots (UV^p × Arrhenius, with literature ranges
-  for p and Ea); it is not a lifetime or damage prediction. No sourced
-  dose–damage coefficients exist for this material.
+- **Reference material, not product lifetime.** Times to embrittlement
+  (M10) are for unstabilized reference HDPE (lab kinetics from one NIST
+  study). Real products contain UV stabilizers and last much longer. The
+  Utrecht box is green PE (absorptance 0.80) for heating, but its kinetics
+  are those of natural HDPE.
+- **Arrhenius is extrapolated.** The lab covered 30–50 °C. In Utrecht
+  30–96% of the damage builds up below 30 °C and up to 20% above 50 °C. A
+  piecewise model through the three lab points gives 15–30% shorter times;
+  this is not inside the reported band.
+- **Florida validation needed a fitted temperature.** The sample tilt is
+  not in the paper (5° south assumed, 0–45° reported), and the panel
+  temperature only matches after fitting one effective absorptance to the
+  measured statistics. The model fails earlier than observed (0.77).
+- **Band conversion is energy only.** SPECTRL2 converts the UV band with a
+  clear-sky spectrum in every hour; clouds are assumed not to change the
+  spectral shape and no action spectrum is applied. No moisture or rain in
+  the damage model; linear damage accumulation is assumed.
 - **Direct-only numbers overstate the gap.** The M5 headline (17.5%) uses
   direct light only. Including diffuse light, the gap is 11–14%.
 - **A typical year smooths extremes.** PVGIS TMY is one synthetic typical
