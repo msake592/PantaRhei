@@ -270,14 +270,22 @@ Kaynaklar (hakemli, aynı laboratuvar, aynı malzeme):
   ASTM G151-19 §4.1.3 laboratuvar saatinden dış ortam yılına "hızlanma
   faktörü" önermez; bu kısayol kullanılmaz.
 
-- [ ] 0. Tam metin kontrolü: gevrekleşme (ya da seçilen ölçüt) dozu ve
-      Florida dış ortam süresi sayı olarak var mı? Yoksa veri seti
-      yazarlardan istenir ya da derinlik A'ya düşer (aşağıda)
+- [x] 0. Tam metin kontrolü (PMC11494731): sayılar var. Katkısız HDPE
+      (DOW DGDB-2480, 0,73 mm); gevreklik = kopma uzaması < %20;
+      laboratuvar dozu (295–400 nm, 61 W/m²) 50/40/30 °C → 41,6 / 88,4 /
+      98,8 MJ/m²; Florida (Homestead, 2016) 1512 h, 56,7 MJ/m²
+      (295–385 nm), panel ort. 29 °C, en çok 54 °C. Not: Hsueh 2020'nin
+      kopma uzaması için verdiği p = 0,54 aslında modülün değeri;
+      Tablo 2'de kopma uzaması p = 0,79 (0,05), Ea = 30,2 (0,5) kJ/mol
 - [x] Derinlik (K-026): **B, tek ölçütle kalibre**: ömür = ölçüt dozu /
       konumun yıllık etkin dozu. A (göreceli kalır) 0. adım tutmazsa
       geri dönüş; C (mekanistik) kapsam dışı
-- [ ] ⬜ açık: hasar ölçütü (ör. kopma uzamasının %50'ye düşmesi,
-      karbonil indeksi eşiği); tam metinde hangisi sayısal veriliyorsa
+- [x] Hasar ölçütü (K-027): **kopma uzaması < %20 (gevrek kırılma)**
+- [ ] ⬜ açık: UV bandı dönüşümü (model 315–400 nm, kaynak dozları
+      295–400 / 295–385 nm; PE için etkili UV-B bu farkın içinde)
+- [ ] Sonuç adı: "katkısız referans HDPE gevrekleşme süresi", ticari
+      (stabilizanlı) ürün ömrü değil. Utrecht'te süre aylar mertebesinde
+      beklenir (üst yüz ~200 MJ/m²·yıl UV-A)
 - [ ] Malzeme: yalnız HDPE. Parametreler kaynağıyla ayrı bir veri
       dosyasında (yeni malzeme = veri girişi, kod değil). İkinci malzeme
       yalnız aynı kalitede tutarlı bir veri setiyle
