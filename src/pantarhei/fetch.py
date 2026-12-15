@@ -8,18 +8,42 @@ Kullanım:
 - Her aday konum için AHN DSM ve DTM penceresi (kenar = 2 × half-size)
 - M7 yerleştirme haritası için iki konumun orta noktasında AHN DSM ve DTM
   penceresi (kenar = 2 × map-half-size; anahtar `harita`, K-023)
+- M10 Florida doğrulaması (K-028): Homestead için PVGIS-ERA5 2016 saatlik
+  seri (yatay + iki eksenli) ve PVGIS TMY (nem, uzun dalga, basınç)
 """
 from __future__ import annotations
 
 import argparse
 from pathlib import Path
 
-from pantarhei.config import MAP_WINDOW_KEY, SITES, map_center_rd
+from pantarhei.config import FLORIDA_KEY, FLORIDA_LAT, FLORIDA_LON, FLORIDA_YEAR, MAP_WINDOW_KEY, SITES, map_center_rd
 from pantarhei.loaders import ahn, pvgis
 
 
 def tmy_path(out: Path, use_horizon: bool) -> Path:
     return out / f"pvgis_tmy_usehorizon{int(use_horizon)}.json"
+
+
+def florida_tmy_path(out: Path) -> Path:
+    return out / f"pvgis_tmy_{FLORIDA_KEY}_usehorizon0.json"
+
+
+def florida_series_path(out: Path, mounting: str) -> Path:
+    return out / f"pvgis_era5_{FLORIDA_KEY}_{FLORIDA_YEAR}_{mounting}.json"
+
+
+def fetch_florida(out: Path) -> None:
+    """M10 Florida doğrulama verisi (K-028)."""
+    print(f"PVGIS Florida ({FLORIDA_KEY}): enlem {FLORIDA_LAT}, boylam {FLORIDA_LON}")
+    for m in pvgis.SERIES_MOUNTINGS:
+        path = pvgis.download_series(FLORIDA_LAT, FLORIDA_LON, FLORIDA_YEAR, FLORIDA_YEAR, m, florida_series_path(out, m))
+        print(f"  ERA5 {FLORIDA_YEAR} {m} -> {path}")
+    s = pvgis.load_series(florida_series_path(out, "horizontal"), florida_series_path(out, "two_axis"))
+    missing = {k: int(v) for k, v in s.data.isna().sum().items() if v}
+    print(f"  seri: {len(s.data)} saat, kaynak {s.radiation_db}, eksik değer: {missing or 'yok'}")
+    path = pvgis.download_tmy(FLORIDA_LAT, FLORIDA_LON, False, florida_tmy_path(out))
+    tmy = pvgis.load_tmy(path)
+    print(f"  TMY: {len(tmy.data)} saat, kaynak {tmy.radiation_db} -> {path}")
 
 
 def ahn_path(out: Path, site_key: str, coverage: str, half_size_m: float) -> Path:
@@ -82,6 +106,8 @@ def main(argv: list[str] | None = None) -> None:
             f"  {coverage}: {raster.values.shape[0]}×{raster.values.shape[1]} piksel, "
             f"veri yok: %{100 * raster.missing_fraction():.1f} -> {path}"
         )
+
+    fetch_florida(args.out)
 
 
 if __name__ == "__main__":
