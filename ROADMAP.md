@@ -273,10 +273,9 @@ Kaynaklar (hakemli, aynı laboratuvar, aynı malzeme):
 - [ ] 0. Tam metin kontrolü: gevrekleşme (ya da seçilen ölçüt) dozu ve
       Florida dış ortam süresi sayı olarak var mı? Yoksa veri seti
       yazarlardan istenir ya da derinlik A'ya düşer (aşağıda)
-- [ ] ⬜ açık: derinlik. A = göreceli kalır ("ömür tüketim hızı %X
-      daha yavaş"); **B = tek ölçütle kalibre (öneri)**: ömür = ölçüt
-      dozu / konumun yıllık etkin dozu; C = mekanistik (foto-oksidasyon
-      kinetiği, stabilizan tükenmesi, oksijen difüzyonu) kapsam dışı
+- [x] Derinlik (K-026): **B, tek ölçütle kalibre**: ömür = ölçüt dozu /
+      konumun yıllık etkin dozu. A (göreceli kalır) 0. adım tutmazsa
+      geri dönüş; C (mekanistik) kapsam dışı
 - [ ] ⬜ açık: hasar ölçütü (ör. kopma uzamasının %50'ye düşmesi,
       karbonil indeksi eşiği); tam metinde hangisi sayısal veriliyorsa
 - [ ] Malzeme: yalnız HDPE. Parametreler kaynağıyla ayrı bir veri
