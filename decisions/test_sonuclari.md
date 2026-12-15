@@ -368,3 +368,77 @@ Demo (`python -m pantarhei.demo`, veri zaten indirilmiş, 7,5 dk): PASS
 `annual_dose.json` 324 değer, `climate.json` 925 değer (1 dal atlandı:
 SOLWEIG SVF), `sunshine.json` 44 değer (2 dal atlandı: her gün ve
 örnekleme hatası, yalnız tam koşuda); fark 0.
+
+## M10 – Kaynaklı hasar modeli (K-026..K-029, 2026-12-15)
+
+Komut: `python -m pantarhei.reproduce_damage` → `decisions/evidence/damage.json`
+(~55 s; iki koşu bayt bayt aynı). Malzeme: katkısız referans HDPE
+(Fairbrother ve ark. 2019), ölçüt kopma uzaması < %20. Sonuçlar ticari
+ürün ömrü değildir.
+
+Testler (`tests/test_damage.py`, `test_spectral.py`, `test_pvgis.py`):
+sabit laboratuvar koşulu kendi Q_i'siyle laboratuvar süresini birebir
+verir (3 nokta); parçalı model üç noktadan geçer ve uç parçaların eğimiyle
+(8,8 / 63,4 kJ/mol) dış değerler; I^p ve Arrhenius ölçeklemesi; birikimin
+saat içi doğrusal ara değeri, ulaşılmazsa NaN, NaN girdi NaN; yıllık
+döngüde başlangıç saati; yamuk bant integrali analitik; SPECTRL2 oranının
+fiziksel yönü (> 1, difüz > doğrudan, Güneş alçaldıkça küçülür); ERA5
+yatay + iki eksenli seri birleştirme. pytest: tümü geçti (özet PR'da).
+
+Kalibrasyon: Q_i (Ea 30,2, p 0,79, T_ref 30 °C) 50 / 40 / 30 °C → 10 260 /
+15 227 / 11 608 (W/m²)^p·h; ana Q geometrik ortalama 12 195, bant min–maks
+(×0,84–1,25). Laboratuvar şiddeti doz/süreden 60,19 W/m².
+
+UV bandı (SPECTRL2, ozon 0,31 atm-cm, AOD500 0,1; 295–300 nm ızgarada yok,
+ihmal): Utrecht 295–400 / 315–400 UV ağırlıklı doğrudan 1,010, difüz
+1,026. Ozon 0,27 / 0,35 ve AOD 0,05 / 0,3 ile kutu süreleri < %0,5 değişir.
+
+Florida 2016 (Homestead, ERA5 saatlik; nem/IR/basınç TMY'den; başlangıç
+3 Ağu 00:00 EDT). Güneş: PVGIS H_sun ile ortalama fark −0,04°.
+- UV zinciri: ilk 1512 h'te modelin 295–385 nm dozu 58,5 MJ/m² (5°),
+  ölçülen 56,7 (+%3,2); 0° 57,8, 45° 51,6. Tüm dönem (3 Ağu – 25 Eki,
+  1992 h; makale "2016 h" diyor) model 73,6, ölçülen 79,0 (−%7).
+  Ölçülen doz 295–400 nm'ye çevrilince 73,6 MJ/m² (planlamada ~74).
+- Panel sıcaklığı: Utrecht ısıl parametreleriyle (α = 0,80) model ort.
+  34,1 °C, en çok 81 °C, > 30/40/50 °C süre %41,6 / 29,4 / 16,8; ölçülen
+  29 °C, 54 °C, %35 / 14 / 1. Etkin α ölçülen ortalama + üç aşım
+  süresine uydurulunca α = 0,41 (RMS 0,5): 29,6 °C, 56 °C, %35,7 / 13,8 /
+  1,5 (en yüksek değer uydurmaya girmedi, yine tuttu).
+- Tahmin / gözlem (1512 h), 5° (ana):
+  uydurulmuş α: **0,77** (1167 h), Ea×p×Q bandı 0,65–1,04, eğim 0–45°
+  0,77–0,90, parçalı model 0,79 → kabul (0,67–1,5) **geçti**;
+  α = 0,80: 0,50 (756 h), bant 0,36–0,65, eğim 0,50–0,63, parçalı 0,28 →
+  kalırdı. Uydurulmuş α'da hasarın %4,5'i 30 °C altında, %11'i 50 °C
+  üstünde; α = 0,80'de %70'i 50 °C üstünde.
+- Model ölçülenden erken gevrekleştiriyor (0,77). Olası nedenler (ölçülmedi):
+  dış ortamdaki günlük döngü ve nem, numune yüzeyi ≠ panel arka yüzü
+  sıcaklığı, bulutlu saatlerde açık gök spektrumu, Q'nun 30–40 °C
+  noktası (Arrhenius'tan en uzak nokta, Q bandının üst ucu).
+
+Utrecht (TMY tekrarlı, K-019; yüz başına eleman ortalamalı hız):
+| Yerleşim | İlk yüz | Süre, yıl (gün) | Bant, yıl | Parçalı | Alan ort., yıl |
+|---|---|---|---|---|---|
+| Açık | üst | 0,343 (125) | 0,273–0,448 | 0,287 | 0,640 |
+| Kısmen gölgeli | üst | 0,362 (132) | 0,288–0,472 | 0,300 | 0,727 |
+| M7 en az | üst | 1,286 (469) | 0,962–1,791 | – | 2,694 |
+| M7 en çok | üst | 0,333 (122) | 0,266–0,435 | – | 0,585 |
+
+Göreceli (süre oranı, gölgeli / açık): üst 1,06, güney 1,18, batı 2,01,
+doğu 0,94, kuzey 0,84, alan ortalaması 1,14. M7 en az / en çok: alan
+ortalaması 4,6, üst 3,9.
+
+Başlangıç mevsimi: sonuç aylar mertebesinde olduğu için yıl ortalaması
+yanıltıcı. Açık konum üst yüz: Haziran başı 54 gün, Eylül başı 247 gün
+(×4,6). Yaz başlayan numune yazı tamamen görür.
+
+Sıcaklık dış değerlemesi: Utrecht'te hasarın %30–96'sı 30 °C altında
+(kuzey yüz %96), %0–20'si 50 °C üstünde birikiyor; parçalı model (30 °C
+altında 8,8 kJ/mol) süreleri %15–30 kısaltır. Bu, sonuçların ana
+belirsizliğidir ve Ea×p×Q bandına dahil değildir.
+
+Sınırlamalar: laboratuvar 30–50 °C, < %5 RH; SPHERE spektrumu ≠ güneş
+(bant oranı yalnız enerjiyi çevirir, etki spektrumu yok); doğrusal
+birikim (toplanabilirlik) varsayımı; ıslaklık ve yağmur yok; ölçüt
+"yüzey gevrekleşmesi" (0,73 mm film), kalın cidarlı parça için değil;
+Utrecht kutusu yeşil PE (α = 0,80, K-011), ama kinetik katkısız doğal
+HDPE'den.

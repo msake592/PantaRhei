@@ -140,3 +140,120 @@ def validate_full_year(index: pd.DatetimeIndex) -> None:
     steps = pd.Series(reference).diff().dropna()
     if not (steps == pd.Timedelta(hours=1)).all():
         raise ValueError("Saatler sıralı ve eksiksiz değil (atlanan veya tekrarlanan saat var)")
+
+
+# --- Saatlik seri (seriescalc), M10 Florida doğrulaması ----------------------
+#
+# PVGIS-ERA5 saatlik serisi TMY değildir: tek bir gerçek yıl (ör. 2016). Nem
+# (RH), uzun dalga (IR) ve basınç bu uçta yoktur; M10'da TMY'den tamamlanır.
+# Damgalar "hh:30" biçimindedir ve saatin temsil anıdır (Güneş konumu bu
+# anda hesaplanır; PVGIS'in H_sun sütunuyla karşılaştırılarak doğrulanır).
+# DNI için iki eksenli izleme (Gb(i) = normal doğrudan), DHI/GHI için yatay
+# (angle=0) ayrı istek atılır.
+
+PVGIS_SERIES_URL = "https://re.jrc.ec.europa.eu/api/v5_3/seriescalc"
+SERIES_MOUNTINGS = ("horizontal", "two_axis")
+
+
+def download_series(
+    lat: float,
+    lon: float,
+    start_year: int,
+    end_year: int,
+    mounting: str,
+    out_path: Path,
+    radiation_db: str = "PVGIS-ERA5",
+    timeout: float = 180,
+) -> Path:
+    """PVGIS saatlik ışınım serisini JSON olarak indirir (ufuk gölgesi yok). Dosya varsa indirmez."""
+    if mounting not in SERIES_MOUNTINGS:
+        raise ValueError(f"mounting {SERIES_MOUNTINGS} içinden olmalı")
+    out_path = Path(out_path)
+    if out_path.exists():
+        return out_path
+    params = {
+        "lat": lat,
+        "lon": lon,
+        "raddatabase": radiation_db,
+        "startyear": start_year,
+        "endyear": end_year,
+        "components": 1,
+        "usehorizon": 0,
+        "outputformat": "json",
+    }
+    if mounting == "horizontal":
+        params.update(angle=0, aspect=0)
+    else:
+        params.update(trackingtype=2)
+    response = requests.get(PVGIS_SERIES_URL, params=params, timeout=timeout)
+    response.raise_for_status()
+    payload = response.json()
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(payload), encoding="utf-8")
+    return out_path
+
+
+@dataclass(frozen=True)
+class HourlySeries:
+    data: pd.DataFrame  # indeks "time_utc" (hh:30, temsil anı); dni/dhi/ghi W/m², temp_air_c, wind_speed_m_s, sun_height_deg
+    latitude: float
+    longitude: float
+    elevation_m: float
+    radiation_db: str
+
+
+def _series_frame(payload: dict) -> pd.DataFrame:
+    raw = pd.DataFrame(payload["outputs"]["hourly"])
+    needed = ["time", "Gb(i)", "Gd(i)", "H_sun", "T2m", "WS10m"]
+    missing = [c for c in needed if c not in raw.columns]
+    if missing:
+        raise ValueError(f"PVGIS serisinde eksik sütunlar: {missing}")
+    time = pd.to_datetime(raw["time"], format="%Y%m%d:%H%M", utc=True)
+    data = raw[needed[1:]].apply(pd.to_numeric, errors="coerce")
+    data.index = pd.DatetimeIndex(time, name="time_utc")
+    return data
+
+
+def parse_series(horizontal: dict, two_axis: dict) -> HourlySeries:
+    """Yatay ve iki eksenli seriyi birleştirir: DNI (iki eksen Gb), DHI ve GHI (yatay).
+
+    İki seri aynı damgaları taşımalı. Gr (yerden yansıma) yatayda 0'dır ve
+    kullanılmaz. Eksik değerler NaN kalır.
+    """
+    for p, m in ((horizontal, "horizontal"), (two_axis, "two_axis")):
+        ms = p["inputs"]["mounting_system"]
+        is_two_axis = "two_axis" in ms
+        if is_two_axis != (m == "two_axis"):
+            raise ValueError(f"{m} beklenen seri değil: {list(ms)}")
+        if m == "horizontal" and float(ms["fixed"]["slope"]["value"]) != 0.0:
+            raise ValueError("yatay seri eğimi 0 olmalı")
+    h = _series_frame(horizontal)
+    t = _series_frame(two_axis)
+    if not h.index.equals(t.index):
+        raise ValueError("yatay ve iki eksenli serinin damgaları farklı")
+    data = pd.DataFrame(
+        {
+            "dni_w_m2": t["Gb(i)"],
+            "dhi_w_m2": h["Gd(i)"],
+            "ghi_w_m2": h["Gb(i)"] + h["Gd(i)"],
+            "temp_air_c": h["T2m"],
+            "wind_speed_m_s": h["WS10m"],
+            "sun_height_deg": h["H_sun"],
+        },
+        index=h.index,
+    )
+    loc = horizontal["inputs"]["location"]
+    return HourlySeries(
+        data=data,
+        latitude=float(loc["latitude"]),
+        longitude=float(loc["longitude"]),
+        elevation_m=float(loc["elevation"]),
+        radiation_db=str(horizontal["inputs"]["meteo_data"]["radiation_db"]),
+    )
+
+
+def load_series(horizontal_path: Path, two_axis_path: Path) -> HourlySeries:
+    return parse_series(
+        json.loads(Path(horizontal_path).read_text(encoding="utf-8")),
+        json.loads(Path(two_axis_path).read_text(encoding="utf-8")),
+    )

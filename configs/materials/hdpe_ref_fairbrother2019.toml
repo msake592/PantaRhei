@@ -1,0 +1,65 @@
+# M10 hasar modeli malzeme verisi (K-026, K-027, K-028). Yeni malzeme = yeni
+# veri dosyası, kod değişikliği değil. Her sayı kaynağıyla.
+#
+# Kaynak: Fairbrother, A., Hsueh, H.-C., Kim, J. H., Jacobs, D., Perry, L.,
+# Goodwin, D., White, C., Watson, S., Sung, L.-P. (2019). Temperature and light
+# intensity effects on photodegradation of high-density polyethylene. Polymer
+# Degradation and Stability 165, 153–160. Tam metin: PMC11494731.
+
+key = "hdpe_ref"
+name = "Katkısız referans HDPE (DOW DGDB-2480, 0,73 mm)"
+label = "unstabilized reference HDPE"  # sonuç etiketi: ticari ürün ömrü değil (K-028)
+criterion = "kopma uzaması < %20 (gevrek kırılma)"  # K-027, Tablo 3 dipnotu
+source = "Fairbrother ve ark. 2019, Polym. Degrad. Stab. 165:153–160 (PMC11494731)"
+
+[kinetics]
+# Tablo 2, kopma uzaması: Ea = 30,2 (0,5) kJ/mol, p = 0,79 (0,05). Parantez
+# içi standart belirsizlik. Hsueh ve ark. 2020'nin kopma uzaması için verdiği
+# p = 0,54 aslında elastik modülün değeri (Tablo 2); kullanılmaz.
+ea_kj_mol = 30.2
+ea_sd_kj_mol = 0.5
+p = 0.79
+p_sd = 0.05
+
+[lab]
+# NIST SPHERE, %40 UV kademesi, < %5 RH. Doz bandı 295–400 nm (Tablo 3 notu,
+# §2.1). Şiddet doz / süreden türetilir (≈ 60,2 W/m²; makalede "61 W/m²").
+band_nm = [295.0, 400.0]
+relative_humidity_pct = 5.0
+
+[[lab.point]]   # Tablo 3
+temp_c = 50.0
+time_to_failure_h = 192.0
+dose_mj_m2 = 41.6
+
+[[lab.point]]
+temp_c = 40.0
+time_to_failure_h = 408.0
+dose_mj_m2 = 88.4
+
+[[lab.point]]
+temp_c = 30.0
+time_to_failure_h = 456.0
+dose_mj_m2 = 98.8
+
+# Kalibrasyona girmeyen satırlar: 50 °C %5 UV (600 h, 6,5 MJ/m²) farklı ölçütle
+# (< %65) tanımlı; 50 °C karanlık kontrol 5040 h'te kırılmadı (gece ısıl
+# oksidasyonu ihmali için dayanak).
+
+[outdoor]
+# Bağımsız doğrulama (K-028). §2.1, §3.4, Tablo 3.
+site = "Homestead yakını, Florida (ABD)"
+start_local = "2016-08-03"        # 3 Ağustos 2016; saat belirtilmemiş, yerel gece yarısı varsayılır
+utc_offset_h = -4.0               # EDT
+end_local = "2016-10-25"          # tüm numuneler kırılana kadar (2016 h)
+time_to_failure_h = 1512.0        # takvim saati (63 gün; 0,9 MJ/m²/gün × 63 = 56,7)
+dose_at_failure_mj_m2 = 56.7
+dose_total_mj_m2 = 79.0           # 3 Ağustos – 25 Ekim
+dose_band_nm = [295.0, 385.0]
+panel_temp_mean_c = 29.0          # günlük ortalama arka yüz panel sıcaklığı, SD 7
+panel_temp_min_c = 14.0
+panel_temp_max_c = 54.0
+panel_time_above_pct = { "30" = 35.0, "40" = 14.0, "50" = 1.0 }
+relative_humidity_mean_pct = 77.0
+# Numune eğimi ve yönü makalede yok (kullanıcı kararı, M10).
+acceptance_ratio = [0.67, 1.5]    # tahmin / gözlem süresi, K-028 (kod çalışmadan önce sabit)

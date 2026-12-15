@@ -73,3 +73,13 @@ def map_center_rd() -> tuple[float, float]:
     mx = sum(p[0] for p in pts) / len(pts)
     my = sum(p[1] for p in pts) / len(pts)
     return round(mx / q) * q, round(my / q) * q
+
+
+# M10 (K-028): Florida dış ortam doğrulaması. Fairbrother ve ark. 2019 yalnız
+# "Homestead yakını" der; koordinat Homestead şehir merkezidir (yaklaşık). ERA5
+# ızgarası ~0,25° (~28 km) olduğundan birkaç km'lik konum belirsizliği hava
+# verisini değiştirmez.
+FLORIDA_LAT = 25.4687
+FLORIDA_LON = -80.4776
+FLORIDA_YEAR = 2016
+FLORIDA_KEY = "homestead"

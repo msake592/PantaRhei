@@ -9,7 +9,8 @@ Adımlar:
 2. Yeniden hesap (varsayılan, ~8–10 dk, tek çekirdek):
    - M5 yüz dozları (`reproduce_annual_dose`),
    - M8 iklim ve bozunma, SOLWEIG'siz (`reproduce_climate --no-solweig`),
-   - M9 güneşlenme haritası, yalnız başlık ofseti (`reproduce_sunshine --quick`).
+   - M9 güneşlenme haritası, yalnız başlık ofseti (`reproduce_sunshine --quick`),
+   - M10 hasar modeli ve Florida doğrulaması (`reproduce_damage`, ~1 dk).
    `--full` ayrıca M7 yerleştirme haritasını hesaplar (~11 dk, 4 çekirdek).
 3. Her yeni kanıt dosyası `decisions/evidence/` içindeki commit'li sürümle
    yaprak yaprak karşılaştırılır. Sayılar için tolerans
@@ -119,6 +120,7 @@ def _needed_raw(full: bool) -> list[Path]:
     for key in SITES:
         paths += [fetch.ahn_path(RAW, key, k, 300.0) for k in ("dsm_05m", "dtm_05m")]
     paths += [fetch.ahn_path(RAW, MAP_WINDOW_KEY, k, 360.0) for k in ("dsm_05m", "dtm_05m")]
+    paths += [fetch.florida_tmy_path(RAW)] + [fetch.florida_series_path(RAW, m) for m in ("horizontal", "two_axis")]
     return paths
 
 
@@ -147,6 +149,17 @@ def headline(ev: Path) -> list[str]:
         lines.append("Yıllık olası güneşlenme saati (zemin pikseli, her 7. gün):")
         for k, v in s.items():
             lines.append(f"  {SITES[k].name:15s} {v['sunlit_hours']:.0f} sa")
+    dmg = ev / "damage.json"
+    if dmg.exists():
+        d = json.loads(dmg.read_text(encoding="utf-8"))
+        lines.append(f"M10, {d['material']['label']} (gevrekleşme; ürün ömrü değil):")
+        for k in ("acik", "golgeli"):
+            b = d["results"][k]["box"]
+            lo, hi = b["first_face_years_band"]
+            lines.append(f"  {SITES[k].name:15s} ilk yüz ({b['first_face']}) {365 * b['first_face_years']:.0f} gün"
+                         f"  (bant {365 * lo:.0f}–{365 * hi:.0f})")
+        m = d["florida"]["main"]
+        lines.append(f"  Florida 2016 tahmin/gözlem {m['ratio']:.2f}  (kabul 0,67–1,5: {'GEÇTİ' if m['pass'] else 'KALDI'})")
     return lines
 
 
@@ -179,13 +192,14 @@ def main(argv: list[str] | None = None) -> int:
 
     ev = args.out / "evidence"
     ev.mkdir(parents=True, exist_ok=True)
-    from pantarhei import reproduce_annual_dose, reproduce_climate, reproduce_sunshine
+    from pantarhei import reproduce_annual_dose, reproduce_climate, reproduce_damage, reproduce_sunshine
 
     steps = [
         ("annual_dose.json", lambda: reproduce_annual_dose.main(["--out", str(ev / "annual_dose.json")])),
         ("climate.json", lambda: reproduce_climate.main(["--no-solweig", "--out", str(ev / "climate.json")])),
         ("sunshine.json", lambda: reproduce_sunshine.main(
             ["--quick", "--out", str(ev / "sunshine.json"), "--map-out", str(args.out / "m9")])),
+        ("damage.json", lambda: reproduce_damage.main(["--out", str(ev / "damage.json")])),
     ]
     if args.full:
         from pantarhei import reproduce_placement

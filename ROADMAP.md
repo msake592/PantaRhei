@@ -249,7 +249,7 @@ Sıra K-003'e uyar: önce hasar modeli (M10), sonra iklim senaryoları
 Taşlar taslaktır; ⬜ "açık" işaretli seçimler kullanıcı karar verene
 kadar kesinleşmiş sayılmaz.
 
-## M10 – Kaynaklı hasar modeli (tek malzeme) ⬜
+## M10 – Kaynaklı hasar modeli (tek malzeme) ✅
 
 Amaç: M8'in göreceli bozunma indeksini, kaynaklı bir doz–hasar
 ilişkisiyle bir hasar ölçütüne ulaşma süresine (yıl) çevirmek. Sonuç
@@ -281,14 +281,16 @@ Kaynaklar (hakemli, aynı laboratuvar, aynı malzeme):
       konumun yıllık etkin dozu. A (göreceli kalır) 0. adım tutmazsa
       geri dönüş; C (mekanistik) kapsam dışı
 - [x] Hasar ölçütü (K-027): **kopma uzaması < %20 (gevrek kırılma)**
-- [ ] UV bandı dönüşümü: saatlik SPECTRL2 (pvlib) bant oranı, hem bizim
+- [x] UV bandı dönüşümü: saatlik SPECTRL2 (pvlib) bant oranı, hem bizim
       dozlara (315–400 → 300–400 nm, kaba kontrolde ×1,016–1,031) hem
       Florida dozuna (295–385 → 295–400, ~%76 kapsama: 56,7 → ~74 MJ/m²).
-      Varsayım: açık gök oranı bulutlu saatlerde de geçerli
-- [ ] Sıcaklık: ana hesap Ea = 30,2 kJ/mol; duyarlılık üç sıcaklık
+      Varsayım: açık gök oranı bulutlu saatlerde de geçerli. Sonuç
+      (`spectral.py`): doğrudan/difüz ayrı oran; Utrecht UV ağırlıklı
+      1,010 / 1,026; Florida 56,7 → 73,6 MJ/m²; ozon/AOD duyarlılığı < %0,5
+- [x] Sıcaklık: ana hesap Ea = 30,2 kJ/mol; duyarlılık üç sıcaklık
       dozundan parçalı model; hasarın 30–50 °C dışında biriken payı
       raporlanır
-- [ ] p = 0,79 (0,05) (M8 göreceli indeksi p ∈ {0,7; 1} olarak kalır)
+- [x] p = 0,79 (0,05) (M8 göreceli indeksi p ∈ {0,7; 1} olarak kalır)
 - [x] Malzeme (K-028): **katkısız referans HDPE** olarak kalır; sonuç
       "katkısız referans HDPE gevrekleşme süresi", ticari (stabilizanlı)
       ürün ömrü değil. Utrecht'te aylar mertebesi beklenir (üst yüz
@@ -296,17 +298,19 @@ Kaynaklar (hakemli, aynı laboratuvar, aynı malzeme):
 - [x] Florida kabulü (K-028): tahmin/gözlem gevrekleşme süresi oranı
       **0,67–1,5**, kod çalışmadan önce sabitlendi. Hava: PVGIS-ERA5
       2016 saatlik (ışınım, T2m, rüzgâr); nem ve uzun dalga TMY'den
-- [ ] Malzeme: yalnız HDPE. Parametreler kaynağıyla ayrı bir veri
-      dosyasında (yeni malzeme = veri girişi, kod değil). İkinci malzeme
+- [x] Malzeme: yalnız HDPE. Parametreler kaynağıyla ayrı bir veri
+      dosyasında (`configs/materials/hdpe_ref_fairbrother2019.toml`) (yeni malzeme = veri girişi, kod değil). İkinci malzeme
       yalnız aynı kalitede tutarlı bir veri setiyle
-- [ ] Hasar fonksiyonu yüzey elemanı başına (nokta UV ve sıcaklık zaman
+- [x] Hasar fonksiyonu yüzey elemanı başına (nokta UV ve sıcaklık zaman
       serisi), sonra yüz ortalaması (Arrhenius doğrusal değil, M8 ile
       aynı sıra). Kutu yüzüne bağlanmaz
-- [ ] Belirsizlik: Ea × p × ölçüt dozu bandı; konumlar arası oran ve
+- [x] Belirsizlik: Ea × p × ölçüt dozu bandı; konumlar arası oran ve
       mutlak süre ayrı raporlanır
-- [ ] Doğrulama: aynı zincir Miami PVGIS TMY ile çalıştırılır, Florida
-      dış ortam süresiyle karşılaştırılır (bağımsız referans)
-- [ ] Sınırlar yazılır: laboratuvar 30–50 °C, Utrecht yüzeyleri çoğu
+- [x] Doğrulama: aynı zincir Homestead PVGIS-ERA5 2016 saatlik verisiyle
+      çalıştırılır, Florida dış ortam süresiyle karşılaştırılır (K-029:
+      eğim ve panel ısıl modeli). Sonuç: tahmin/gözlem 0,77 (bant
+      0,65–1,04), geçti; α = 0,80 satırı 0,50 (raporlu)
+- [x] Sınırlar yazılır: laboratuvar 30–50 °C, Utrecht yüzeyleri çoğu
       zaman daha soğuk (Arrhenius dış değerleme); SPHERE spektrumu ≠
       güneş UV'si; kalın cidarda hasar yüzeyde (ölçüt "yüzey
       gevrekleşmesi"); ıslaklık ve yağmur modele girmez
