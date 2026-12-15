@@ -281,11 +281,21 @@ Kaynaklar (hakemli, aynı laboratuvar, aynı malzeme):
       konumun yıllık etkin dozu. A (göreceli kalır) 0. adım tutmazsa
       geri dönüş; C (mekanistik) kapsam dışı
 - [x] Hasar ölçütü (K-027): **kopma uzaması < %20 (gevrek kırılma)**
-- [ ] ⬜ açık: UV bandı dönüşümü (model 315–400 nm, kaynak dozları
-      295–400 / 295–385 nm; PE için etkili UV-B bu farkın içinde)
-- [ ] Sonuç adı: "katkısız referans HDPE gevrekleşme süresi", ticari
-      (stabilizanlı) ürün ömrü değil. Utrecht'te süre aylar mertebesinde
-      beklenir (üst yüz ~200 MJ/m²·yıl UV-A)
+- [ ] UV bandı dönüşümü: saatlik SPECTRL2 (pvlib) bant oranı, hem bizim
+      dozlara (315–400 → 300–400 nm, kaba kontrolde ×1,016–1,031) hem
+      Florida dozuna (295–385 → 295–400, ~%76 kapsama: 56,7 → ~74 MJ/m²).
+      Varsayım: açık gök oranı bulutlu saatlerde de geçerli
+- [ ] Sıcaklık: ana hesap Ea = 30,2 kJ/mol; duyarlılık üç sıcaklık
+      dozundan parçalı model; hasarın 30–50 °C dışında biriken payı
+      raporlanır
+- [ ] p = 0,79 (0,05) (M8 göreceli indeksi p ∈ {0,7; 1} olarak kalır)
+- [x] Malzeme (K-028): **katkısız referans HDPE** olarak kalır; sonuç
+      "katkısız referans HDPE gevrekleşme süresi", ticari (stabilizanlı)
+      ürün ömrü değil. Utrecht'te aylar mertebesi beklenir (üst yüz
+      ~200 MJ/m²·yıl UV-A); konum sıralaması değişmez
+- [x] Florida kabulü (K-028): tahmin/gözlem gevrekleşme süresi oranı
+      **0,67–1,5**, kod çalışmadan önce sabitlendi. Hava: PVGIS-ERA5
+      2016 saatlik (ışınım, T2m, rüzgâr); nem ve uzun dalga TMY'den
 - [ ] Malzeme: yalnız HDPE. Parametreler kaynağıyla ayrı bir veri
       dosyasında (yeni malzeme = veri girişi, kod değil). İkinci malzeme
       yalnız aynı kalitede tutarlı bir veri setiyle
