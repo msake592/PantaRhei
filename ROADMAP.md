@@ -270,14 +270,32 @@ Kaynaklar (hakemli, aynı laboratuvar, aynı malzeme):
   ASTM G151-19 §4.1.3 laboratuvar saatinden dış ortam yılına "hızlanma
   faktörü" önermez; bu kısayol kullanılmaz.
 
-- [ ] 0. Tam metin kontrolü: gevrekleşme (ya da seçilen ölçüt) dozu ve
-      Florida dış ortam süresi sayı olarak var mı? Yoksa veri seti
-      yazarlardan istenir ya da derinlik A'ya düşer (aşağıda)
+- [x] 0. Tam metin kontrolü (PMC11494731): sayılar var. Katkısız HDPE
+      (DOW DGDB-2480, 0,73 mm); gevreklik = kopma uzaması < %20;
+      laboratuvar dozu (295–400 nm, 61 W/m²) 50/40/30 °C → 41,6 / 88,4 /
+      98,8 MJ/m²; Florida (Homestead, 2016) 1512 h, 56,7 MJ/m²
+      (295–385 nm), panel ort. 29 °C, en çok 54 °C. Not: Hsueh 2020'nin
+      kopma uzaması için verdiği p = 0,54 aslında modülün değeri;
+      Tablo 2'de kopma uzaması p = 0,79 (0,05), Ea = 30,2 (0,5) kJ/mol
 - [x] Derinlik (K-026): **B, tek ölçütle kalibre**: ömür = ölçüt dozu /
       konumun yıllık etkin dozu. A (göreceli kalır) 0. adım tutmazsa
       geri dönüş; C (mekanistik) kapsam dışı
-- [ ] ⬜ açık: hasar ölçütü (ör. kopma uzamasının %50'ye düşmesi,
-      karbonil indeksi eşiği); tam metinde hangisi sayısal veriliyorsa
+- [x] Hasar ölçütü (K-027): **kopma uzaması < %20 (gevrek kırılma)**
+- [ ] UV bandı dönüşümü: saatlik SPECTRL2 (pvlib) bant oranı, hem bizim
+      dozlara (315–400 → 300–400 nm, kaba kontrolde ×1,016–1,031) hem
+      Florida dozuna (295–385 → 295–400, ~%76 kapsama: 56,7 → ~74 MJ/m²).
+      Varsayım: açık gök oranı bulutlu saatlerde de geçerli
+- [ ] Sıcaklık: ana hesap Ea = 30,2 kJ/mol; duyarlılık üç sıcaklık
+      dozundan parçalı model; hasarın 30–50 °C dışında biriken payı
+      raporlanır
+- [ ] p = 0,79 (0,05) (M8 göreceli indeksi p ∈ {0,7; 1} olarak kalır)
+- [x] Malzeme (K-028): **katkısız referans HDPE** olarak kalır; sonuç
+      "katkısız referans HDPE gevrekleşme süresi", ticari (stabilizanlı)
+      ürün ömrü değil. Utrecht'te aylar mertebesi beklenir (üst yüz
+      ~200 MJ/m²·yıl UV-A); konum sıralaması değişmez
+- [x] Florida kabulü (K-028): tahmin/gözlem gevrekleşme süresi oranı
+      **0,67–1,5**, kod çalışmadan önce sabitlendi. Hava: PVGIS-ERA5
+      2016 saatlik (ışınım, T2m, rüzgâr); nem ve uzun dalga TMY'den
 - [ ] Malzeme: yalnız HDPE. Parametreler kaynağıyla ayrı bir veri
       dosyasında (yeni malzeme = veri girişi, kod değil). İkinci malzeme
       yalnız aynı kalitede tutarlı bir veri setiyle
