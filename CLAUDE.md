@@ -72,7 +72,7 @@ kılmaktır.
 src/pantarhei/
   config.py          Pilot bölgenin sabitleri (SITES: "golgeli", "acik"; RD New dönüşümü)
   fetch.py           Ham veriyi tek komutla indirir (python -m pantarhei.fetch)
-  loaders/pvgis.py   PVGIS TMY indirme ve okuma
+  loaders/pvgis.py   PVGIS TMY ve saatlik seri (seriescalc, ERA5) indirme ve okuma
   loaders/ahn.py     AHN DSM/DTM (0,5 m, RD New) indirme ve okuma
   horizon.py         DSM üzerinde 360° ufuk açısı taraması (konum seçimi metriği)
   reproduce_site_selection.py  Konum seçimi sayılarını yeniden üretir -> decisions/evidence/
@@ -100,8 +100,11 @@ src/pantarhei/
   reproduce_sunshine.py  M9 güneşlenme haritası (her gün) + 7. gün örnekleme hatası -> decisions/evidence/, outputs/m9/
   figures.py         M9: README figürleri ([viz]) -> docs/figures/
   demo.py            M9: tek komut demo: indir, yeniden hesapla, commit'li kanıtla PASS/FAIL
+  spectral.py        M10: SPECTRL2 (pvlib) saatlik UV bant oranı, 315–400 → 295–400 / 295–385 nm
+  damage.py          M10: hasar hızı I^p·Arrhenius, ölçüt dozu Q, gevrekleşme süresi, parçalı sıcaklık modeli (yüzey elemanı başına)
+  reproduce_damage.py  M10: Utrecht gevrekleşme süreleri + bant, Florida 2016 doğrulaması -> decisions/evidence/damage.json
 docs/figures/        README görselleri (commit'li; python -m pantarhei.figures ile yeniden üretilir)
-configs/             Girdi dosyaları (m7_placement.toml: kutu, harita alanı, arama)
+configs/             Girdi dosyaları (m7_placement.toml: kutu, harita alanı, arama; materials/: M10 malzeme verisi, kaynaklı)
 tests/               pytest testleri (varsayılan olarak çevrimdışı)
 decisions/           README.md: tek, kısa karar kaydı (kesinleşmiş + açık sorular); m8_decisions.md: M8 seçenekleri
   test_sonuclari.md  Test ve doğrulama sonuçları günlüğü (her taşta en alta yeni bölüm eklenir)
@@ -114,6 +117,9 @@ data/                Ham veri; git dışı (gitignored)
 M9 (portfolyo sürümü, K-025): README baştan yazıldı, `pantarhei.demo` ve
 `pantarhei.figures` eklendi. MVP yol haritası burada biter; sonrası için
 `ROADMAP.md` "MVP sonrası" bölümüne bak, başlamadan kullanıcıya sor.
+M10 (kaynaklı hasar modeli, K-026..K-029): katkısız referans HDPE
+gevrekleşme süresi + Florida 2016 doğrulaması (`reproduce_damage`).
+Sıradaki M11 (iklim senaryoları); veri kaynağı seçimi açık.
 
 ## Kurulum, test, çalıştırma
 
@@ -123,7 +129,7 @@ Python >= 3.11.
 pip install -e ".[dev]"          # numpy, pandas, requests, rasterio, pyproj + pytest, pvlib
 pytest                           # çevrimdışı testler (-m 'not network' varsayılan)
 pytest -m network                # (varsa) internet gerektiren testler
-python -m pantarhei.fetch        # PVGIS TMY + AHN (--half-size 300, M7 haritası --map-half-size 360) -> data/raw (ağ gerekir)
+python -m pantarhei.fetch        # PVGIS TMY + AHN + M10 Florida (ERA5 2016 + TMY) (--half-size 300, M7 haritası --map-half-size 360) -> data/raw (ağ gerekir)
 python -m pantarhei.reproduce_site_selection   # konum seçimi sayıları -> decisions/evidence/
 python -m pantarhei.reproduce_solar_validation # güneş konumu doğrulaması -> decisions/evidence/ (pvlib gerekir)
 python -m pantarhei.reproduce_unshaded_irradiance # gölgesiz yüz ışınımı -> decisions/evidence/
@@ -135,6 +141,7 @@ pip install -e ".[solweig]" && python -m pantarhei.reproduce_solweig  # M6 -> de
 pip install -e ".[viz]" && python -m pantarhei.viz synthetic|day|polar|placement   # görsel doğrulama -> outputs/
 python -m pantarhei.reproduce_sunshine           # M9 güneşlenme haritası + gün örneklemesi hatası (~10 dk; --quick ~1,5 dk)
 python -m pantarhei.figures                      # README figürleri -> docs/figures/ ([viz]; M7/M9 harita çıktıları gerekir)
+python -m pantarhei.reproduce_damage             # M10 hasar modeli + Florida doğrulaması -> decisions/evidence/damage.json (~1 dk; pvlib gerekir)
 python -m pantarhei.demo [--full]                # indir + yeniden hesapla + kanıtla PASS/FAIL (~10 dk; --full +M7)
 ```
 
