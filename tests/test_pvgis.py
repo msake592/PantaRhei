@@ -106,3 +106,37 @@ def test_download_real_tmy(tmp_path):
     tmy = pvgis.load_tmy(path)
     assert len(tmy.data) == 8760
     assert tmy.use_horizon is False
+
+
+def _series_payload(mounting: str, times: list[str], gb: list, gd: list) -> dict:
+    ms = {"two_axis": {}} if mounting == "two_axis" else {"fixed": {"slope": {"value": 0}, "azimuth": {"value": 0}}}
+    return {
+        "inputs": {
+            "location": {"latitude": 25.47, "longitude": -80.48, "elevation": 8.0},
+            "meteo_data": {"radiation_db": "PVGIS-ERA5"},
+            "mounting_system": ms,
+        },
+        "outputs": {"hourly": [
+            {"time": t, "Gb(i)": b, "Gd(i)": d, "Gr(i)": 0.0, "H_sun": 30.0, "T2m": 25.0, "WS10m": 2.0, "Int": 0}
+            for t, b, d in zip(times, gb, gd)
+        ]},
+    }
+
+
+def test_parse_series_combines_horizontal_and_two_axis():
+    times = ["20160803:1630", "20160803:1730"]
+    s = pvgis.parse_series(_series_payload("horizontal", times, [300.0, None], [100.0, 90.0]),
+                           _series_payload("two_axis", times, [600.0, 500.0], [150.0, 140.0]))
+    assert list(s.data["dni_w_m2"]) == [600.0, 500.0]
+    assert s.data["ghi_w_m2"].iloc[0] == 400.0
+    assert math.isnan(s.data["ghi_w_m2"].iloc[1])  # eksik NaN kalır
+    assert s.data.index[0] == pd.Timestamp("2016-08-03 16:30", tz="UTC")
+
+
+def test_parse_series_rejects_mismatch():
+    h = _series_payload("horizontal", ["20160803:1630"], [1.0], [1.0])
+    t = _series_payload("two_axis", ["20160803:1730"], [1.0], [1.0])
+    with pytest.raises(ValueError):
+        pvgis.parse_series(h, t)
+    with pytest.raises(ValueError):
+        pvgis.parse_series(t, t)

@@ -32,6 +32,7 @@ import hashlib
 import itertools
 import json
 import time
+from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
@@ -60,10 +61,17 @@ from pantarhei.loaders.ahn import load_raster
 from pantarhei.placement import Placement
 from pantarhei.reproduce_climate import MAP_HALF_SIZE_M, placement_geometries, site_geometries
 from pantarhei.solar import solar_position, tmy_solar_position
+from pantarhei.surface_temp import ThermalParams
 from pantarhei.spectral import AOD500, OZONE_ATM_CM, UVA_BAND_NM, convert_band, spectrl2_band_ratios
 
 HOURS_PER_YEAR = 8760.0
 FLORIDA_TILTS_DEG = (5.0, 0.0, 45.0)  # ilk = ana (kullanıcı seçimi, M10)
+# Panel ısıl modeli: ilk = ana. "fitted_alpha": etkin α, makalenin panel sıcaklığı
+# istatistiklerine uydurulur (sıcaklık ölçülmüş bir girdidir; gevrekleşme süresi
+# uydurmaya girmez). "utrecht_alpha": yeşil PE kutu varsayımı (K-011, α = 0,80).
+FLORIDA_THERMAL = ("fitted_alpha", "utrecht_alpha")
+UTRECHT_ALPHA = 0.80
+ALPHA_GRID = np.round(np.arange(0.05, 0.951, 0.01), 2)
 SPECTRAL_VARIANTS = {"ozone_0.27": (0.27, AOD500), "ozone_0.35": (0.35, AOD500), "aod_0.05": (OZONE_ATM_CM, 0.05), "aod_0.3": (OZONE_ATM_CM, 0.3)}
 MONTH_NAMES = ("Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara")
 
@@ -206,6 +214,30 @@ def panel_geometry(w: Weather, tilt_deg: float) -> PointGeometry:
     return PointGeometry("panel", normal, 1.0, np.zeros((1, 3)), np.array([(1 + np.cos(b)) / 2]), np.ones((1, h)), beam, cos_t, 0, 0)
 
 
+def panel_temp_stats(temp_c: np.ndarray) -> tuple[float, dict[str, float]]:
+    return float(np.mean(temp_c)), {k: float(100 * np.mean(temp_c > float(k))) for k in ("30", "40", "50")}
+
+
+def fit_panel_absorptance(g: PointGeometry, w: Weather, uv, period: slice, outdoor: dict) -> tuple[float, float]:
+    """Etkin α (ızgara 0,05–0,95, 0,01): ölçülen ortalama (°C) ve %30/40/50 °C üstü süre
+    (yüzde puan) ile model arasındaki farkların karesel ortalamasını en aza indirir.
+
+    En yüksek sıcaklık (tek saatlik uç değer) uydurmaya girmez, kontrol olarak raporlanır.
+    Etkin α; numune α'sını, panel arka yüz koşulunu ve h_c hatasını birlikte taşır.
+    """
+    meas_mean = float(outdoor["panel_temp_mean_c"])
+    meas_above = {k: float(v) for k, v in outdoor["panel_time_above_pct"].items()}
+    best = (float("inf"), float("nan"))
+    for a in ALPHA_GRID:
+        t = point_fields(g, w, uv, replace(ThermalParams(), absorptance=float(a))).temp_c[0][period]
+        m, above = panel_temp_stats(t)
+        err = [m - meas_mean] + [above[k] - meas_above[k] for k in meas_above]
+        rms = float(np.sqrt(np.mean(np.square(err))))
+        if rms < best[0]:
+            best = (rms, float(a))
+    return best[1], best[0]
+
+
 def florida_block(mat: DamageMaterial, raw: Path) -> dict:
     w, extra, info = florida_weather(raw)
     o = mat.outdoor
@@ -221,10 +253,14 @@ def florida_block(mat: DamageMaterial, raw: Path) -> dict:
     ratios = spectrl2_band_ratios(extra.index, w.elevation_deg, extra["sp"].to_numpy(), w.temp_air_c, w.rel_humidity_pct, (band_src, band_meas))
     q = criterion_dose(mat)
     lo, hi = o["acceptance_ratio"]
-    out: dict = {"weather": info, "start_utc": str(start_utc), "start_index": i0, "observed_h": obs_h, "acceptance_ratio": [lo, hi], "tilts": {}}
-    for tilt in FLORIDA_TILTS_DEG:
+    out: dict = {"weather": info, "start_utc": str(start_utc), "start_index": i0, "observed_h": obs_h, "acceptance_ratio": [lo, hi], "runs": {}, "summary": {}}
+    for (thermal_key, tilt) in itertools.product(FLORIDA_THERMAL, FLORIDA_TILTS_DEG):
         g = panel_geometry(w, tilt)
-        f = point_fields(g, w, uv)
+        if thermal_key == "fitted_alpha":
+            alpha, fit_err = fit_panel_absorptance(g, w, uv, slice(i0, i_end), o)
+        else:
+            alpha, fit_err = UTRECHT_ALPHA, None
+        f = point_fields(g, w, uv, replace(ThermalParams(), absorptance=alpha))
         uv_beam = uv.beam_ratio * f.beam
         uv_diff = f.uv - uv_beam
         i_src = convert_band(uv_beam, uv_diff, ratios[band_src])[0]
@@ -242,6 +278,8 @@ def florida_block(mat: DamageMaterial, raw: Path) -> dict:
         share = outside_range_share(rate[: int(np.ceil(pred))], temp[seg][: int(np.ceil(pred))], *mat.lab_temp_range_c)
         mj = lambda a: float(np.sum(a) * 3600e-6)  # noqa: E731
         blk = {
+            "absorptance": alpha,
+            "fit_rms": None if fit_err is None else _r(fit_err, 2),
             "predicted_h": _r(pred, 0),
             "ratio": _r(pred / obs_h, 3),
             "pass": bool(lo <= pred / obs_h <= hi),
@@ -273,16 +311,22 @@ def florida_block(mat: DamageMaterial, raw: Path) -> dict:
                 "air_mean_c": _r(np.mean(w.temp_air_c[i0:i_end])),
             },
         }
-        out["tilts"][f"{tilt:g}"] = blk
-    out["measured_dose_in_source_band_mj_m2"] = _r(
-        o["dose_at_failure_mj_m2"]
-        * float(np.sum(ratios[band_src].beam[i0:i0 + int(obs_h)] * w.ghi_w_m2[i0:i0 + int(obs_h)]))
-        / float(np.sum(ratios[band_meas].beam[i0:i0 + int(obs_h)] * w.ghi_w_m2[i0:i0 + int(obs_h)])),
-        1,
-    )
-    main = out["tilts"][f"{FLORIDA_TILTS_DEG[0]:g}"]
-    out["main"] = {"tilt_deg": FLORIDA_TILTS_DEG[0], "ratio": main["ratio"], "pass": main["pass"]}
-    out["tilt_band_ratio"] = [min(b["ratio"] for b in out["tilts"].values()), max(b["ratio"] for b in out["tilts"].values())]
+        out["runs"].setdefault(thermal_key, {})[f"{tilt:g}"] = blk
+        if thermal_key == FLORIDA_THERMAL[0] and tilt == FLORIDA_TILTS_DEG[0]:
+            n = int(obs_h)
+            out["measured_dose_in_source_band_mj_m2"] = _r(
+                o["dose_at_failure_mj_m2"] * float(np.sum(i_src[i0:i0 + n])) / float(np.sum(i_meas[i0:i0 + n])), 1
+            )
+    for tk, runs in out["runs"].items():
+        main = runs[f"{FLORIDA_TILTS_DEG[0]:g}"]
+        out["summary"][tk] = {
+            "tilt_deg": FLORIDA_TILTS_DEG[0],
+            "ratio": main["ratio"],
+            "ratio_band": main["ratio_band"],
+            "pass": main["pass"],
+            "tilt_band_ratio": [min(b["ratio"] for b in runs.values()), max(b["ratio"] for b in runs.values())],
+        }
+    out["main"] = {"thermal": FLORIDA_THERMAL[0], **out["summary"][FLORIDA_THERMAL[0]]}
     return out
 
 
@@ -370,7 +414,7 @@ def main(argv: list[str] | None = None) -> None:
     uv = w.uv()
     r_main = ratio_cache[id(w)]
     florida = florida_block(mat, args.raw)
-    print("florida", florida["main"], florida["tilt_band_ratio"])
+    print("florida", florida["summary"])
 
     evidence = {
         "milestone": "M10",
