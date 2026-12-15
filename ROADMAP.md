@@ -210,21 +210,32 @@ gölgeli konumda 64 saat az. Kanıt: `decisions/evidence/climate.json`.
 **Bitti:** iki konum/yerleşim için göreceli bozunma indeksi üretiliyor;
 varsayımlar ve kaynaklar yazılı.
 
-## M9 – Karşılaştırma, görselleştirme, portfolyo sürümü ⬜
+## M9 – Karşılaştırma, görselleştirme, portfolyo sürümü ✅
 
-- [ ] "B'de yıllık doğrudan ışınım %X daha düşük" çıktısı, yüz bazında
-- [ ] M7 (yerleştirme) ve M8 (iklim/bozunma) çıktılarını da kapsar: yıllık doz haritası, bozunma indeksi karşılaştırması
-- [ ] Portfolyo animasyonu: iki konum yan yana, güneş yolu diyagramı;
-      isteğe bağlı yıllık güneşlenme saati ısı haritası (M4'teki harita
-      gölgesiyle; K-016)
-- [ ] Sınırlamalar bölümü: yalnızca doğrudan ışınım; açık/gölgeli farkı
-      abartılı; TMY uç değerleri yumuşatır; sonuç maruziyettir, bozunma
-      veya ömür tahmini değil; tek bölge;
-      AHN yapraksız dönemde toplandı (K-008, K-009); DSM'in "piksel = tam
-      sütun" modeli yere yakın alıcıda kabadır, noktasal örnekleyen
-      SOLWEIG'den farkı raporlanır (K-022)
+K-025. `python -m pantarhei.demo`, `python -m pantarhei.figures`,
+`python -m pantarhei.reproduce_sunshine`.
 
-**Bitti:** README'yi izleyen biri demoyu çalıştırıp aynı sonucu alıyor.
+- [x] "B'de yıllık doğrudan ışınım %X daha düşük" çıktısı, yüz bazında
+      (README tablosu, `docs/figures/headline.png`, `faces.png`; demo
+      sonunda basılır)
+- [x] M7 (yerleştirme) ve M8 (iklim/bozunma) çıktılarını da kapsar: yıllık
+      doz haritası (`placement_map.png`), bozunma indeksi karşılaştırması
+      (`headline.png`, `faces.png`)
+- [x] Portfolyo animasyonu: iki konum yan yana, 21 Haziran ve 21 Aralık
+      (`two_sites.gif`); güneş yolu diyagramı (`sun_path_horizon.png`);
+      yıllık güneşlenme saati ısı haritası (`sunshine_map.png`, harita
+      gölgesi K-016, bölge-kısıtlı `shadow_map(region=...)`)
+- [x] Gün örneklemesi hatası ölçüldü (her 7. gün − her gün): geometrik
+      saat dayanıklı, DNI ağırlıklı doz değil (bkz. `decisions/test_sonuclari.md`)
+- [x] Sınırlamalar bölümü (README): yalnızca doğrudan ışınımın farkı
+      abartması; TMY; maruziyet, ömür değil; tek bölge; AHN yapraksız
+      (K-008, K-009); "piksel = tam sütun" ve SOLWEIG farkı (K-022);
+      harita park dışını da içerir; güneşlenme saati bulutu görmez
+- [x] Tek komut demo: veriyi indirir, M5/M8/M9'u yeniden hesaplar,
+      commit'li kanıtla karşılaştırıp PASS/FAIL basar
+
+**Bitti:** README'yi izleyen biri demoyu çalıştırıp aynı sonucu alıyor
+(temiz klonda `python -m pantarhei.demo` → PASS).
 
 ---
 
@@ -233,3 +244,95 @@ varsayımlar ve kaynaklar yazılı.
 Aşama 2 (difüz, UV, yüzey sıcaklığı) M8'e alındı. Sonrası (bkz.
 `README.md`): kaynaklı malzeme parametreleriyle hasar modeli → iklim
 senaryoları.
+Sıra K-003'e uyar: önce hasar modeli (M10), sonra iklim senaryoları
+(M11). M10'un 0. adımı tutmazsa M11 göreceli indeksle öne alınabilir.
+Taşlar taslaktır; ⬜ "açık" işaretli seçimler kullanıcı karar verene
+kadar kesinleşmiş sayılmaz.
+
+## M10 – Kaynaklı hasar modeli (tek malzeme) ⬜
+
+Amaç: M8'in göreceli bozunma indeksini, kaynaklı bir doz–hasar
+ilişkisiyle bir hasar ölçütüne ulaşma süresine (yıl) çevirmek. Sonuç
+tek sayı değil, belirsizlik bandıyla verilir. K-001/K-002 bu taşta
+yeni bir karar satırıyla güncellenir.
+
+Kaynaklar (hakemli, aynı laboratuvar, aynı malzeme):
+- Fairbrother ve ark. 2019, Polym. Degrad. Stab. 165, 153–160 (NIST
+  SPHERE, HDPE; 30/40/50 °C × UV şiddeti; doz–hasar ilişkileri,
+  fototermal aktivasyon enerjileri; **Güney Florida dış ortam
+  maruziyeti**)
+- Hsueh ve ark. 2020, Polym. Degrad. Stab. 174 (aynı HDPE; kopma
+  uzamasında p = 0,54; karbonilde Ea ≈ 86 kJ/mol)
+- Gu ve ark. 2008, *Service Life Prediction for Polymeric Materials*,
+  Springer (laboratuvar–dış ortam bağlama yöntemi: toplam etkin doz,
+  toplanabilirlik, karşılıklılık)
+- Standartlar parametre değil yöntem verir: ISO 4892, ASTM G154/G155.
+  ASTM G151-19 §4.1.3 laboratuvar saatinden dış ortam yılına "hızlanma
+  faktörü" önermez; bu kısayol kullanılmaz.
+
+- [x] 0. Tam metin kontrolü (PMC11494731): sayılar var. Katkısız HDPE
+      (DOW DGDB-2480, 0,73 mm); gevreklik = kopma uzaması < %20;
+      laboratuvar dozu (295–400 nm, 61 W/m²) 50/40/30 °C → 41,6 / 88,4 /
+      98,8 MJ/m²; Florida (Homestead, 2016) 1512 h, 56,7 MJ/m²
+      (295–385 nm), panel ort. 29 °C, en çok 54 °C. Not: Hsueh 2020'nin
+      kopma uzaması için verdiği p = 0,54 aslında modülün değeri;
+      Tablo 2'de kopma uzaması p = 0,79 (0,05), Ea = 30,2 (0,5) kJ/mol
+- [x] Derinlik (K-026): **B, tek ölçütle kalibre**: ömür = ölçüt dozu /
+      konumun yıllık etkin dozu. A (göreceli kalır) 0. adım tutmazsa
+      geri dönüş; C (mekanistik) kapsam dışı
+- [x] Hasar ölçütü (K-027): **kopma uzaması < %20 (gevrek kırılma)**
+- [ ] UV bandı dönüşümü: saatlik SPECTRL2 (pvlib) bant oranı, hem bizim
+      dozlara (315–400 → 300–400 nm, kaba kontrolde ×1,016–1,031) hem
+      Florida dozuna (295–385 → 295–400, ~%76 kapsama: 56,7 → ~74 MJ/m²).
+      Varsayım: açık gök oranı bulutlu saatlerde de geçerli
+- [ ] Sıcaklık: ana hesap Ea = 30,2 kJ/mol; duyarlılık üç sıcaklık
+      dozundan parçalı model; hasarın 30–50 °C dışında biriken payı
+      raporlanır
+- [ ] p = 0,79 (0,05) (M8 göreceli indeksi p ∈ {0,7; 1} olarak kalır)
+- [x] Malzeme (K-028): **katkısız referans HDPE** olarak kalır; sonuç
+      "katkısız referans HDPE gevrekleşme süresi", ticari (stabilizanlı)
+      ürün ömrü değil. Utrecht'te aylar mertebesi beklenir (üst yüz
+      ~200 MJ/m²·yıl UV-A); konum sıralaması değişmez
+- [x] Florida kabulü (K-028): tahmin/gözlem gevrekleşme süresi oranı
+      **0,67–1,5**, kod çalışmadan önce sabitlendi. Hava: PVGIS-ERA5
+      2016 saatlik (ışınım, T2m, rüzgâr); nem ve uzun dalga TMY'den
+- [ ] Malzeme: yalnız HDPE. Parametreler kaynağıyla ayrı bir veri
+      dosyasında (yeni malzeme = veri girişi, kod değil). İkinci malzeme
+      yalnız aynı kalitede tutarlı bir veri setiyle
+- [ ] Hasar fonksiyonu yüzey elemanı başına (nokta UV ve sıcaklık zaman
+      serisi), sonra yüz ortalaması (Arrhenius doğrusal değil, M8 ile
+      aynı sıra). Kutu yüzüne bağlanmaz
+- [ ] Belirsizlik: Ea × p × ölçüt dozu bandı; konumlar arası oran ve
+      mutlak süre ayrı raporlanır
+- [ ] Doğrulama: aynı zincir Miami PVGIS TMY ile çalıştırılır, Florida
+      dış ortam süresiyle karşılaştırılır (bağımsız referans)
+- [ ] Sınırlar yazılır: laboratuvar 30–50 °C, Utrecht yüzeyleri çoğu
+      zaman daha soğuk (Arrhenius dış değerleme); SPHERE spektrumu ≠
+      güneş UV'si; kalın cidarda hasar yüzeyde (ölçüt "yüzey
+      gevrekleşmesi"); ıslaklık ve yağmur modele girmez
+
+**Bitti:** iki konum için HDPE ölçüt süresi bantla üretiliyor; Florida
+karşılaştırması raporlanmış; kaynaklar ve sınırlar yazılı; README
+"Limitations" güncel.
+
+## M11 – İklim senaryoları ⬜
+
+Amaç: aynı zinciri gelecekteki iklimle çalıştırıp (M10 varsa) ölçüt
+süresinin, yoksa göreceli indeksin nasıl değiştiğini göstermek.
+
+- [ ] ⬜ açık: iklim verisi kaynağı (ör. KNMI'23 senaryoları; gelecek
+      TMY üretme yöntemi). Seçenekler bu taşa başlarken sunulur
+- [ ] Sıcaklık artışı Arrhenius'u kalibrasyon aralığından daha da
+      uzaklaştırabilir; geçerlilik aralığı M10'dan alınır ve aşılan
+      saatler raporlanır
+
+**Bitti:** en az bir senaryo için iki konumun sonucu, bugünkü TMY'ye
+göre fark olarak raporlanmış; veri kaynağı ve yöntem kayıtlı.
+
+## Sonra (sırasız): nesne şekli
+
+Hasar modeli yüzey elemanı başına çalıştığı için şekil değişikliği
+sonradan modüler eklenebilir; M10'da ek iş gerekmez. Gerekecekler:
+girintili şekillerde nesnenin kendi gölgesi (`dose.py` dışbükeylik
+varsayar), nesnenin kendi parçalarının SVF'ye etkisi, dikdörtgen
+olmayan taban izi (`placement.py`), eğik yüzler (K-010).
