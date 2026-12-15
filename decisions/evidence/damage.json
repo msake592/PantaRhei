@@ -1,0 +1,1004 @@
+{
+  "band_ratio_utrecht_295_400_over_315_400": {
+    "beam_weighted": 1.0101,
+    "diffuse_weighted": 1.0255
+  },
+  "decisions": [
+    "K-026",
+    "K-027",
+    "K-028",
+    "K-024",
+    "K-019",
+    "K-002"
+  ],
+  "florida": {
+    "acceptance_ratio": [
+      0.67,
+      1.5
+    ],
+    "main": {
+      "pass": false,
+      "ratio": 0.5,
+      "tilt_deg": 5.0
+    },
+    "measured_dose_in_source_band_mj_m2": 78.7,
+    "observed_h": 1512.0,
+    "start_index": 5164,
+    "start_utc": "2016-08-03 04:00:00+00:00",
+    "tilt_band_ratio": [
+      0.5,
+      0.632
+    ],
+    "tilts": {
+      "0": {
+        "damage_share_above_50c_pct": 70.2,
+        "damage_share_below_30c_pct": 1.3,
+        "pass": false,
+        "predicted_h": 758.0,
+        "predicted_h_band": [
+          563.0,
+          1017.0
+        ],
+        "predicted_h_piecewise": 443.0,
+        "ratio": 0.501,
+        "ratio_band": [
+          0.372,
+          0.673
+        ],
+        "ratio_piecewise": 0.293,
+        "temperature_check": {
+          "air_mean_c": 27.1,
+          "measured_max_c": 54.0,
+          "measured_mean_c": 29.0,
+          "measured_min_c": 14.0,
+          "measured_time_above_pct": {
+            "30": 35.0,
+            "40": 14.0,
+            "50": 1.0
+          },
+          "model_max_c": 80.5,
+          "model_mean_c": 33.9,
+          "model_min_c": 18.1,
+          "model_time_above_pct": {
+            "30": 41.4,
+            "40": 29.0,
+            "50": 16.2
+          }
+        },
+        "uv_check": {
+          "full_period_h": 1992,
+          "measured_295_385_mj_m2_first_1512h": 56.7,
+          "measured_295_385_mj_m2_full_period": 79.0,
+          "model_295_385_mj_m2_first_1512h": 57.8,
+          "model_295_385_mj_m2_full_period": 72.3,
+          "model_295_400_mj_m2_first_1512h": 75.0,
+          "model_315_400_mj_m2_first_1512h": 73.1,
+          "model_max_295_400_w_m2": 57.6
+        }
+      },
+      "45": {
+        "damage_share_above_50c_pct": 65.0,
+        "damage_share_below_30c_pct": 1.2,
+        "pass": false,
+        "predicted_h": 955.0,
+        "predicted_h_band": [
+          782.0,
+          1143.0
+        ],
+        "predicted_h_piecewise": 593.0,
+        "ratio": 0.632,
+        "ratio_band": [
+          0.517,
+          0.756
+        ],
+        "ratio_piecewise": 0.392,
+        "temperature_check": {
+          "air_mean_c": 27.1,
+          "measured_max_c": 54.0,
+          "measured_mean_c": 29.0,
+          "measured_min_c": 14.0,
+          "measured_time_above_pct": {
+            "30": 35.0,
+            "40": 14.0,
+            "50": 1.0
+          },
+          "model_max_c": 79.1,
+          "model_mean_c": 34.0,
+          "model_min_c": 18.3,
+          "model_time_above_pct": {
+            "30": 41.8,
+            "40": 29.1,
+            "50": 17.0
+          }
+        },
+        "uv_check": {
+          "full_period_h": 1992,
+          "measured_295_385_mj_m2_first_1512h": 56.7,
+          "measured_295_385_mj_m2_full_period": 79.0,
+          "model_295_385_mj_m2_first_1512h": 51.6,
+          "model_295_385_mj_m2_full_period": 67.7,
+          "model_295_400_mj_m2_first_1512h": 67.0,
+          "model_315_400_mj_m2_first_1512h": 65.3,
+          "model_max_295_400_w_m2": 56.1
+        }
+      },
+      "5": {
+        "damage_share_above_50c_pct": 70.5,
+        "damage_share_below_30c_pct": 1.2,
+        "pass": false,
+        "predicted_h": 756.0,
+        "predicted_h_band": [
+          543.0,
+          976.0
+        ],
+        "predicted_h_piecewise": 424.0,
+        "ratio": 0.5,
+        "ratio_band": [
+          0.359,
+          0.645
+        ],
+        "ratio_piecewise": 0.281,
+        "temperature_check": {
+          "air_mean_c": 27.1,
+          "measured_max_c": 54.0,
+          "measured_mean_c": 29.0,
+          "measured_min_c": 14.0,
+          "measured_time_above_pct": {
+            "30": 35.0,
+            "40": 14.0,
+            "50": 1.0
+          },
+          "model_max_c": 81.3,
+          "model_mean_c": 34.1,
+          "model_min_c": 18.1,
+          "model_time_above_pct": {
+            "30": 41.6,
+            "40": 29.4,
+            "50": 16.8
+          }
+        },
+        "uv_check": {
+          "full_period_h": 1992,
+          "measured_295_385_mj_m2_first_1512h": 56.7,
+          "measured_295_385_mj_m2_full_period": 79.0,
+          "model_295_385_mj_m2_first_1512h": 58.5,
+          "model_295_385_mj_m2_full_period": 73.6,
+          "model_295_400_mj_m2_first_1512h": 76.0,
+          "model_315_400_mj_m2_first_1512h": 74.0,
+          "model_max_295_400_w_m2": 58.4
+        }
+      }
+    },
+    "weather": {
+      "missing": {
+        "dhi_w_m2": 0,
+        "dni_w_m2": 0,
+        "ghi_w_m2": 0,
+        "sun_height_deg": 0,
+        "temp_air_c": 0,
+        "wind_speed_m_s": 0
+      },
+      "radiation_db": "PVGIS-ERA5",
+      "series_hours": 8784,
+      "series_location": [
+        25.4687,
+        -80.4776,
+        8.0
+      ],
+      "sun_height_vs_pvgis_h_sun_deg": {
+        "max_abs": 0.455,
+        "mean": -0.041
+      },
+      "tmy_radiation_db": "PVGIS-ERA5"
+    }
+  },
+  "inputs": {
+    "florida_tilts_deg": [
+      5.0,
+      0.0,
+      45.0
+    ],
+    "material_file": "configs/materials/hdpe_ref_fairbrother2019.toml",
+    "material_sha256": "c3deb438dbe4f7cf2de58a2de309bb56ac70f81e8678f75513aa04c0139ed4a0",
+    "spectrl2": {
+      "aod500": 0.1,
+      "note": "295 nm -> 300 nm (SPECTRL2 grid start)",
+      "ozone_atm_cm": 0.31,
+      "uva_band_nm": [
+        315.0,
+        400.0
+      ]
+    },
+    "tmy": "pvgis_tmy_usehorizon0.json",
+    "tmy_sha256": "73d5835573c5e7d20c3619a7876a87e2271420d47e488206ec481068d1880c8d"
+  },
+  "material": {
+    "band_nm": [
+      295.0,
+      400.0
+    ],
+    "criterion": "kopma uzaması < %20 (gevrek kırılma)",
+    "criterion_dose_q_by_lab_point": {
+      "30C": 11608.0,
+      "40C": 15227.0,
+      "50C": 10260.0
+    },
+    "criterion_dose_q_gmean": 12195.0,
+    "ea_kj_mol": [
+      30.2,
+      0.5
+    ],
+    "key": "hdpe_ref",
+    "lab_irradiance_w_m2": [
+      60.19,
+      60.19,
+      60.19
+    ],
+    "label": "unstabilized reference HDPE",
+    "p": [
+      0.79,
+      0.05
+    ],
+    "piecewise_segment_ea_kj_mol": [
+      8.8,
+      63.4
+    ],
+    "q_unit": "(W/m2)^p h, T_ref 30 C",
+    "source": "Fairbrother ve ark. 2019, Polym. Degrad. Stab. 165:153–160 (PMC11494731)"
+  },
+  "milestone": "M10",
+  "relative": {
+    "golgeli_vs_acik_time_ratio": {
+      "area_mean": 1.137,
+      "bati": 2.005,
+      "dogu": 0.935,
+      "guney": 1.178,
+      "kuzey": 0.843,
+      "ust": 1.055
+    },
+    "m7_en_az_vs_en_cok_time_ratio": {
+      "area_mean": 4.609,
+      "bati": 4.029,
+      "dogu": 3.524,
+      "guney": 22.291,
+      "kuzey": 4.123,
+      "ust": 3.859
+    }
+  },
+  "results": {
+    "acik": {
+      "box": {
+        "area_mean_years": 0.64,
+        "first_face": "ust",
+        "first_face_years": 0.343,
+        "first_face_years_band": [
+          0.273,
+          0.448
+        ]
+      },
+      "faces": {
+        "bati": {
+          "damage_share_above_50c_pct": 19.3,
+          "damage_share_below_30c_pct": 35.5,
+          "days": 227.0,
+          "days_by_start_month": {
+            "Ara": 228.0,
+            "Ağu": 296.0,
+            "Eki": 277.0,
+            "Eyl": 295.0,
+            "Haz": 138.0,
+            "Kas": 256.0,
+            "Mar": 147.0,
+            "May": 117.0,
+            "Nis": 132.0,
+            "Oca": 198.0,
+            "Tem": 286.0,
+            "Şub": 170.0
+          },
+          "n_elements": 24,
+          "uv_295_400_kwh_m2": 30.54,
+          "uv_295_400_mj_m2": 109.9,
+          "years": 0.621,
+          "years_band": [
+            0.484,
+            0.83
+          ],
+          "years_fastest_element": 0.617,
+          "years_piecewise": 0.502,
+          "years_slowest_element": 0.626
+        },
+        "dogu": {
+          "damage_share_above_50c_pct": 15.8,
+          "damage_share_below_30c_pct": 43.9,
+          "days": 317.0,
+          "days_by_start_month": {
+            "Ara": 278.0,
+            "Ağu": 338.0,
+            "Eki": 327.0,
+            "Eyl": 340.0,
+            "Haz": 337.0,
+            "Kas": 306.0,
+            "Mar": 198.0,
+            "May": 328.0,
+            "Nis": 197.0,
+            "Oca": 248.0,
+            "Tem": 342.0,
+            "Şub": 221.0
+          },
+          "n_elements": 24,
+          "uv_295_400_kwh_m2": 22.76,
+          "uv_295_400_mj_m2": 81.9,
+          "years": 0.869,
+          "years_band": [
+            0.668,
+            1.176
+          ],
+          "years_fastest_element": 0.834,
+          "years_piecewise": 0.712,
+          "years_slowest_element": 0.913
+        },
+        "guney": {
+          "damage_share_above_50c_pct": 12.3,
+          "damage_share_below_30c_pct": 33.8,
+          "days": 183.0,
+          "days_by_start_month": {
+            "Ara": 203.0,
+            "Ağu": 220.0,
+            "Eki": 223.0,
+            "Eyl": 229.0,
+            "Haz": 138.0,
+            "Kas": 220.0,
+            "Mar": 146.0,
+            "May": 134.0,
+            "Nis": 140.0,
+            "Oca": 181.0,
+            "Tem": 186.0,
+            "Şub": 161.0
+          },
+          "n_elements": 48,
+          "uv_295_400_kwh_m2": 39.31,
+          "uv_295_400_mj_m2": 141.5,
+          "years": 0.502,
+          "years_band": [
+            0.393,
+            0.667
+          ],
+          "years_fastest_element": 0.5,
+          "years_piecewise": 0.438,
+          "years_slowest_element": 0.504
+        },
+        "kuzey": {
+          "damage_share_above_50c_pct": 0.0,
+          "damage_share_below_30c_pct": 96.0,
+          "days": 889.0,
+          "days_by_start_month": {
+            "Ara": 930.0,
+            "Ağu": 988.0,
+            "Eki": 979.0,
+            "Eyl": 993.0,
+            "Haz": 804.0,
+            "Kas": 957.0,
+            "Mar": 848.0,
+            "May": 808.0,
+            "Nis": 824.0,
+            "Oca": 901.0,
+            "Tem": 828.0,
+            "Şub": 872.0
+          },
+          "n_elements": 48,
+          "uv_295_400_kwh_m2": 9.96,
+          "uv_295_400_mj_m2": 35.9,
+          "years": 2.434,
+          "years_band": [
+            1.736,
+            3.56
+          ],
+          "years_fastest_element": 2.225,
+          "years_piecewise": 1.695,
+          "years_slowest_element": 2.664
+        },
+        "ust": {
+          "damage_share_above_50c_pct": 19.3,
+          "damage_share_below_30c_pct": 30.2,
+          "days": 125.0,
+          "days_by_start_month": {
+            "Ara": 182.0,
+            "Ağu": 241.0,
+            "Eki": 231.0,
+            "Eyl": 247.0,
+            "Haz": 54.0,
+            "Kas": 209.0,
+            "Mar": 98.0,
+            "May": 60.0,
+            "Nis": 73.0,
+            "Oca": 152.0,
+            "Tem": 63.0,
+            "Şub": 123.0
+          },
+          "n_elements": 32,
+          "uv_295_400_kwh_m2": 59.04,
+          "uv_295_400_mj_m2": 212.6,
+          "years": 0.343,
+          "years_band": [
+            0.273,
+            0.448
+          ],
+          "years_fastest_element": 0.341,
+          "years_piecewise": 0.287,
+          "years_slowest_element": 0.345
+        }
+      }
+    },
+    "golgeli": {
+      "box": {
+        "area_mean_years": 0.727,
+        "first_face": "ust",
+        "first_face_years": 0.362,
+        "first_face_years_band": [
+          0.288,
+          0.472
+        ]
+      },
+      "faces": {
+        "bati": {
+          "damage_share_above_50c_pct": 13.7,
+          "damage_share_below_30c_pct": 45.8,
+          "days": 454.0,
+          "days_by_start_month": {
+            "Ara": 523.0,
+            "Ağu": 434.0,
+            "Eki": 572.0,
+            "Eyl": 577.0,
+            "Haz": 406.0,
+            "Kas": 551.0,
+            "Mar": 440.0,
+            "May": 411.0,
+            "Nis": 425.0,
+            "Oca": 493.0,
+            "Tem": 412.0,
+            "Şub": 465.0
+          },
+          "n_elements": 24,
+          "uv_295_400_kwh_m2": 15.6,
+          "uv_295_400_mj_m2": 56.2,
+          "years": 1.245,
+          "years_band": [
+            0.947,
+            1.703
+          ],
+          "years_fastest_element": 1.135,
+          "years_piecewise": 0.989,
+          "years_slowest_element": 3.382
+        },
+        "dogu": {
+          "damage_share_above_50c_pct": 14.8,
+          "damage_share_below_30c_pct": 44.2,
+          "days": 296.0,
+          "days_by_start_month": {
+            "Ara": 264.0,
+            "Ağu": 333.0,
+            "Eki": 317.0,
+            "Eyl": 328.0,
+            "Haz": 326.0,
+            "Kas": 292.0,
+            "Mar": 180.0,
+            "May": 210.0,
+            "Nis": 162.0,
+            "Oca": 234.0,
+            "Tem": 331.0,
+            "Şub": 205.0
+          },
+          "n_elements": 24,
+          "uv_295_400_kwh_m2": 24.63,
+          "uv_295_400_mj_m2": 88.7,
+          "years": 0.812,
+          "years_band": [
+            0.625,
+            1.099
+          ],
+          "years_fastest_element": 0.776,
+          "years_piecewise": 0.669,
+          "years_slowest_element": 0.858
+        },
+        "guney": {
+          "damage_share_above_50c_pct": 13.8,
+          "damage_share_below_30c_pct": 32.1,
+          "days": 216.0,
+          "days_by_start_month": {
+            "Ara": 227.0,
+            "Ağu": 253.0,
+            "Eki": 258.0,
+            "Eyl": 252.0,
+            "Haz": 198.0,
+            "Kas": 245.0,
+            "Mar": 166.0,
+            "May": 160.0,
+            "Nis": 156.0,
+            "Oca": 203.0,
+            "Tem": 247.0,
+            "Şub": 181.0
+          },
+          "n_elements": 48,
+          "uv_295_400_kwh_m2": 32.27,
+          "uv_295_400_mj_m2": 116.2,
+          "years": 0.591,
+          "years_band": [
+            0.462,
+            0.787
+          ],
+          "years_fastest_element": 0.547,
+          "years_piecewise": 0.515,
+          "years_slowest_element": 28.962
+        },
+        "kuzey": {
+          "damage_share_above_50c_pct": 0.0,
+          "damage_share_below_30c_pct": 95.8,
+          "days": 749.0,
+          "days_by_start_month": {
+            "Ara": 820.0,
+            "Ağu": 740.0,
+            "Eki": 765.0,
+            "Eyl": 744.0,
+            "Haz": 738.0,
+            "Kas": 827.0,
+            "Mar": 761.0,
+            "May": 744.0,
+            "Nis": 748.0,
+            "Oca": 799.0,
+            "Tem": 738.0,
+            "Şub": 777.0
+          },
+          "n_elements": 48,
+          "uv_295_400_kwh_m2": 12.38,
+          "uv_295_400_mj_m2": 44.6,
+          "years": 2.051,
+          "years_band": [
+            1.478,
+            2.969
+          ],
+          "years_fastest_element": 1.984,
+          "years_piecewise": 1.426,
+          "years_slowest_element": 2.147
+        },
+        "ust": {
+          "damage_share_above_50c_pct": 19.9,
+          "damage_share_below_30c_pct": 30.1,
+          "days": 132.0,
+          "days_by_start_month": {
+            "Ara": 185.0,
+            "Ağu": 248.0,
+            "Eki": 237.0,
+            "Eyl": 249.0,
+            "Haz": 58.0,
+            "Kas": 213.0,
+            "Mar": 99.0,
+            "May": 62.0,
+            "Nis": 77.0,
+            "Oca": 156.0,
+            "Tem": 67.0,
+            "Şub": 126.0
+          },
+          "n_elements": 32,
+          "uv_295_400_kwh_m2": 55.63,
+          "uv_295_400_mj_m2": 200.3,
+          "years": 0.362,
+          "years_band": [
+            0.288,
+            0.472
+          ],
+          "years_fastest_element": 0.36,
+          "years_piecewise": 0.3,
+          "years_slowest_element": 0.363
+        }
+      }
+    },
+    "m7_en_az": {
+      "box": {
+        "area_mean_years": 2.694,
+        "first_face": "ust",
+        "first_face_years": 1.286,
+        "first_face_years_band": [
+          0.962,
+          1.791
+        ]
+      },
+      "faces": {
+        "bati": {
+          "damage_share_above_50c_pct": 0.0,
+          "damage_share_below_30c_pct": 98.7,
+          "days": 2262.0,
+          "days_by_start_month": {
+            "Ara": 2340.0,
+            "Ağu": 2234.0,
+            "Eki": 2380.0,
+            "Eyl": 2349.0,
+            "Haz": 2225.0,
+            "Kas": 2365.0,
+            "Mar": 2263.0,
+            "May": 2231.0,
+            "Nis": 2244.0,
+            "Oca": 2313.0,
+            "Tem": 2225.0,
+            "Şub": 2287.0
+          },
+          "n_elements": 24,
+          "uv_295_400_kwh_m2": 3.27,
+          "uv_295_400_mj_m2": 11.8,
+          "years": 6.198,
+          "years_band": [
+            4.169,
+            9.61
+          ],
+          "years_fastest_element": 5.648,
+          "years_piecewise": 4.139,
+          "years_slowest_element": 7.005
+        },
+        "dogu": {
+          "damage_share_above_50c_pct": 19.9,
+          "damage_share_below_30c_pct": 48.8,
+          "days": 635.0,
+          "days_by_start_month": {
+            "Ara": 606.0,
+            "Ağu": 694.0,
+            "Eki": 662.0,
+            "Eyl": 682.0,
+            "Haz": 672.0,
+            "Kas": 634.0,
+            "Mar": 522.0,
+            "May": 485.0,
+            "Nis": 499.0,
+            "Oca": 576.0,
+            "Tem": 687.0,
+            "Şub": 547.0
+          },
+          "n_elements": 24,
+          "uv_295_400_kwh_m2": 10.45,
+          "uv_295_400_mj_m2": 37.6,
+          "years": 1.74,
+          "years_band": [
+            1.308,
+            2.405
+          ],
+          "years_fastest_element": 1.525,
+          "years_piecewise": 1.332,
+          "years_slowest_element": 2.044
+        },
+        "guney": {
+          "damage_share_above_50c_pct": 0.2,
+          "damage_share_below_30c_pct": 98.2,
+          "days": 6782.0,
+          "days_by_start_month": {
+            "Ara": 6792.0,
+            "Ağu": 6859.0,
+            "Eki": 6843.0,
+            "Eyl": 6858.0,
+            "Haz": 6689.0,
+            "Kas": 6818.0,
+            "Mar": 6711.0,
+            "May": 6680.0,
+            "Nis": 6691.0,
+            "Oca": 6764.0,
+            "Tem": 6843.0,
+            "Şub": 6735.0
+          },
+          "n_elements": 48,
+          "uv_295_400_kwh_m2": 0.81,
+          "uv_295_400_mj_m2": 2.9,
+          "years": 18.582,
+          "years_band": [
+            11.684,
+            30.81
+          ],
+          "years_fastest_element": 15.15,
+          "years_piecewise": 12.45,
+          "years_slowest_element": 22.01
+        },
+        "kuzey": {
+          "damage_share_above_50c_pct": 0.0,
+          "damage_share_below_30c_pct": 96.7,
+          "days": 867.0,
+          "days_by_start_month": {
+            "Ara": 919.0,
+            "Ağu": 960.0,
+            "Eki": 969.0,
+            "Eyl": 981.0,
+            "Haz": 793.0,
+            "Kas": 945.0,
+            "Mar": 838.0,
+            "May": 799.0,
+            "Nis": 815.0,
+            "Oca": 890.0,
+            "Tem": 805.0,
+            "Şub": 862.0
+          },
+          "n_elements": 48,
+          "uv_295_400_kwh_m2": 10.35,
+          "uv_295_400_mj_m2": 37.2,
+          "years": 2.377,
+          "years_band": [
+            1.698,
+            3.469
+          ],
+          "years_fastest_element": 2.283,
+          "years_piecewise": 1.65,
+          "years_slowest_element": 2.469
+        },
+        "ust": {
+          "damage_share_above_50c_pct": 4.8,
+          "damage_share_below_30c_pct": 79.2,
+          "days": 469.0,
+          "days_by_start_month": {
+            "Ara": 543.0,
+            "Ağu": 532.0,
+            "Eki": 593.0,
+            "Eyl": 603.0,
+            "Haz": 403.0,
+            "Kas": 570.0,
+            "Mar": 460.0,
+            "May": 416.0,
+            "Nis": 434.0,
+            "Oca": 513.0,
+            "Tem": 414.0,
+            "Şub": 485.0
+          },
+          "n_elements": 32,
+          "uv_295_400_kwh_m2": 20.21,
+          "uv_295_400_mj_m2": 72.8,
+          "years": 1.286,
+          "years_band": [
+            0.962,
+            1.791
+          ],
+          "years_fastest_element": 1.124,
+          "years_piecewise": 0.919,
+          "years_slowest_element": 1.473
+        }
+      }
+    },
+    "m7_en_cok": {
+      "box": {
+        "area_mean_years": 0.585,
+        "first_face": "ust",
+        "first_face_years": 0.333,
+        "first_face_years_band": [
+          0.266,
+          0.435
+        ]
+      },
+      "faces": {
+        "bati": {
+          "damage_share_above_50c_pct": 0.0,
+          "damage_share_below_30c_pct": 88.1,
+          "days": 562.0,
+          "days_by_start_month": {
+            "Ara": 580.0,
+            "Ağu": 653.0,
+            "Eki": 633.0,
+            "Eyl": 650.0,
+            "Haz": 460.0,
+            "Kas": 608.0,
+            "Mar": 496.0,
+            "May": 459.0,
+            "Nis": 473.0,
+            "Oca": 550.0,
+            "Tem": 619.0,
+            "Şub": 521.0
+          },
+          "n_elements": 24,
+          "uv_295_400_kwh_m2": 16.43,
+          "uv_295_400_mj_m2": 59.2,
+          "years": 1.538,
+          "years_band": [
+            1.129,
+            2.186
+          ],
+          "years_fastest_element": 1.524,
+          "years_piecewise": 1.125,
+          "years_slowest_element": 1.554
+        },
+        "dogu": {
+          "damage_share_above_50c_pct": 14.1,
+          "damage_share_below_30c_pct": 32.5,
+          "days": 180.0,
+          "days_by_start_month": {
+            "Ara": 202.0,
+            "Ağu": 232.0,
+            "Eki": 229.0,
+            "Eyl": 237.0,
+            "Haz": 129.0,
+            "Kas": 221.0,
+            "Mar": 137.0,
+            "May": 125.0,
+            "Nis": 132.0,
+            "Oca": 178.0,
+            "Tem": 180.0,
+            "Şub": 154.0
+          },
+          "n_elements": 24,
+          "uv_295_400_kwh_m2": 39.14,
+          "uv_295_400_mj_m2": 140.9,
+          "years": 0.494,
+          "years_band": [
+            0.388,
+            0.656
+          ],
+          "years_fastest_element": 0.49,
+          "years_piecewise": 0.428,
+          "years_slowest_element": 0.498
+        },
+        "guney": {
+          "damage_share_above_50c_pct": 10.5,
+          "damage_share_below_30c_pct": 47.3,
+          "days": 304.0,
+          "days_by_start_month": {
+            "Ara": 265.0,
+            "Ağu": 337.0,
+            "Eki": 318.0,
+            "Eyl": 332.0,
+            "Haz": 333.0,
+            "Kas": 294.0,
+            "Mar": 182.0,
+            "May": 221.0,
+            "Nis": 164.0,
+            "Oca": 235.0,
+            "Tem": 340.0,
+            "Şub": 206.0
+          },
+          "n_elements": 48,
+          "uv_295_400_kwh_m2": 24.86,
+          "uv_295_400_mj_m2": 89.5,
+          "years": 0.834,
+          "years_band": [
+            0.639,
+            1.133
+          ],
+          "years_fastest_element": 0.826,
+          "years_piecewise": 0.68,
+          "years_slowest_element": 0.842
+        },
+        "kuzey": {
+          "damage_share_above_50c_pct": 17.5,
+          "damage_share_below_30c_pct": 38.3,
+          "days": 210.0,
+          "days_by_start_month": {
+            "Ara": 221.0,
+            "Ağu": 273.0,
+            "Eki": 268.0,
+            "Eyl": 275.0,
+            "Haz": 144.0,
+            "Kas": 245.0,
+            "Mar": 146.0,
+            "May": 124.0,
+            "Nis": 133.0,
+            "Oca": 194.0,
+            "Tem": 262.0,
+            "Şub": 166.0
+          },
+          "n_elements": 48,
+          "uv_295_400_kwh_m2": 34.2,
+          "uv_295_400_mj_m2": 123.1,
+          "years": 0.576,
+          "years_band": [
+            0.45,
+            0.77
+          ],
+          "years_fastest_element": 0.573,
+          "years_piecewise": 0.482,
+          "years_slowest_element": 0.579
+        },
+        "ust": {
+          "damage_share_above_50c_pct": 19.4,
+          "damage_share_below_30c_pct": 30.1,
+          "days": 122.0,
+          "days_by_start_month": {
+            "Ara": 179.0,
+            "Ağu": 236.0,
+            "Eki": 228.0,
+            "Eyl": 246.0,
+            "Haz": 51.0,
+            "Kas": 207.0,
+            "Mar": 96.0,
+            "May": 59.0,
+            "Nis": 71.0,
+            "Oca": 151.0,
+            "Tem": 60.0,
+            "Şub": 122.0
+          },
+          "n_elements": 32,
+          "uv_295_400_kwh_m2": 60.96,
+          "uv_295_400_mj_m2": 219.4,
+          "years": 0.333,
+          "years_band": [
+            0.266,
+            0.435
+          ],
+          "years_fastest_element": 0.333,
+          "years_piecewise": 0.279,
+          "years_slowest_element": 0.333
+        }
+      }
+    }
+  },
+  "spectral_sensitivity": {
+    "aod_0.05": {
+      "acik": {
+        "area_mean_years": 0.639,
+        "first_face": "ust",
+        "first_face_years": 0.342,
+        "first_face_years_band": [
+          0.273,
+          0.447
+        ]
+      },
+      "golgeli": {
+        "area_mean_years": 0.727,
+        "first_face": "ust",
+        "first_face_years": 0.361,
+        "first_face_years_band": [
+          0.288,
+          0.472
+        ]
+      }
+    },
+    "aod_0.3": {
+      "acik": {
+        "area_mean_years": 0.641,
+        "first_face": "ust",
+        "first_face_years": 0.343,
+        "first_face_years_band": [
+          0.274,
+          0.449
+        ]
+      },
+      "golgeli": {
+        "area_mean_years": 0.729,
+        "first_face": "ust",
+        "first_face_years": 0.362,
+        "first_face_years_band": [
+          0.289,
+          0.473
+        ]
+      }
+    },
+    "ozone_0.27": {
+      "acik": {
+        "area_mean_years": 0.638,
+        "first_face": "ust",
+        "first_face_years": 0.342,
+        "first_face_years_band": [
+          0.273,
+          0.446
+        ]
+      },
+      "golgeli": {
+        "area_mean_years": 0.726,
+        "first_face": "ust",
+        "first_face_years": 0.361,
+        "first_face_years_band": [
+          0.288,
+          0.471
+        ]
+      }
+    },
+    "ozone_0.35": {
+      "acik": {
+        "area_mean_years": 0.641,
+        "first_face": "ust",
+        "first_face_years": 0.343,
+        "first_face_years_band": [
+          0.274,
+          0.449
+        ]
+      },
+      "golgeli": {
+        "area_mean_years": 0.729,
+        "first_face": "ust",
+        "first_face_years": 0.362,
+        "first_face_years_band": [
+          0.289,
+          0.474
+        ]
+      }
+    }
+  }
+}
