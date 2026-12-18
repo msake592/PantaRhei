@@ -86,12 +86,19 @@ SPECTRL2. Damage is computed per surface element, then averaged per face.
 |---|---:|---:|
 | Time to embrittlement (yearly average) | 125 days | 132 days |
 | Band (Ea × p × criterion dose) | 100–164 days | 105–172 days |
+| Temperature model band (energy balance / Faiman / Sandia) | 125–171 days | 132–181 days |
 | Started on 1 June / 1 September | 54 / 247 days | 58 / 249 days |
 
 These are **months, not years**, because the reference material has no UV
 stabilizer. It is a yardstick, not a product lifetime. The start season
 matters more than the site (4.6× between a June and a September start).
 Across the whole box, the shaded site lasts 14% longer (west face 2×).
+
+Our surface energy balance runs hot (see the Florida check below), so the
+absolute days are also given with two independent empirical module
+temperature models, Faiman (IEC 61853) and Sandia, with no fitting
+(decision K-030). They give 27–37% longer times; the shaded/open ratio
+stays at 1.13–1.14 with all three models.
 
 **Validation (Florida 2016, fixed before running: predicted / observed
 within 0.67–1.5).** The same chain was run with hourly ERA5 weather for
@@ -192,7 +199,7 @@ reference:
 | Annual ground direct irradiance | SOLWEIG (UMEP) | within ±2% with matched sampling; the remaining gap is a DSM-model difference, reported |
 | Diffuse model | Perez | Perez minus Hay–Davies, unshaded faces: −3% to +9% (sensitivity, not a pass/fail) |
 | Sunshine map day sampling | every day of the year | every 7th day: hours p95 error 47 h (~2%), direct dose p95 16% → map uses every day |
-| Damage model (M10) | Florida 2016 outdoor exposure, same material | predicted / observed 0.77 (band 0.65–1.04), acceptance 0.67–1.5 fixed in advance; 0.50 without the temperature fit |
+| Damage model (M10) | Florida 2016 outdoor exposure, same material | predicted / observed 0.77 (band 0.65–1.04), acceptance 0.67–1.5 fixed in advance; 0.50 without the temperature fit; 0.68 / 0.72 with Faiman / Sandia temperature, no fit |
 | UV chain (M10) | measured outdoor UV dose, 295–385 nm | 58.5 vs 56.7 MJ/m² (+3%) |
 | Whole pipeline | committed evidence | `python -m pantarhei.demo` → PASS |
 

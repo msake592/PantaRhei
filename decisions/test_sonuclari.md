@@ -442,3 +442,29 @@ birikim (toplanabilirlik) varsayımı; ıslaklık ve yağmur yok; ölçüt
 "yüzey gevrekleşmesi" (0,73 mm film), kalın cidarlı parça için değil;
 Utrecht kutusu yeşil PE (α = 0,80, K-011), ama kinetik katkısız doğal
 HDPE'den.
+
+## K-030 – Sıcaklık modeli bandı (2026-12-18)
+
+Enerji dengesi (α = 0,80) Florida'da paneli fazla ısıttığı için (K-029)
+Utrecht süreleri iki ampirik PV modül modeliyle de hesaplandı (Faiman:
+u0 = 25, u1 = 6,84, rüzgâr 1,5 m; SAPM açık raf cam/polimer: a = −3,56,
+b = −0,075, rüzgâr 10 m). Uydurma yok; pvlib `faiman` ve `sapm_module`
+ile birebir (test). Ana Ea, p, Q.
+
+| Yerleşim | Enerji dengesi | Faiman | SAPM | Üst yüz en yüksek T (EB/F/S) |
+|---|---|---|---|---|
+| Açık, üst yüz | 125 gün | 158 gün | 171 gün | 71 / 51 / 45 °C |
+| Kısmen gölgeli, üst yüz | 132 gün | 168 gün | 181 gün | 72 / 51 / 45 °C |
+| M7 en az, üst yüz | 469 gün | 510 gün | 525 gün | 63 / 45 / 41 °C |
+| M7 en çok, üst yüz | 122 gün | 154 gün | 166 gün | 71 / 51 / 45 °C |
+
+Göreceli (gölgeli / açık, alan ortalaması süre oranı): 1,137 / 1,129 /
+1,126. M7 en az / en çok: 4,61 / 4,02 / 3,87. 50 °C üstü hasar payı (açık
+üst yüz) %19 → %0,5 / %0; 30 °C altı payı %30 → %51 / %60 (Arrhenius dış
+değerlemesi alt uca kayar).
+
+Florida (eğim 5°, uydurmasız): Faiman ortalama 32,7 °C, en yüksek 62,7 °C,
+oran 0,68; SAPM 31,9 / 55,0 °C, oran 0,72 (ölçülen 29 / 54 °C; kabul
+0,67–1,5). Uydurulmuş α = 0,41 enerji dengesi 0,77.
+
+Testler: `pytest` 161 geçti, 7 atlandı (SOLWEIG eki yok). Demo: 4/4 PASS.

@@ -30,6 +30,20 @@ iken τ ≈ 10 dk < 1 saat. Toplu model aynı dengeye C·dT/dt terimini ekler ve
 örtük Euler'le çözülür (koşulsuz kararlı; açık Euler Δt > 2τ'da salınıp
 patlar). Yalnızca duyarlılık için; duvar kalınlığı bilinmiyor.
 
+Ampirik karşılaştırma modelleri (K-030, M10 sıcaklık bandı): enerji
+dengesi Florida panelini ~27 °C fazla ısıttığı için (K-029) mutlak süreler
+iki bağımsız, ölçümden uydurulmuş PV modül sıcaklık modeliyle de verilir.
+İkisi de kısa dalga gelen ışınımla (E) doğrusal, gece T = T_hava (ışınımla
+soğuma yok; gece UV = 0 olduğundan hasara etkisi yok):
+- Faiman (2008, Prog. Photovolt. 16:307–315; IEC 61853-2):
+  T = T_hava + E / (u0 + u1·v), u0 = 25 W/m²K, u1 = 6,84 W·s/m³K; v modül
+  yüksekliğindeki rüzgâr (burada 1,5 m'ye indirilmiş yerel rüzgâr).
+- Sandia SAPM (King ve ark. 2004, SAND2004-3535): T = E·exp(a + b·v10) +
+  T_hava, açık raf cam/polimer: a = −3,56, b = −0,075 s/m; v10 10 m rüzgâr.
+Katsayılar PV modülleri içindir (α ~0,9, elektrik üretimi düşülmüş); kutu
+için yalnızca ölçek kontrolüdür, uydurma değildir. pvlib `faiman` ve
+`sapm_module` ile birebir aynıdır (testler).
+
 Çiy noktası: Magnus formülü, Alduchov ve Eskridge (1996) katsayıları
 (b = 17,625, c = 243,04 °C).
 """
@@ -156,6 +170,27 @@ def time_constant_s(wind10_m_s, temp_c, wall: WallParams = WallParams(), p: Ther
     """τ = C / (h_c + 4εσT³), saniye."""
     t = np.asarray(temp_c, dtype=float) + KELVIN
     return wall.areal_capacity_j_m2k / (convective_coefficient(wind10_m_s, p) + 4 * p.emissivity * SIGMA * t**3)
+
+
+FAIMAN_U0_W_M2K = 25.0
+FAIMAN_U1_W_S_M3K = 6.84
+SAPM_OPEN_RACK_POLYMER = (-3.56, -0.075)  # (a, b [s/m]), King ve ark. 2004
+
+
+def faiman_temp_c(
+    shortwave_w_m2, temp_air_c, wind10_m_s, p: ThermalParams = ThermalParams(),
+    u0: float = FAIMAN_U0_W_M2K, u1: float = FAIMAN_U1_W_S_M3K,
+) -> np.ndarray:
+    """Faiman modül sıcaklığı (°C); rüzgâr 10 m'den yüz yüksekliğine indirilir (`local_wind_m_s`)."""
+    v = local_wind_m_s(wind10_m_s, p)
+    return np.asarray(temp_air_c, dtype=float) + np.asarray(shortwave_w_m2, dtype=float) / (u0 + u1 * v)
+
+
+def sapm_temp_c(shortwave_w_m2, temp_air_c, wind10_m_s, ab: tuple[float, float] = SAPM_OPEN_RACK_POLYMER) -> np.ndarray:
+    """Sandia (SAPM) modül arka yüz sıcaklığı (°C); rüzgâr 10 m'de."""
+    a, b = ab
+    e = np.asarray(shortwave_w_m2, dtype=float)
+    return e * np.exp(a + b * np.asarray(wind10_m_s, dtype=float)) + np.asarray(temp_air_c, dtype=float)
 
 
 def dew_point_c(temp_air_c, rel_humidity_pct) -> np.ndarray:

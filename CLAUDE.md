@@ -91,7 +91,7 @@ src/pantarhei/
   sky.py             M8: yüz noktası SVF'si (DDA ufuk profili + kapalı form integral, K-024)
   diffuse.py         M8: Hay–Davies difüz, I0 (Spencer), yerden yansıma
   uv.py              M8: UV-A global payı (kt, hava kütlesi) + doğrudan/difüz ayrımı
-  surface_temp.py    M8: yüzey enerji dengesi (kararlı + örtük Euler toplu), çiy noktası
+  surface_temp.py    M8: yüzey enerji dengesi (kararlı + örtük Euler toplu), çiy noktası; Faiman/SAPM ampirik bant (K-030)
   degradation.py     M8: UV^p × Arrhenius göreceli indeks, ıslaklık süresi
   exposure.py        M8: nokta bazlı maruziyet motoru (geometri bir kez, fizik duyarlılık için)
   reproduce_climate.py  M8 iki konum + M7 en az/en çok, duyarlılık, SOLWEIG SVF -> decisions/evidence/

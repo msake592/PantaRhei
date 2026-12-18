@@ -61,7 +61,7 @@ from pantarhei.loaders.ahn import load_raster
 from pantarhei.placement import Placement
 from pantarhei.reproduce_climate import MAP_HALF_SIZE_M, placement_geometries, site_geometries
 from pantarhei.solar import solar_position, tmy_solar_position
-from pantarhei.surface_temp import ThermalParams
+from pantarhei.surface_temp import ThermalParams, faiman_temp_c, sapm_temp_c
 from pantarhei.spectral import AOD500, OZONE_ATM_CM, UVA_BAND_NM, convert_band, spectrl2_band_ratios
 
 HOURS_PER_YEAR = 8760.0
@@ -73,6 +73,9 @@ FLORIDA_THERMAL = ("fitted_alpha", "utrecht_alpha")
 UTRECHT_ALPHA = 0.80
 ALPHA_GRID = np.round(np.arange(0.05, 0.951, 0.01), 2)
 SPECTRAL_VARIANTS = {"ozone_0.27": (0.27, AOD500), "ozone_0.35": (0.35, AOD500), "aod_0.05": (OZONE_ATM_CM, 0.05), "aod_0.3": (OZONE_ATM_CM, 0.3)}
+# K-030: sıcaklık modeli bandı. İlk = ana (enerji dengesi, K-024 4A); ampirik
+# PV modül modelleri yalnız bant için (uydurma yok).
+TEMP_MODELS = ("energy_balance", "faiman", "sapm")
 MONTH_NAMES = ("Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara")
 
 
@@ -86,12 +89,19 @@ def _sha(path: Path) -> str:
 
 # --- Yüz alanları: 295–400 nm UV ve sıcaklık (nokta × saat) ------------------
 
-def source_band_fields(g: PointGeometry, w: Weather, uv, ratios) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """(I_kaynak, T_yüzey, I_315–400) nokta × saat. Doğrudan UV = c_b·doğrudan; kalan difüz + yansıyan."""
-    f = point_fields(g, w, uv)
+def empirical_temps(shortwave: np.ndarray, w: Weather) -> dict[str, np.ndarray]:
+    """K-030: aynı yüz kısa dalga ışınımından Faiman ve SAPM sıcaklığı (nokta × saat)."""
+    ta, ws = w.temp_air_c[None, :], w.wind_speed_m_s[None, :]
+    return {"faiman": faiman_temp_c(shortwave, ta, ws), "sapm": sapm_temp_c(shortwave, ta, ws)}
+
+
+def source_band_fields_all(g: PointGeometry, w: Weather, uv, ratios, thermal: ThermalParams = ThermalParams()):
+    """(I_kaynak, {model: T_yüzey}, I_315–400); modeller `TEMP_MODELS`."""
+    f = point_fields(g, w, uv, thermal)
     uv_beam = uv.beam_ratio * f.beam
     uv_diff = f.uv - uv_beam
-    return convert_band(uv_beam, uv_diff, ratios), f.temp_c, f.uv
+    temps = {"energy_balance": f.temp_c, **empirical_temps(f.shortwave, w)}
+    return convert_band(uv_beam, uv_diff, ratios), temps, f.uv
 
 
 def band_combos(mat: DamageMaterial):
@@ -133,14 +143,45 @@ def face_result(mat: DamageMaterial, i_src: np.ndarray, temp: np.ndarray, month_
     return out, raw
 
 
+def temp_model_block(mat: DamageMaterial, fields: dict, area: dict) -> tuple[dict, dict]:
+    """K-030: her sıcaklık modeliyle ilk gevrekleşen yüz ve alan ortalamalı süre (ana Ea, p, Q)."""
+    q = criterion_dose(mat)
+    a_tot = sum(area.values())
+    out, mean_rates = {}, {}
+    for m in TEMP_MODELS:
+        rates = {k: float(damage_rate(i, t[m], mat.ea_kj_mol, mat.p).sum(axis=1).mean()) for k, (i, t) in fields.items()}
+        first = max(rates, key=rates.get)
+        mean_rates[m] = sum(area[k] * rates[k] for k in rates) / a_tot
+        i, t = fields[first]
+        share = outside_range_share(damage_rate(i, t[m], mat.ea_kj_mol, mat.p), t[m], *mat.lab_temp_range_c)
+        out[m] = {
+            "first_face": first,
+            "first_face_years": _r(q / rates[first], 3),
+            "first_face_days": _r(365.0 * q / rates[first], 0),
+            "area_mean_years": _r(q / mean_rates[m], 3),
+            "first_face_temp_max_c": _r(float(np.mean(np.max(t[m], axis=1)))),
+            "first_face_damage_share_above_50c_pct": _r(100 * share["above"], 1),
+            "first_face_damage_share_below_30c_pct": _r(100 * share["below"], 1),
+        }
+    yrs = [v["first_face_years"] for v in out.values()]
+    out["first_face_years_band"] = [min(yrs), max(yrs)]
+    am = [v["area_mean_years"] for v in out.values() if isinstance(v, dict)]
+    out["area_mean_years_band"] = [min(am), max(am)]
+    return out, mean_rates
+
+
 def placement_block(mat, geo: dict, w: Weather, uv, ratios, month_starts) -> tuple[dict, dict]:
     faces, raws, uv_src = {}, {}, {}
     area = {}
+    fields = {}
     for k, g in geo.items():
-        i_src, temp, _ = source_band_fields(g, w, uv, ratios)
+        i_src, temps, _ = source_band_fields_all(g, w, uv, ratios)
+        temp = temps["energy_balance"]
         faces[k], raws[k] = face_result(mat, i_src, temp, month_starts)
         uv_src[k] = (i_src, temp)
+        fields[k] = (i_src, temps)
         area[k] = g.area_m2
+    tm, tm_rates = temp_model_block(mat, fields, area)
     first = min(faces, key=lambda k: faces[k]["years"])
     # Alan ortalamalı hız: kutunun "ortalama" yüzeyi (göreceli karşılaştırma için).
     a_tot = sum(area.values())
@@ -152,7 +193,9 @@ def placement_block(mat, geo: dict, w: Weather, uv, ratios, month_starts) -> tup
         "first_face_years_band": faces[first]["years_band"],
         "area_mean_years": _r(q / mean_rate, 3),
     }
-    return {"faces": faces, "box": box}, {"uv_src": uv_src, "mean_rate": mean_rate, "face_rates": {k: raws[k]["rate_mean"] for k in faces}}
+    return {"faces": faces, "box": box, "temperature_models": tm}, {
+        "uv_src": uv_src, "mean_rate": mean_rate, "face_rates": {k: raws[k]["rate_mean"] for k in faces}, "temp_model_mean_rates": tm_rates,
+    }
 
 
 def ratio_summary(ratios, uv_series_w_m2: np.ndarray) -> dict:
@@ -317,6 +360,25 @@ def florida_block(mat: DamageMaterial, raw: Path) -> dict:
             out["measured_dose_in_source_band_mj_m2"] = _r(
                 o["dose_at_failure_mj_m2"] * float(np.sum(i_src[i0:i0 + n])) / float(np.sum(i_meas[i0:i0 + n])), 1
             )
+    # K-030: ampirik sıcaklık modelleri, ana eğim, uydurma yok (enerji dengesinin α'sına bağlı değil).
+    g = panel_geometry(w, FLORIDA_TILTS_DEG[0])
+    f = point_fields(g, w, uv)
+    uv_beam = uv.beam_ratio * f.beam
+    i_src = convert_band(uv_beam, f.uv - uv_beam, ratios[band_src])[0]
+    emp = {}
+    for m, temp in empirical_temps(f.shortwave, w).items():
+        temp = temp[0]
+        pred = failure_time_h(damage_rate(i_src, temp, mat.ea_kj_mol, mat.p)[i0:], q)
+        t_exp = temp[i0:i_end]
+        emp[m] = {
+            "predicted_h": _r(pred, 0),
+            "ratio": _r(pred / obs_h, 3),
+            "pass": bool(lo <= pred / obs_h <= hi),
+            "model_mean_c": _r(np.mean(t_exp)),
+            "model_max_c": _r(np.max(t_exp)),
+            "model_time_above_pct": {str(k): _r(100 * np.mean(t_exp > k)) for k in (30, 40, 50)},
+        }
+    out["empirical_temp_models"] = {"tilt_deg": FLORIDA_TILTS_DEG[0], **emp}
     for tk, runs in out["runs"].items():
         main = runs[f"{FLORIDA_TILTS_DEG[0]:g}"]
         out["summary"][tk] = {
@@ -391,6 +453,7 @@ def main(argv: list[str] | None = None) -> None:
         ra, rb = raws[a], raws[b]
         out = {f: _r(ra["face_rates"][f] / rb["face_rates"][f], 3) for f in ra["face_rates"]}
         out["area_mean"] = _r(ra["mean_rate"] / rb["mean_rate"], 3)
+        out["area_mean_by_temp_model"] = {m: _r(ra["temp_model_mean_rates"][m] / rb["temp_model_mean_rates"][m], 3) for m in TEMP_MODELS}
         return out
 
     relative = {
@@ -418,7 +481,7 @@ def main(argv: list[str] | None = None) -> None:
 
     evidence = {
         "milestone": "M10",
-        "decisions": ["K-026", "K-027", "K-028", "K-024", "K-019", "K-002"],
+        "decisions": ["K-026", "K-027", "K-028", "K-029", "K-030", "K-024", "K-019", "K-002"],
         "material": {
             "key": mat.key,
             "label": mat.label,
