@@ -7,6 +7,8 @@
     "K-026",
     "K-027",
     "K-028",
+    "K-029",
+    "K-030",
     "K-024",
     "K-019",
     "K-002"
@@ -16,6 +18,33 @@
       0.67,
       1.5
     ],
+    "empirical_temp_models": {
+      "faiman": {
+        "model_max_c": 62.7,
+        "model_mean_c": 32.7,
+        "model_time_above_pct": {
+          "30": 41.7,
+          "40": 23.3,
+          "50": 6.3
+        },
+        "pass": true,
+        "predicted_h": 1022.0,
+        "ratio": 0.676
+      },
+      "sapm": {
+        "model_max_c": 55.0,
+        "model_mean_c": 31.9,
+        "model_time_above_pct": {
+          "30": 40.8,
+          "40": 19.1,
+          "50": 2.7
+        },
+        "pass": true,
+        "predicted_h": 1095.0,
+        "ratio": 0.724
+      },
+      "tilt_deg": 5.0
+    },
     "main": {
       "pass": true,
       "ratio": 0.772,
@@ -437,6 +466,11 @@
   "relative": {
     "golgeli_vs_acik_time_ratio": {
       "area_mean": 1.137,
+      "area_mean_by_temp_model": {
+        "energy_balance": 1.137,
+        "faiman": 1.129,
+        "sapm": 1.126
+      },
       "bati": 2.005,
       "dogu": 0.935,
       "guney": 1.178,
@@ -445,6 +479,11 @@
     },
     "m7_en_az_vs_en_cok_time_ratio": {
       "area_mean": 4.609,
+      "area_mean_by_temp_model": {
+        "energy_balance": 4.609,
+        "faiman": 4.021,
+        "sapm": 3.873
+      },
       "bati": 4.029,
       "dogu": 3.524,
       "guney": 22.291,
@@ -794,6 +833,43 @@
           "years_piecewise": 0.287,
           "years_slowest_element": 0.345
         }
+      },
+      "temperature_models": {
+        "area_mean_years_band": [
+          0.64,
+          0.872
+        ],
+        "energy_balance": {
+          "area_mean_years": 0.64,
+          "first_face": "ust",
+          "first_face_damage_share_above_50c_pct": 19.3,
+          "first_face_damage_share_below_30c_pct": 30.2,
+          "first_face_days": 125.0,
+          "first_face_temp_max_c": 71.4,
+          "first_face_years": 0.343
+        },
+        "faiman": {
+          "area_mean_years": 0.817,
+          "first_face": "ust",
+          "first_face_damage_share_above_50c_pct": 0.5,
+          "first_face_damage_share_below_30c_pct": 50.7,
+          "first_face_days": 158.0,
+          "first_face_temp_max_c": 51.3,
+          "first_face_years": 0.434
+        },
+        "first_face_years_band": [
+          0.343,
+          0.467
+        ],
+        "sapm": {
+          "area_mean_years": 0.872,
+          "first_face": "ust",
+          "first_face_damage_share_above_50c_pct": 0.0,
+          "first_face_damage_share_below_30c_pct": 60.2,
+          "first_face_days": 171.0,
+          "first_face_temp_max_c": 45.1,
+          "first_face_years": 0.467
+        }
       }
     },
     "golgeli": {
@@ -1136,6 +1212,43 @@
           "years_fastest_element": 0.36,
           "years_piecewise": 0.3,
           "years_slowest_element": 0.363
+        }
+      },
+      "temperature_models": {
+        "area_mean_years_band": [
+          0.727,
+          0.983
+        ],
+        "energy_balance": {
+          "area_mean_years": 0.727,
+          "first_face": "ust",
+          "first_face_damage_share_above_50c_pct": 19.9,
+          "first_face_damage_share_below_30c_pct": 30.1,
+          "first_face_days": 132.0,
+          "first_face_temp_max_c": 71.5,
+          "first_face_years": 0.362
+        },
+        "faiman": {
+          "area_mean_years": 0.923,
+          "first_face": "ust",
+          "first_face_damage_share_above_50c_pct": 0.5,
+          "first_face_damage_share_below_30c_pct": 50.9,
+          "first_face_days": 168.0,
+          "first_face_temp_max_c": 51.3,
+          "first_face_years": 0.46
+        },
+        "first_face_years_band": [
+          0.362,
+          0.495
+        ],
+        "sapm": {
+          "area_mean_years": 0.983,
+          "first_face": "ust",
+          "first_face_damage_share_above_50c_pct": 0.0,
+          "first_face_damage_share_below_30c_pct": 59.9,
+          "first_face_days": 181.0,
+          "first_face_temp_max_c": 45.1,
+          "first_face_years": 0.495
         }
       }
     },
@@ -1480,6 +1593,43 @@
           "years_piecewise": 0.919,
           "years_slowest_element": 1.473
         }
+      },
+      "temperature_models": {
+        "area_mean_years_band": [
+          2.694,
+          3.068
+        ],
+        "energy_balance": {
+          "area_mean_years": 2.694,
+          "first_face": "ust",
+          "first_face_damage_share_above_50c_pct": 4.8,
+          "first_face_damage_share_below_30c_pct": 79.2,
+          "first_face_days": 469.0,
+          "first_face_temp_max_c": 62.9,
+          "first_face_years": 1.286
+        },
+        "faiman": {
+          "area_mean_years": 2.985,
+          "first_face": "ust",
+          "first_face_damage_share_above_50c_pct": 0.3,
+          "first_face_damage_share_below_30c_pct": 91.3,
+          "first_face_days": 510.0,
+          "first_face_temp_max_c": 45.2,
+          "first_face_years": 1.396
+        },
+        "first_face_years_band": [
+          1.286,
+          1.437
+        ],
+        "sapm": {
+          "area_mean_years": 3.068,
+          "first_face": "ust",
+          "first_face_damage_share_above_50c_pct": 0.0,
+          "first_face_damage_share_below_30c_pct": 94.0,
+          "first_face_days": 525.0,
+          "first_face_temp_max_c": 40.6,
+          "first_face_years": 1.437
+        }
       }
     },
     "m7_en_cok": {
@@ -1822,6 +1972,43 @@
           "years_fastest_element": 0.333,
           "years_piecewise": 0.279,
           "years_slowest_element": 0.333
+        }
+      },
+      "temperature_models": {
+        "area_mean_years_band": [
+          0.585,
+          0.792
+        ],
+        "energy_balance": {
+          "area_mean_years": 0.585,
+          "first_face": "ust",
+          "first_face_damage_share_above_50c_pct": 19.4,
+          "first_face_damage_share_below_30c_pct": 30.1,
+          "first_face_days": 122.0,
+          "first_face_temp_max_c": 71.2,
+          "first_face_years": 0.333
+        },
+        "faiman": {
+          "area_mean_years": 0.742,
+          "first_face": "ust",
+          "first_face_damage_share_above_50c_pct": 0.5,
+          "first_face_damage_share_below_30c_pct": 50.2,
+          "first_face_days": 154.0,
+          "first_face_temp_max_c": 51.4,
+          "first_face_years": 0.421
+        },
+        "first_face_years_band": [
+          0.333,
+          0.453
+        ],
+        "sapm": {
+          "area_mean_years": 0.792,
+          "first_face": "ust",
+          "first_face_damage_share_above_50c_pct": 0.0,
+          "first_face_damage_share_below_30c_pct": 59.6,
+          "first_face_days": 166.0,
+          "first_face_temp_max_c": 45.2,
+          "first_face_years": 0.453
         }
       }
     }

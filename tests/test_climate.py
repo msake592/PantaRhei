@@ -248,3 +248,19 @@ def test_global_fraction_uv_mode_is_proportional_to_shortwave():
     assert np.allclose(f.uv, np.nan_to_num(uv.fraction)[None, :] * f.shortwave)
     with pytest.raises(ValueError):
         point_fields(g, w, uv, uv_mode="bogus")
+
+
+def test_empirical_temperature_models_match_pvlib():
+    pvlib = pytest.importorskip("pvlib")
+    from pantarhei.surface_temp import faiman_temp_c, local_wind_m_s, sapm_temp_c
+
+    sw = np.array([0.0, 200.0, 800.0, np.nan])
+    ta = np.array([5.0, 15.0, 30.0, 20.0])
+    w10 = np.array([0.0, 2.0, 6.0, 3.0])
+    ref_f = pvlib.temperature.faiman(sw, ta, local_wind_m_s(w10))
+    np.testing.assert_allclose(faiman_temp_c(sw, ta, w10), ref_f, equal_nan=True)
+    ref_s = pvlib.temperature.sapm_module(sw, ta, w10, -3.56, -0.075)
+    np.testing.assert_allclose(sapm_temp_c(sw, ta, w10), ref_s, equal_nan=True)
+    # Karanlıkta hava sıcaklığı; ışınımla artar, rüzgârla azalır.
+    assert faiman_temp_c(0.0, 12.0, 3.0) == pytest.approx(12.0)
+    assert sapm_temp_c(800.0, 20.0, 1.0) > sapm_temp_c(800.0, 20.0, 8.0)
