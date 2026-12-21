@@ -468,3 +468,51 @@ oran 0,68; SAPM 31,9 / 55,0 °C, oran 0,72 (ölçülen 29 / 54 °C; kabul
 0,67–1,5). Uydurulmuş α = 0,41 enerji dengesi 0,77.
 
 Testler: `pytest` 161 geçti, 7 atlandı (SOLWEIG eki yok). Demo: 4/4 PASS.
+
+## M11 – İklim senaryoları, K-031 (2026-12-21)
+
+`python -m pantarhei.reproduce_scenarios` (~100 s) →
+`decisions/evidence/climate_scenarios.json`. Bugünkü PVGIS TMY, KNMI'23
+temel rakamlarıyla (kullanıcı raporu Tablo 1; mevsimlik, ülke ortalaması)
+morph edildi. Zincir M10 ile aynı; bugünkü durum `damage.json` ile birebir
+(açık / gölgeli üst yüz 125 / 132 gün). İki koşu bayt düzeyinde aynı.
+
+Katkısız referans HDPE, kutunun üst yüzü (ilk gevrekleşen), enerji dengesi:
+
+| Senaryo | Açık | Gölgeli | Değişim | Sıcaklık modeli bandı (açık) | Gölgeli/açık oranı | Üst yüz > 50 °C saat | > 50 °C hasar payı |
+|---|---:|---:|---:|---|---:|---:|---:|
+| Bugün | 125 | 132 | – | 125–170 | 1,137 | 141 | %19 |
+| 2050 Ld (= 2100 Ld) | 115 | 121 | −8,2% | 115–158 | 1,134 | 183 | %23 |
+| 2050 Ln (= 2100 Ln) | 116 | 123 | −7,0% | 116–160 | 1,135 | 177 | %23 |
+| 2050 Hd | 112 | 118 | −10,5% | 112–153 | 1,134 | 200 | %25 |
+| 2050 Hn | 116 | 122 | −7,3% | 116–158 | 1,135 | 184 | %23 |
+| 2100 Hd | 101 | 106 | −19,5% | 101–136 | 1,131 | 278 | %31 |
+| 2100 Hn | 107 | 112 | −14,9% | 107–142 | 1,133 | 241 | %29 |
+
+Etki ayrıştırması (açık, alan ortalaması süre değişimi; dört senaryonun
+bandı): 2050'de toplam −6,4…−9,6%, yalnız sıcaklık/nem −3,2…−6,0%, yalnız
+ışınım −1,9…−4,0%. 2100'de toplam −6,4…−18,5%, sıcaklık −3,2…−14,7%,
+ışınım −0,6…−4,5%. 2050'de ışınım artışı etkinin üçte biri ile %40'ı; yüksek emisyonlu
+2100'de sıcaklık baskın.
+
+Açık gök sınırı: senaryo başına 500–1100 saat kesiliyor; yazın hedef
+ışınım oranının (örn. Ld ×1,058) ancak ×1,044'ü gerçekleşiyor. Sınırsız
+varyant süreleri 1,5–3 puan daha kısaltır (2050: −7,8…−11,8%). Bu, ana
+sonucun ışınım etkisini biraz küçük gösterdiği anlamına gelir.
+
+Sıcaklık germe: germe katsayısı −0,14…+0,07; sonuçlar ±0,3 puan içinde
+(ihmal edilebilir).
+
+Arrhenius dış değerlemesi: enerji dengesiyle 50 °C üstü hasar payı %19 →
+%23–31 (Faiman %0,5 → %1–6, SAPM ≈ 0). Isınma, laboratuvar aralığının
+dışını büyütüyor; ampirik modellerde etkisi küçük.
+
+Sınırlamalar: aşırı olay sıklığı değişmez (TMY günleri aynı); ülke
+ortalaması deltalar; TMY ayları 2008–2023'ten (referans 1991–2020),
+taban farkı düzeltilmedi (TMY zaten biraz ısınmış olduğundan ısınma
+etkisi hafif fazla sayılıyor olabilir); KNMI "solar radiation" küresel
+ışınım varsayıldı; rüzgâr değişimi (≤ 0,2 m/s) yok sayıldı.
+
+Testler: `tests/test_morph.py` (8): tablo tutarlılığı (mevsim ortalaması
+= yıllık satır, yuvarlama içinde), mevsim ortalamasını koruma, sıfır delta
+= özdeşlik, açık gök sınırı, germe, geometri ölçekleme.
