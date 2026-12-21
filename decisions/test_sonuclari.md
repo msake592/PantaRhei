@@ -516,3 +516,59 @@ etkisi hafif fazla sayılıyor olabilir); KNMI "solar radiation" küresel
 Testler: `tests/test_morph.py` (8): tablo tutarlılığı (mevsim ortalaması
 = yıllık satır, yuvarlama içinde), mevsim ortalamasını koruma, sıfır delta
 = özdeşlik, açık gök sınırı, germe, geometri ölçekleme.
+
+## Nesne şekli (K-032, 2026-12-21)
+
+Kanıt: `python -m pantarhei.reproduce_shape` → `decisions/evidence/shape.json`
+(239 s, 4 çekirdek). Şekiller taban 2,0 × 1,0 m, uzun kenar doğu-batı:
+kutu (K-010), basamak (L kesit; güney yarısı 1,5 m, kuzey yarısı 0,75 m),
+eğik kapak (kuzey 1,5 m, güney 1,0 m; üst yüz güneye 26,6°).
+
+| Konum, şekil | Alan ort. (gün) | %5 alan (gün) | Sıcaklık modeli bandı, %5 (gün) | İlk yüz |
+|---|---:|---:|---:|---|
+| Açık, kutu | 234 | 125 | 125–170 | ust |
+| Açık, basamak | 260 | 125 | 125–170 | ust |
+| Açık, eğik kapak | 211 | 100 | 100–148 | egik_ust |
+| Gölgeli, kutu | 266 | 132 | 132–181 | ust |
+| Gölgeli, basamak | 297 | 132 | 132–181 | ust |
+| Gölgeli, eğik kapak | 239 | 107 | 107–160 | egik_ust |
+
+Kutuya göre süre (açık / gölgeli): basamak alan ort. 1,112 / 1,116, %5
+1,00; eğik kapak 0,905 / 0,899, %5 0,801 / 0,809. Gölgeli / açık: alan ort.
+1,133–1,145, %5 1,056–1,066 (şekle duyarsız).
+
+Kendi gölgesi: basamağın alçak üst yüzünün doğrudan dozunun %72,1 (açık) /
+%75,8'i (gölgeli) yüksek kısmın gölgesinde; diğer yüzlerde 0. Alçak üst yüz
+F_gök 0,62 (nesne payı 0,283), basamak alnı F_zemin 0,29 (alçak üst yüzü
+görür). Bu yüzde alan ortalaması 0,85–0,91 yıl, en hızlı eleman 0,45–0,48
+yıl (kuzey kenarı): yüz içi fark ~2×.
+
+Doğrulama:
+- Kutu, mesh yolundan K-018 ızgara noktalarıyla: güneşli, F_gök, F_zemin
+  dizileri M5/M8 yolu ile birebir (en büyük fark 0).
+- Kutu, mesh bölmesi ızgaraya karşı (örnekleme farkı): yüz dozu −1,14…+0,06%
+  (büyük farklar küçük dozlu kuzey ve gölgeli güney/batı yüzlerinde), F_gök
+  ≤ 0,003.
+- Bölme yakınsaması (gölgeli, basamak; 331 / 1098 / 4198 eleman): yüz dozu
+  0,25→0,125 m ≤ %0,6 (alçak üst yüz 103,6 → 104,2 kWh/m²); alan ort. ve
+  %5 süreleri 0,815 / 0,361 yıl, değişmiyor.
+- Yön kümesi yakınsaması (alt azimut, ε adımı): (2, 2°) / (4, 1°) /
+  (8, 0,5°) alçak üst yüz nesne payı 0,28238 / 0,28316 / 0,28319.
+- Analitik testler (`tests/test_shape.py`): basamak gölge derinliği
+  Δh/tan h (bir şerit içinde), eğik Güneş Δh·cos Δaz/tan h; uzun duvar
+  görüş faktörü (1 − d/√(d² + H²))/2 ve paralel şerit sin 45° (≤ 3e-3);
+  dışbükey şekillerde 200 rastgele Güneş'te kendi gölgesi yok; ofset
+  1e-9…1e-3 m duyarsız; aşağı bakan yüz F_gök kapalı formu.
+
+Bulgu (önceden var olan): gölgeli konumda kutu tabanının 0,25 m genişletilmiş
+izdüşümünde DSM − DTM = 0,64 m bir piksel var (`check_site`: "taban zemin
+değil"). M5–M11 sabit konumlarda taban maskelemesi yapmıyordu; bu sonuçlar
+da aynı kuralla (maskesiz) hesaplandı. Etkisi ayrı bir iş olarak
+incelenebilir.
+
+Sınırlamalar: nesnenin kendi yüzlerinden yansıma ve çoklu yansıma yok
+(iç köşe biraz az ışık alır); dikdörtgen olmayan taban izi gerekmedi; M7
+haritası şekillerle yeniden çıkarılmadı.
+
+Testler: `pytest` 206 geçti, 7 atlandı (SOLWEIG eki yok). Yeni:
+`tests/test_mesh.py` (18), `tests/test_shape.py` (19).

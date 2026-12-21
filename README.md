@@ -110,6 +110,31 @@ effective absorptance fitted to the measured panel temperature statistics
 (0.41), the check **passes (0.77, band 0.65–1.04)**. Both rows are reported;
 the fit was chosen after the first run failed (decision K-029).
 
+### Other shapes: self-shadow and concave corners (K-032)
+
+The box is now one of several shapes. Objects are closed triangle meshes;
+each triangle is split into elements of at most 0.25 m, every element gets
+its own shadows (exact ray–triangle test against the object itself plus the
+DSM ray), sky view (the object's own parts are removed from the M8
+closed-form sky view) and damage rate. Besides the face average, the
+report now gives the **time until 5% of the surface is brittle**, which
+follows hot spots without hanging on a single element.
+
+| Open site (days) | Area average | 5% of surface | Fastest face |
+|---|---:|---:|---|
+| Box 2.0 × 1.0 × 1.5 m | 234 | 125 | top |
+| Step (L section, north half 0.75 m) | 260 | 125 | top |
+| Sloped lid (top tilted 26.6° south) | 211 | 100 | sloped top |
+
+On the step, 72% of the direct light on the low top is lost to the
+object's own shadow, so the average part lives 11% longer, while the 5%
+time does not change (the high top still fails first). A south-tilted lid
+fails 20% sooner. The shaded/open ratio stays 1.13–1.15 for all shapes.
+Checks: on the box, the mesh path reproduces the M5/M8 sunlit and sky-view
+arrays exactly; analytic shadow length and view factor tests; refining the
+elements from 0.25 to 0.125 m changes face doses by ≤ 0.6%.
+`python -m pantarhei.reproduce_shape` → `decisions/evidence/shape.json`.
+
 ## Run the demo
 
 Requires Python ≥ 3.11 and internet access to PVGIS
@@ -267,7 +292,11 @@ Results and test logs per milestone:
   10–25 cm bump in the neighbouring pixel can cast a shadow. SOLWEIG samples
   pixel centres instead; the difference (+1.8% to +4.5% on ground pixels) is
   reported, not hidden.
-- **One region, one object.** One park, one box, one material (green PE,
+- **No light bounced between an object's own faces.** In concave corners
+  the object's own surfaces are treated like M8 obstacles (no reflected
+  shortwave, longwave at air temperature), so inner corners get slightly
+  too little light.
+- **One region, simple shapes.** One park, three simple shapes, one material (green PE,
   absorptance ≈ 0.80 from a single patent sample). It is not a general tool.
 - **The placement map is not restricted to the park.** Some "best" spots are
   next to dense trees or outside the playground area.

@@ -105,6 +105,9 @@ src/pantarhei/
   reproduce_damage.py  M10: Utrecht gevrekleşme süreleri + bant, Florida 2016 doğrulaması -> decisions/evidence/damage.json
   morph.py           M11: TMY morphing (KNMI'23 mevsim deltaları, ortalama koruyan harmonik, açık gök sınırı; K-031)
   reproduce_scenarios.py  M11: 8 senaryo × 2 konum gevrekleşme süresi, etki ayrıştırması -> decisions/evidence/climate_scenarios.json
+  mesh.py            Nesne şekli: kapalı üçgen ağ, üreteçler (kutu, basamak, eğik kapak), üçgen bölme, Möller–Trumbore (K-032)
+  shape.py           Nesne şekli: kendi gölgesi + nesnenin gök/zemin görüş payı -> PointGeometry (K-032)
+  reproduce_shape.py  3 şekil × 2 konum gevrekleşme süresi (alan ort. + %5 alan), kutu eşdeğerliği, yakınsama -> decisions/evidence/shape.json
 docs/figures/        README görselleri (commit'li; python -m pantarhei.figures ile yeniden üretilir)
 configs/             Girdi dosyaları (m7_placement.toml: kutu, harita alanı, arama; materials/: M10 malzeme verisi, kaynaklı; climate/: M11 KNMI'23 temel rakamları)
 tests/               pytest testleri (varsayılan olarak çevrimdışı)
@@ -122,8 +125,10 @@ M9 (portfolyo sürümü, K-025): README baştan yazıldı, `pantarhei.demo` ve
 M10 (kaynaklı hasar modeli, K-026..K-029): katkısız referans HDPE
 gevrekleşme süresi + Florida 2016 doğrulaması (`reproduce_damage`).
 M11 (iklim senaryoları, K-031): KNMI'23 deltalarıyla TMY morphing
-(`reproduce_scenarios`). Yol haritasındaki taşlar bitti; sırada "nesne
-şekli" (sırasız) ve review'dan kalanlar var, başlamadan kullanıcıya sor.
+(`reproduce_scenarios`). Nesne şekli (K-032): üçgen ağ, kendi gölgesi,
+nesnenin gök payı, alan ortalaması + %5 alan süresi (`reproduce_shape`).
+Yol haritasındaki taşlar bitti; review'dan kalanlar (kilit dosyası, CI,
+SHA'lar, DDA tekrarı) var, başlamadan kullanıcıya sor.
 
 ## Kurulum, test, çalıştırma
 
@@ -147,6 +152,7 @@ python -m pantarhei.reproduce_sunshine           # M9 güneşlenme haritası + g
 python -m pantarhei.figures                      # README figürleri -> docs/figures/ ([viz]; M7/M9 harita çıktıları gerekir)
 python -m pantarhei.reproduce_damage             # M10 hasar modeli + Florida doğrulaması -> decisions/evidence/damage.json (~1 dk; pvlib gerekir)
 python -m pantarhei.reproduce_scenarios          # M11 iklim senaryoları -> decisions/evidence/climate_scenarios.json (~100 s; pvlib gerekir)
+python -m pantarhei.reproduce_shape              # nesne şekli (K-032) -> decisions/evidence/shape.json (~4 dk, 4 çekirdek; pvlib gerekir)
 python -m pantarhei.demo [--full]                # indir + yeniden hesapla + kanıtla PASS/FAIL (~10 dk; --full +M7)
 ```
 

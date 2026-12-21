@@ -341,10 +341,24 @@ göre fark olarak raporlanmış; veri kaynağı ve yöntem kayıtlı.
 `python -m pantarhei.reproduce_scenarios` →
 `decisions/evidence/climate_scenarios.json`.
 
-## Sonra (sırasız): nesne şekli
+## Nesne şekli ✅ (K-032)
 
-Hasar modeli yüzey elemanı başına çalıştığı için şekil değişikliği
-sonradan modüler eklenebilir; M10'da ek iş gerekmez. Gerekecekler:
-girintili şekillerde nesnenin kendi gölgesi (`dose.py` dışbükeylik
-varsayar), nesnenin kendi parçalarının SVF'ye etkisi, dikdörtgen
-olmayan taban izi (`placement.py`), eğik yüzler (K-010).
+Amaç: kutu dışındaki şekillerde (girintili, eğik yüzlü) aynı zinciri
+çalıştırmak; hasar yüzey elemanı başına.
+
+- [x] Temsil: kapalı üçgen ağ (`mesh.py`), üreteçler: kutu, basamak (L
+      kesit, girintili), eğik kapaklı kutu
+- [x] Ayrıklaştırma: üçgen bölme (en uzun kenar ≤ 0,25 m), alan ağırlığı
+- [x] Kendi gölgesi: kesin ışın–üçgen (Möller–Trumbore) + DSM DDA
+- [x] Kendi parçalarının gök/zemin görüşüne etkisi: deterministik yön
+      kümesi, M8 kapalı formundan çıkarılır (`shape.py`)
+- [x] Hasar: alan ortalaması + yüzeyin %5'inin gevrekleştiği süre
+- [x] Doğrulama: kutu M5/M8 ile birebir (aynı noktalar); analitik gölge
+      boyu ve görüş faktörü; bölme ve yön kümesi yakınsaması
+- [ ] Dikdörtgen olmayan taban izi (`placement.py`): bu şekillerin tabanı
+      dikdörtgen olduğundan gerekmedi; M7 haritası şekillerle yeniden
+      çıkarılmadı (K-032 6A)
+
+**Bitti:** üç şekil iki konumda; kutuya ve konumlar arası göreceli
+süreler raporlanmış. `python -m pantarhei.reproduce_shape` →
+`decisions/evidence/shape.json`.
