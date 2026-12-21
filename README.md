@@ -200,8 +200,31 @@ reference:
 | Diffuse model | Perez | Perez minus Hay–Davies, unshaded faces: −3% to +9% (sensitivity, not a pass/fail) |
 | Sunshine map day sampling | every day of the year | every 7th day: hours p95 error 47 h (~2%), direct dose p95 16% → map uses every day |
 | Damage model (M10) | Florida 2016 outdoor exposure, same material | predicted / observed 0.77 (band 0.65–1.04), acceptance 0.67–1.5 fixed in advance; 0.50 without the temperature fit; 0.68 / 0.72 with Faiman / Sandia temperature, no fit |
+| Climate scenarios (M11) | KNMI'23 seasonal key figures | morphed seasonal means equal the table exactly (temperature, humidity; sunshine before the clear-sky cap); today's run reproduces M10 |
 | UV chain (M10) | measured outdoor UV dose, 295–385 nm | 58.5 vs 56.7 MJ/m² (+3%) |
 | Whole pipeline | committed evidence | `python -m pantarhei.demo` → PASS |
+
+### And in a warmer climate? (M11)
+
+The same chain was run with future weather. Today's hourly typical year
+was "morphed" with the official Dutch KNMI'23 climate scenarios (seasonal
+changes in temperature, sunshine and humidity; four scenarios, 2050 and
+2100): the hour-by-hour pattern stays, the seasonal averages shift
+(decision K-031).
+
+| Top face, open site | Days to embrittlement | Change |
+|---|---:|---:|
+| Today | 125 | – |
+| 2050, four scenarios | 112–116 | −7% to −10% |
+| 2100, low emissions | 115–116 | −7% to −8% |
+| 2100, high emissions | 101–107 | −15% to −20% |
+
+The shaded site changes by the same percentage, so the shaded/open ratio
+stays at 1.13 in every scenario: **the site ranking is robust to climate
+change.** In 2050 a third or more of the effect comes from more sunshine, not
+heat; in a high-emission 2100, heat dominates. Hours above 50 °C on the top
+face double (141 → up to 278), which pushes more damage outside the lab's
+temperature range.
 
 Results and test logs per milestone:
 [`decisions/test_sonuclari.md`](decisions/test_sonuclari.md).
@@ -228,8 +251,14 @@ Results and test logs per milestone:
 - **Direct-only numbers overstate the gap.** The M5 headline (17.5%) uses
   direct light only. Including diffuse light, the gap is 11–14%.
 - **A typical year smooths extremes.** PVGIS TMY is one synthetic typical
-  year. Long-term dose is N × that year; year-to-year variation and climate
-  trends are not included.
+  year. Long-term dose is N × that year; year-to-year variation is not
+  included.
+- **Climate scenarios shift averages, not extremes.** Morphing (M11) keeps
+  today's days and only shifts seasonal means; more frequent heat waves are
+  not modelled. Changes are national averages, and the TMY months
+  (2008–2023) are not re-based to the KNMI 1991–2020 reference. Hours that
+  would exceed clear-sky radiation are capped, which hides roughly a third
+  of the sunshine effect (reported as a variant).
 - **Leaf-off elevation data.** AHN was flown in winter with bare trees,
   so tree shadows in summer are probably underestimated and the shaded site
   is likely sunnier in the model than in reality.
@@ -250,7 +279,7 @@ Results and test logs per milestone:
 
 ```
 src/pantarhei/      engine, reproduce_* scripts (one per milestone), demo, figures
-configs/            placement input (box, map area, search)
+configs/            placement input, material data (M10), KNMI'23 climate figures (M11)
 decisions/          decision log, evidence JSON, test log
 docs/figures/       README figures (python -m pantarhei.figures)
 tests/              offline pytest suite

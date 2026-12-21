@@ -103,8 +103,10 @@ src/pantarhei/
   spectral.py        M10: SPECTRL2 (pvlib) saatlik UV bant oranı, 315–400 → 295–400 / 295–385 nm
   damage.py          M10: hasar hızı I^p·Arrhenius, ölçüt dozu Q, gevrekleşme süresi, parçalı sıcaklık modeli (yüzey elemanı başına)
   reproduce_damage.py  M10: Utrecht gevrekleşme süreleri + bant, Florida 2016 doğrulaması -> decisions/evidence/damage.json
+  morph.py           M11: TMY morphing (KNMI'23 mevsim deltaları, ortalama koruyan harmonik, açık gök sınırı; K-031)
+  reproduce_scenarios.py  M11: 8 senaryo × 2 konum gevrekleşme süresi, etki ayrıştırması -> decisions/evidence/climate_scenarios.json
 docs/figures/        README görselleri (commit'li; python -m pantarhei.figures ile yeniden üretilir)
-configs/             Girdi dosyaları (m7_placement.toml: kutu, harita alanı, arama; materials/: M10 malzeme verisi, kaynaklı)
+configs/             Girdi dosyaları (m7_placement.toml: kutu, harita alanı, arama; materials/: M10 malzeme verisi, kaynaklı; climate/: M11 KNMI'23 temel rakamları)
 tests/               pytest testleri (varsayılan olarak çevrimdışı)
 decisions/           README.md: tek, kısa karar kaydı (kesinleşmiş + açık sorular); m8_decisions.md: M8 seçenekleri
   test_sonuclari.md  Test ve doğrulama sonuçları günlüğü (her taşta en alta yeni bölüm eklenir)
@@ -119,7 +121,9 @@ M9 (portfolyo sürümü, K-025): README baştan yazıldı, `pantarhei.demo` ve
 `ROADMAP.md` "MVP sonrası" bölümüne bak, başlamadan kullanıcıya sor.
 M10 (kaynaklı hasar modeli, K-026..K-029): katkısız referans HDPE
 gevrekleşme süresi + Florida 2016 doğrulaması (`reproduce_damage`).
-Sıradaki M11 (iklim senaryoları); veri kaynağı seçimi açık.
+M11 (iklim senaryoları, K-031): KNMI'23 deltalarıyla TMY morphing
+(`reproduce_scenarios`). Yol haritasındaki taşlar bitti; sırada "nesne
+şekli" (sırasız) ve review'dan kalanlar var, başlamadan kullanıcıya sor.
 
 ## Kurulum, test, çalıştırma
 
@@ -142,6 +146,7 @@ pip install -e ".[viz]" && python -m pantarhei.viz synthetic|day|polar|placement
 python -m pantarhei.reproduce_sunshine           # M9 güneşlenme haritası + gün örneklemesi hatası (~10 dk; --quick ~1,5 dk)
 python -m pantarhei.figures                      # README figürleri -> docs/figures/ ([viz]; M7/M9 harita çıktıları gerekir)
 python -m pantarhei.reproduce_damage             # M10 hasar modeli + Florida doğrulaması -> decisions/evidence/damage.json (~1 dk; pvlib gerekir)
+python -m pantarhei.reproduce_scenarios          # M11 iklim senaryoları -> decisions/evidence/climate_scenarios.json (~100 s; pvlib gerekir)
 python -m pantarhei.demo [--full]                # indir + yeniden hesapla + kanıtla PASS/FAIL (~10 dk; --full +M7)
 ```
 

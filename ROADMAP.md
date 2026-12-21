@@ -319,19 +319,27 @@ Kaynaklar (hakemli, aynı laboratuvar, aynı malzeme):
 karşılaştırması raporlanmış; kaynaklar ve sınırlar yazılı; README
 "Limitations" güncel.
 
-## M11 – İklim senaryoları ⬜
+## M11 – İklim senaryoları ✅
 
 Amaç: aynı zinciri gelecekteki iklimle çalıştırıp (M10 varsa) ölçüt
 süresinin, yoksa göreceli indeksin nasıl değiştiğini göstermek.
 
-- [ ] ⬜ açık: iklim verisi kaynağı (ör. KNMI'23 senaryoları; gelecek
-      TMY üretme yöntemi). Seçenekler bu taşa başlarken sunulur
-- [ ] Sıcaklık artışı Arrhenius'u kalibrasyon aralığından daha da
-      uzaklaştırabilir; geçerlilik aralığı M10'dan alınır ve aşılan
-      saatler raporlanır
+- [x] İklim verisi (K-031): **TMY morphing + KNMI'23 temel rakamları**
+      (kullanıcı raporu Tablo 1, mevsimlik, ülke ortalaması, referans
+      1991–2020; `configs/climate/knmi23_key_figures.toml`). Ld, Ln, Hd,
+      Hn × 2050, 2100. Ağ gerekmez
+- [x] Yöntem (`morph.py`): ortalama koruyan harmonik mevsim→saat; sıcaklık
+      kaydırma (germe duyarlılık); DNI+DHI aynı oran, açık gök sınırı;
+      RH kaydırma, uzun dalga T⁴; rüzgâr sabit. Geometri bir kez
+- [x] Geçerlilik aralığı: 50 °C üstü saatler ve hasar payı raporlanır
+      (üst yüz 141 → 177–278 saat; pay %19 → %23–32)
+- [x] Etki ayrıştırması: yalnız sıcaklık / yalnız ışınım; açık gök
+      sınırının etkisi (sınırsız varyant)
 
 **Bitti:** en az bir senaryo için iki konumun sonucu, bugünkü TMY'ye
 göre fark olarak raporlanmış; veri kaynağı ve yöntem kayıtlı.
+`python -m pantarhei.reproduce_scenarios` →
+`decisions/evidence/climate_scenarios.json`.
 
 ## Sonra (sırasız): nesne şekli
 
