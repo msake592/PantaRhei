@@ -121,6 +121,8 @@ def test_nan_pixels_are_counted_not_obstacles():
     assert sky_view_factor(UP, hz) == pytest.approx(1.0, abs=1e-4)
 
 
-def test_downward_face_rejected():
-    with pytest.raises(ValueError):
-        sky_view_factor((0.0, 0.0, -1.0), flat_horizon(36))
+def test_downward_face_supported():
+    """K-032: aşağı bakan yüz (çıkıntı altı) artık desteklenir; düz ufukta (1 + cos β)/2."""
+    assert sky_view_factor((0.0, 0.0, -1.0), flat_horizon(36)) == pytest.approx(0.0, abs=1e-12)
+    b = np.radians(120.0)
+    assert sky_view_factor((np.sin(b), 0.0, np.cos(b)), flat_horizon(72)) == pytest.approx((1 + np.cos(b)) / 2, abs=1e-4)

@@ -199,3 +199,25 @@ def outside_range_share(rate, temp_c, lo_c: float, hi_c: float) -> dict[str, flo
     if not tot > 0:
         return {"below": float("nan"), "above": float("nan")}
     return {"below": float(np.nansum(r[t < lo_c]) / tot), "above": float(np.nansum(r[t > hi_c]) / tot)}
+
+
+def area_quantile_years(years, weights, fraction: float) -> float:
+    """Yüzeyin `fraction` kadarının gevrekleştiği süre (K-032 5C).
+
+    Eleman süreleri küçükten büyüğe dizilir; birikimli alan payı ilk kez
+    ≥ fraction olduğunda o elemanın süresi döner (adım tanımı, enterpolasyon
+    yok; ayrıklaştırma inceldikçe sürekli alan dağılımının niceliğine yakınsar).
+    Süreler hız sabit kabulüyle q / yıllık hızdır.
+    """
+    y = np.asarray(years, dtype=float)
+    a = np.asarray(weights, dtype=float)
+    if not 0.0 < fraction <= 1.0:
+        raise ValueError("fraction (0, 1] aralığında olmalı")
+    if y.shape != a.shape or np.any(a < 0) or a.sum() <= 0:
+        raise ValueError("Süre ve ağırlık dizileri uyumsuz")
+    if np.isnan(y).any():
+        return float("nan")
+    order = np.argsort(y, kind="stable")
+    cum = np.cumsum(a[order]) / a.sum()
+    k = int(np.searchsorted(cum, fraction - 1e-12))
+    return float(y[order][min(k, y.size - 1)])

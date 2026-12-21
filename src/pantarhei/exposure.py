@@ -100,6 +100,17 @@ class PointGeometry:
     cos_theta: np.ndarray  # (H,)
     missing_dsm_sky: int
     missing_dsm_sun: int
+    # K-032 (şekilli nesne): eleman alanları (m²; None → eşit alanlı hücreler, K-018)
+    # ve nokta başına zemin görüş faktörü (None → düz zemin (1 − n_z)/2).
+    weights_m2: np.ndarray | None = None
+    ground_view: np.ndarray | None = None
+
+    @property
+    def area_weights(self) -> np.ndarray:
+        """(n,) toplamı 1 olan alan ağırlıkları."""
+        if self.weights_m2 is None:
+            return np.full(len(self.points), 1.0 / len(self.points))
+        return self.weights_m2 / np.sum(self.weights_m2)
 
 
 def point_geometry(
@@ -166,16 +177,16 @@ def point_fields(
     3A duyarlılık satırı, yüze UV = f_UV(t) × yüz kısa dalga ışınımı (ayrım yok)."""
     sky = hay_davies_sky(w.dni_w_m2, w.dhi_w_m2, w.dni_extra_w_m2)
     cs = circumsolar_w_m2(w.dhi_w_m2, sky.anisotropy, g.cos_theta, w.elevation_deg)
-    f_gnd = ground_view_factor(g.normal_enu)
+    f_gnd = ground_view_factor(g.normal_enu) if g.ground_view is None else g.ground_view[:, None]
     svf = g.sky_view[:, None]
     beam = g.beam_unshaded_w_m2[None, :] * g.sunlit
     circ = cs[None, :] * g.sunlit
     iso = sky.isotropic_unit_w_m2[None, :] * svf
-    gnd = np.broadcast_to(ground_reflected_w_m2(w.ghi_w_m2, f_gnd, albedo)[None, :], beam.shape)
+    gnd = np.broadcast_to(np.atleast_2d(ground_reflected_w_m2(w.ghi_w_m2[None, :], f_gnd, albedo)), beam.shape)
     uv_field = (
         uv.beam_ratio * beam
         + uv.diffuse_ratio[None, :] * (circ + iso)
-        + (uv_albedo * uv.global_h_w_m2 * f_gnd)[None, :]
+        + np.atleast_2d(uv_albedo * uv.global_h_w_m2[None, :] * f_gnd)
     )
     sw = beam + circ + iso + gnd
     if uv_mode == "global_fraction":
@@ -222,23 +233,25 @@ def summarize_face(
     ea_values=EA_RANGE_KJ_MOL,
     p_values=P_VALUES,
 ) -> FaceExposure:
-    kwh = lambda a: float(np.mean(np.sum(a, axis=1)) / 1000.0)  # noqa: E731
-    idx = {index_key(ea, p): float(np.mean(degradation_index(f.uv, f.temp_c, ea, p))) for ea in ea_values for p in p_values}
+    wt = g.area_weights
+    mean = lambda a: float(np.sum(wt * a))  # noqa: E731  (alan ağırlıklı nokta ortalaması)
+    kwh = lambda a: mean(np.sum(a, axis=1)) / 1000.0  # noqa: E731
+    idx = {index_key(ea, p): mean(degradation_index(f.uv, f.temp_c, ea, p)) for ea in ea_values for p in p_values}
     return FaceExposure(
         face=g.face,
         area_m2=g.area_m2,
         n_points=len(g.points),
-        sky_view_mean=float(np.mean(g.sky_view)),
+        sky_view_mean=mean(g.sky_view),
         beam_kwh_m2=kwh(f.beam),
         circumsolar_kwh_m2=kwh(f.circumsolar),
         isotropic_kwh_m2=kwh(f.isotropic),
         ground_kwh_m2=kwh(f.ground),
         total_kwh_m2=kwh(f.shortwave),
         uva_kwh_m2=kwh(f.uv),
-        temp_mean_c=float(np.mean(f.temp_c)),
-        temp_max_c=float(np.mean(np.max(f.temp_c, axis=1))),
-        hours_above_40c=float(np.mean(np.sum(f.temp_c > 40.0, axis=1))),
-        tow_surface_hours=float(np.mean(surface_tow_hours(f.temp_c, w.dew_point_c[None, :]))),
+        temp_mean_c=mean(np.mean(f.temp_c, axis=1)),
+        temp_max_c=mean(np.max(f.temp_c, axis=1)),
+        hours_above_40c=mean(np.sum(f.temp_c > 40.0, axis=1)),
+        tow_surface_hours=mean(surface_tow_hours(f.temp_c, w.dew_point_c[None, :])),
         index=idx,
     )
 

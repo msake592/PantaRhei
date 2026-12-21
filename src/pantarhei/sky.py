@@ -29,8 +29,9 @@ Kenar (K-014): pencere dışı açık gökyüzü. DSM NaN pikselleri engel
 sayılmaz, atlanır ve sayılır. Ufuk açısı negatifse gökyüzü 0°'den başlar
 (ufuk altı yön gökyüzü değildir, zemin sayılır).
 
-Yalnızca n_z ≥ 0 olan yüzler (üst ve dikey). Alt yüz zemindedir, gökyüzü
-görmez; çağıran onu dışarıda bırakır.
+Aşağı bakan eğik yüzler (n_z < 0, ör. çıkıntı altı; K-032) de desteklenir:
+n·s > 0 koşulu bu kez üst sınırdır (ε < atan(a / |n_z|)). Zemine oturan
+alt yüz gökyüzü görmez; çağıran onu dışarıda bırakır.
 """
 from __future__ import annotations
 
@@ -116,8 +117,6 @@ def sky_view_factor(normal_enu, horizon: Horizon, sub: int = 8) -> float:
     Azimutlar eşit aralıklı dilim merkezleri olmalıdır (`azimuth_centers`).
     """
     nx, ny, nz = (float(v) for v in normal_enu)
-    if nz < -1e-12:
-        raise ValueError("Aşağı bakan yüz gökyüzü görmez (n_z < 0 desteklenmez)")
     az = horizon.azimuth_deg
     n = az.size
     width = 360.0 / n
@@ -126,13 +125,17 @@ def sky_view_factor(normal_enu, horizon: Horizon, sub: int = 8) -> float:
     eps_lo = np.radians(np.clip(np.repeat(horizon.horizon_deg, sub), 0.0, 90.0))
     a = nx * np.sin(phi) + ny * np.cos(phi)
 
-    # n·s > 0 koşulu: n_z > 0 ise ε > atan(−a / n_z); dikey yüzde (n_z = 0) a > 0.
+    # n·s > 0 koşulu: n_z > 0 ise ε > atan(−a / n_z); dikey yüzde (n_z = 0) a > 0;
+    # n_z < 0 (aşağı bakan) ise a > 0 ve ε < atan(a / |n_z|).
+    hi = np.full_like(a, np.pi / 2)
     if nz > 1e-12:
         eps_front = np.arctan2(-a, nz)  # (−90°, 90°)
         lo = np.maximum(eps_lo, eps_front)
+    elif nz < -1e-12:
+        lo = np.where(a > 0, eps_lo, np.pi / 2)
+        hi = np.where(a > 0, np.arctan2(a, -nz), np.pi / 2)
     else:
         lo = np.where(a > 0, eps_lo, np.pi / 2)
-    hi = np.pi / 2
     lo = np.minimum(lo, hi)
 
     def prim(e):
