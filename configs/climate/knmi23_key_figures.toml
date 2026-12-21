@@ -1,0 +1,113 @@
+# M11 iklim senaryoları: KNMI'23 temel rakamları (K-031). Yeni senaryo seti =
+# yeni veri dosyası, kod değişikliği değil. Her sayı kaynağıyla.
+#
+# Kaynak: KNMI (2023). KNMI'23 climate scenarios for the Netherlands, user
+# report (KNMI Publication 23-03), Tablo 1 "Key figures", s. 3–4.
+# https://cdn.knmi.nl/system/ckeditor/attachment_files/data/000/000/358/original/KNMI23_climate_scenarios_user_report.pdf
+#
+# Ülke ortalaması (De Bilt, De Kooy, Eelde, Vlissingen, Maastricht). Referans
+# dönem 1991–2020. Ufuklar: 2050 = 2036–2065, 2100 = 2086–2115 (30 yıllık
+# ortalamalar). Sıcaklık 0,1 °C'ye; diğerleri < 10 ise 0,1'e, değilse tam
+# sayıya yuvarlı. Tablo tek değer verir (model aralığı yok).
+# "Solar radiation" yüzeyde güneş ışınımıdır; raporda tür belirtilmez, KNMI
+# istasyonlarının ölçtüğü küresel (yatay) ışınım varsayılır (K-031).
+# Orta emisyon senaryoları (Md/Mn) raporda yok; kullanılmaz.
+#
+# Tutarlılık testi (tests/test_morph.py): dört mevsimin ortalaması yıllık
+# satırla yuvarlama içinde uyuşur.
+
+source = "KNMI'23 climate scenarios user report, Table 1 (Key figures), pp. 3-4"
+reference_period = [1991, 2020]
+scenarios = ["Ld", "Ln", "Hd", "Hn"]
+horizons = ["2050", "2100"]
+seasons = ["DJF", "MAM", "JJA", "SON"]
+
+# Referans değerler (1991–2020), mevsim sırasıyla DJF, MAM, JJA, SON.
+[reference]
+temp_mean_c = [3.9, 9.6, 17.3, 11.2]
+temp_max_c = [6.3, 13.7, 21.7, 14.5]
+temp_min_c = [1.4, 5.5, 12.9, 7.8]
+solar_w_m2 = [34.0, 161.0, 206.0, 77.0]
+rel_humidity_pct = [87.0, 78.0, 77.0, 85.0]
+wind_speed_m_s = [5.6, 4.7, 4.2, 4.7]
+
+[reference.year]
+temp_mean_c = 10.5
+solar_w_m2 = 120.0
+rel_humidity_pct = 82.0
+wind_speed_m_s = 4.8
+
+# Değişimler (senaryo − referans): sıcaklık °C, ışınım W/m², nem yüzde puan,
+# rüzgâr m/s. Rüzgâr değişimi ≤ 0,2 m/s olduğu için morphing'e girmez (K-031).
+
+[delta.2050.Ld]
+temp_mean_c = [0.7, 0.8, 1.2, 1.0]
+temp_max_c = [0.7, 0.9, 1.4, 1.1]
+temp_min_c = [0.7, 0.7, 1.0, 0.9]
+solar_w_m2 = [1.2, 6.6, 12.0, 3.7]
+rel_humidity_pct = [0.0, -1.0, -2.0, -1.0]
+wind_speed_m_s = [-0.1, -0.1, -0.1, -0.1]
+year = { temp_mean_c = 0.9, solar_w_m2 = 5.8, rel_humidity_pct = -1.0, wind_speed_m_s = -0.1 }
+
+[delta.2050.Ln]
+temp_mean_c = [0.7, 0.7, 1.1, 0.9]
+temp_max_c = [0.7, 0.8, 1.2, 1.1]
+temp_min_c = [0.7, 0.7, 1.0, 0.9]
+solar_w_m2 = [1.5, 5.2, 9.1, 3.5]
+rel_humidity_pct = [0.0, -1.0, -1.0, 0.0]
+wind_speed_m_s = [-0.1, -0.1, -0.1, -0.1]
+year = { temp_mean_c = 0.9, solar_w_m2 = 4.8, rel_humidity_pct = -1.0, wind_speed_m_s = -0.1 }
+
+[delta.2050.Hd]
+temp_mean_c = [1.2, 1.3, 2.1, 1.8]
+temp_max_c = [1.1, 1.2, 2.2, 1.9]
+temp_min_c = [1.2, 1.4, 1.9, 1.8]
+solar_w_m2 = [0.8, 3.2, 14.0, 3.7]
+rel_humidity_pct = [1.0, 0.0, -2.0, -1.0]
+wind_speed_m_s = [0.0, 0.0, -0.1, -0.1]
+year = { temp_mean_c = 1.6, solar_w_m2 = 5.4, rel_humidity_pct = -1.0, wind_speed_m_s = 0.0 }
+
+[delta.2050.Hn]
+temp_mean_c = [1.3, 1.1, 1.7, 1.6]
+temp_max_c = [1.2, 1.0, 1.7, 1.6]
+temp_min_c = [1.4, 1.3, 1.8, 1.7]
+solar_w_m2 = [0.4, 0.8, 7.4, 1.4]
+rel_humidity_pct = [1.0, 0.0, -1.0, 0.0]
+wind_speed_m_s = [0.1, 0.0, -0.1, 0.0]
+year = { temp_mean_c = 1.5, solar_w_m2 = 2.5, rel_humidity_pct = 0.0, wind_speed_m_s = 0.0 }
+
+[delta.2100.Ld]
+temp_mean_c = [0.7, 0.8, 1.2, 1.0]
+temp_max_c = [0.7, 0.9, 1.4, 1.1]
+temp_min_c = [0.7, 0.7, 1.0, 0.9]
+solar_w_m2 = [1.2, 6.6, 12.0, 3.7]
+rel_humidity_pct = [0.0, -1.0, -2.0, -1.0]
+wind_speed_m_s = [-0.1, -0.1, -0.1, -0.1]
+year = { temp_mean_c = 0.9, solar_w_m2 = 5.8, rel_humidity_pct = -1.0, wind_speed_m_s = -0.1 }
+
+[delta.2100.Ln]
+temp_mean_c = [0.7, 0.7, 1.1, 0.9]
+temp_max_c = [0.7, 0.8, 1.2, 1.1]
+temp_min_c = [0.7, 0.7, 1.0, 0.9]
+solar_w_m2 = [1.5, 5.2, 9.1, 3.5]
+rel_humidity_pct = [0.0, -1.0, -1.0, 0.0]
+wind_speed_m_s = [-0.1, -0.1, -0.1, -0.1]
+year = { temp_mean_c = 0.9, solar_w_m2 = 4.8, rel_humidity_pct = -1.0, wind_speed_m_s = -0.1 }
+
+[delta.2100.Hd]
+temp_mean_c = [3.7, 3.6, 5.1, 5.0]
+temp_max_c = [3.5, 3.3, 5.4, 5.1]
+temp_min_c = [4.0, 3.9, 5.0, 5.1]
+solar_w_m2 = [-0.7, -0.2, 24.0, 5.4]
+rel_humidity_pct = [1.0, 1.0, -4.0, -1.0]
+wind_speed_m_s = [0.1, 0.1, -0.2, -0.2]
+year = { temp_mean_c = 4.4, solar_w_m2 = 7.1, rel_humidity_pct = -1.0, wind_speed_m_s = -0.1 }
+
+[delta.2100.Hn]
+temp_mean_c = [3.9, 3.3, 4.7, 4.8]
+temp_max_c = [3.6, 2.9, 4.7, 4.6]
+temp_min_c = [4.2, 3.7, 4.9, 5.1]
+solar_w_m2 = [-1.5, -4.8, 11.0, 1.0]
+rel_humidity_pct = [2.0, 2.0, -1.0, 0.0]
+wind_speed_m_s = [0.2, 0.0, -0.2, -0.1]
+year = { temp_mean_c = 4.1, solar_w_m2 = 1.3, rel_humidity_pct = 1.0, wind_speed_m_s = -0.1 }
