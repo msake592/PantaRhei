@@ -133,6 +133,9 @@ def headline(ev: Path) -> list[str]:
     box = dose["comparison"]["box"]
     lines.append("Kısmen gölgeli konum, açık konuma göre yüzde kaç daha az alıyor (kutu toplamı):")
     lines.append(f"  yıllık doğrudan ışınım      %{box['golgeli_less_than_acik_pct']:.1f}  (M5)")
+    lo, _, hi = box["golgeli_less_than_acik_pct_neighbourhood_min_median_max"]
+    lines.append(f"    bitişik cisim silinirse   %{box['golgeli_less_than_acik_pct_without_adjacent_object']:.1f};"
+                 f" kutu 2 m içinde kaydırılırsa %{lo:.1f}–{hi:.1f}  (K-033)")
     lines.append(f"  toplam (doğrudan+difüz+yer) %{rel['total_kwh']:.1f}  (M8)")
     lines.append(f"  UV-A                        %{rel['uva_kwh']:.1f}  (M8)")
     lines.append(f"  göreceli bozunma indeksi    %{rel['index[Ea=55,p=1]']:.1f}  (M8, Ea=55 kJ/mol, p=1)")

@@ -1,5 +1,6 @@
 {
   "decisions": [
+    "K-033",
     "K-031",
     "K-030",
     "K-026",
@@ -12,6 +13,10 @@
       "model": "pvlib simplified_solis",
       "precipitable_water": "gueymard94_pw(T, RH)"
     },
+    "dsm_file": "ahn_dsm_05m_harita_360m.tif",
+    "dsm_sha256": "32c520881a39a8f296bcded4c3d2012a5d242cf1204db3304dc86b2992959af1",
+    "dtm_file": "ahn_dtm_05m_harita_360m.tif",
+    "dtm_sha256": "08878c5a3ec7e1bcfb7e0c2430d873a368d97a972271d056eec8022ce774c045",
     "material_file": "configs/materials/hdpe_ref_fairbrother2019.toml",
     "material_sha256": "c3deb438dbe4f7cf2de58a2de309bb56ac70f81e8678f75513aa04c0139ed4a0",
     "scenarios_file": "configs/climate/knmi23_key_figures.toml",
@@ -1282,7 +1287,7 @@
     "2050_Hd": {
       "acik": {
         "air_temp_mean_c": 12.25,
-        "area_mean_days": 211.0,
+        "area_mean_days": 212.0,
         "area_mean_days_change_pct": -9.6,
         "area_mean_days_change_pct_by_temp_model": {
           "energy_balance": -9.6,
@@ -1304,16 +1309,16 @@
         "first_face_days_by_temp_model": {
           "energy_balance": 112.0,
           "faiman": 142.0,
-          "sapm": 153.0
+          "sapm": 154.0
         },
-        "first_face_days_change_pct": -10.5,
+        "first_face_days_change_pct": -10.2,
         "first_face_days_temp_model_band": [
           112.0,
-          153.0
+          154.0
         ],
-        "first_face_hours_above_50c": 200.0,
+        "first_face_hours_above_50c": 199.0,
         "first_face_temp_mean_c": 15.0,
-        "first_face_uv_295_400_mj_m2": 218.1,
+        "first_face_uv_295_400_mj_m2": 217.7,
         "ghi_kwh_m2": 1099.6
       },
       "golgeli": {
@@ -1342,7 +1347,7 @@
           "faiman": 150.0,
           "sapm": 162.0
         },
-        "first_face_days_change_pct": -10.5,
+        "first_face_days_change_pct": -10.2,
         "first_face_days_temp_model_band": [
           118.0,
           162.0
@@ -1353,18 +1358,18 @@
         "ghi_kwh_m2": 1099.6
       },
       "golgeli_vs_acik_time_ratio": {
-        "area_mean": 1.134,
+        "area_mean": 1.129,
         "by_temp_model": {
-          "energy_balance": 1.134,
-          "faiman": 1.127,
-          "sapm": 1.125
+          "energy_balance": 1.129,
+          "faiman": 1.123,
+          "sapm": 1.12
         }
       }
     },
     "2050_Hd_no_clip": {
       "acik": {
         "air_temp_mean_c": 12.25,
-        "area_mean_days": 206.0,
+        "area_mean_days": 207.0,
         "area_mean_days_change_pct": -11.8,
         "area_mean_days_change_pct_by_temp_model": {
           "energy_balance": -11.8,
@@ -1388,14 +1393,14 @@
           "faiman": 140.0,
           "sapm": 151.0
         },
-        "first_face_days_change_pct": -12.5,
+        "first_face_days_change_pct": -12.2,
         "first_face_days_temp_model_band": [
           110.0,
           151.0
         ],
-        "first_face_hours_above_50c": 209.0,
+        "first_face_hours_above_50c": 208.0,
         "first_face_temp_mean_c": 15.0,
-        "first_face_uv_295_400_mj_m2": 220.0,
+        "first_face_uv_295_400_mj_m2": 219.6,
         "ghi_kwh_m2": 1113.0
       },
       "golgeli": {
@@ -1424,29 +1429,29 @@
           "faiman": 148.0,
           "sapm": 160.0
         },
-        "first_face_days_change_pct": -12.4,
+        "first_face_days_change_pct": -12.2,
         "first_face_days_temp_model_band": [
           116.0,
           160.0
         ],
         "first_face_hours_above_50c": 205.0,
         "first_face_temp_mean_c": 14.7,
-        "first_face_uv_295_400_mj_m2": 207.1,
+        "first_face_uv_295_400_mj_m2": 207.2,
         "ghi_kwh_m2": 1113.0
       },
       "golgeli_vs_acik_time_ratio": {
-        "area_mean": 1.138,
+        "area_mean": 1.134,
         "by_temp_model": {
-          "energy_balance": 1.138,
-          "faiman": 1.131,
-          "sapm": 1.128
+          "energy_balance": 1.134,
+          "faiman": 1.126,
+          "sapm": 1.124
         }
       }
     },
     "2050_Hd_solar_only": {
       "acik": {
         "air_temp_mean_c": 10.64,
-        "area_mean_days": 224.0,
+        "area_mean_days": 225.0,
         "area_mean_days_change_pct": -3.8,
         "area_mean_days_change_pct_by_temp_model": {
           "energy_balance": -3.8,
@@ -1462,8 +1467,8 @@
         },
         "first_face_days": 119.0,
         "first_face_days_band": [
-          95.0,
-          155.0
+          96.0,
+          156.0
         ],
         "first_face_days_by_temp_model": {
           "energy_balance": 119.0,
@@ -1477,12 +1482,12 @@
         ],
         "first_face_hours_above_50c": 164.0,
         "first_face_temp_mean_c": 13.4,
-        "first_face_uv_295_400_mj_m2": 218.1,
+        "first_face_uv_295_400_mj_m2": 217.7,
         "ghi_kwh_m2": 1099.6
       },
       "golgeli": {
         "air_temp_mean_c": 10.64,
-        "area_mean_days": 255.0,
+        "area_mean_days": 254.0,
         "area_mean_days_change_pct": -4.0,
         "area_mean_days_change_pct_by_temp_model": {
           "energy_balance": -4.0,
@@ -1498,13 +1503,13 @@
         },
         "first_face_days": 126.0,
         "first_face_days_band": [
-          101.0,
+          100.0,
           164.0
         ],
         "first_face_days_by_temp_model": {
           "energy_balance": 126.0,
           "faiman": 162.0,
-          "sapm": 175.0
+          "sapm": 174.0
         },
         "first_face_days_change_pct": -4.7,
         "first_face_days_temp_model_band": [
@@ -1517,18 +1522,18 @@
         "ghi_kwh_m2": 1099.6
       },
       "golgeli_vs_acik_time_ratio": {
-        "area_mean": 1.134,
+        "area_mean": 1.13,
         "by_temp_model": {
-          "energy_balance": 1.134,
-          "faiman": 1.128,
-          "sapm": 1.125
+          "energy_balance": 1.13,
+          "faiman": 1.123,
+          "sapm": 1.12
         }
       }
     },
     "2050_Hd_stretch": {
       "acik": {
         "air_temp_mean_c": 12.25,
-        "area_mean_days": 211.0,
+        "area_mean_days": 212.0,
         "area_mean_days_change_pct": -9.7,
         "area_mean_days_change_pct_by_temp_model": {
           "energy_balance": -9.7,
@@ -1536,9 +1541,9 @@
           "sapm": -9.8
         },
         "first_face": "ust",
-        "first_face_damage_share_above_50c_pct": 24.9,
+        "first_face_damage_share_above_50c_pct": 25.0,
         "first_face_damage_share_above_50c_pct_by_temp_model": {
-          "energy_balance": 24.9,
+          "energy_balance": 25.0,
           "faiman": 2.4,
           "sapm": 0.0
         },
@@ -1552,14 +1557,14 @@
           "faiman": 142.0,
           "sapm": 153.0
         },
-        "first_face_days_change_pct": -10.5,
+        "first_face_days_change_pct": -10.2,
         "first_face_days_temp_model_band": [
           112.0,
           153.0
         ],
         "first_face_hours_above_50c": 201.0,
         "first_face_temp_mean_c": 15.0,
-        "first_face_uv_295_400_mj_m2": 218.1,
+        "first_face_uv_295_400_mj_m2": 217.7,
         "ghi_kwh_m2": 1099.6
       },
       "golgeli": {
@@ -1588,7 +1593,7 @@
           "faiman": 150.0,
           "sapm": 162.0
         },
-        "first_face_days_change_pct": -10.5,
+        "first_face_days_change_pct": -10.2,
         "first_face_days_temp_model_band": [
           118.0,
           162.0
@@ -1599,18 +1604,18 @@
         "ghi_kwh_m2": 1099.6
       },
       "golgeli_vs_acik_time_ratio": {
-        "area_mean": 1.134,
+        "area_mean": 1.129,
         "by_temp_model": {
-          "energy_balance": 1.134,
-          "faiman": 1.127,
-          "sapm": 1.125
+          "energy_balance": 1.129,
+          "faiman": 1.123,
+          "sapm": 1.12
         }
       }
     },
     "2050_Hd_temp_only": {
       "acik": {
         "air_temp_mean_c": 12.25,
-        "area_mean_days": 219.0,
+        "area_mean_days": 220.0,
         "area_mean_days_change_pct": -6.0,
         "area_mean_days_change_pct_by_temp_model": {
           "energy_balance": -6.0,
@@ -1631,17 +1636,17 @@
         ],
         "first_face_days_by_temp_model": {
           "energy_balance": 118.0,
-          "faiman": 147.0,
+          "faiman": 148.0,
           "sapm": 159.0
         },
-        "first_face_days_change_pct": -6.1,
+        "first_face_days_change_pct": -5.8,
         "first_face_days_temp_model_band": [
           118.0,
           159.0
         ],
         "first_face_hours_above_50c": 179.0,
         "first_face_temp_mean_c": 14.8,
-        "first_face_uv_295_400_mj_m2": 212.6,
+        "first_face_uv_295_400_mj_m2": 212.2,
         "ghi_kwh_m2": 1064.8
       },
       "golgeli": {
@@ -1670,7 +1675,7 @@
           "faiman": 156.0,
           "sapm": 168.0
         },
-        "first_face_days_change_pct": -6.1,
+        "first_face_days_change_pct": -5.8,
         "first_face_days_temp_model_band": [
           124.0,
           168.0
@@ -1681,11 +1686,11 @@
         "ghi_kwh_m2": 1064.8
       },
       "golgeli_vs_acik_time_ratio": {
-        "area_mean": 1.136,
+        "area_mean": 1.132,
         "by_temp_model": {
-          "energy_balance": 1.136,
-          "faiman": 1.129,
-          "sapm": 1.126
+          "energy_balance": 1.132,
+          "faiman": 1.124,
+          "sapm": 1.121
         }
       }
     },
@@ -1713,7 +1718,7 @@
         ],
         "first_face_days_by_temp_model": {
           "energy_balance": 116.0,
-          "faiman": 146.0,
+          "faiman": 147.0,
           "sapm": 158.0
         },
         "first_face_days_change_pct": -7.3,
@@ -1723,7 +1728,7 @@
         ],
         "first_face_hours_above_50c": 184.0,
         "first_face_temp_mean_c": 14.7,
-        "first_face_uv_295_400_mj_m2": 215.2,
+        "first_face_uv_295_400_mj_m2": 214.9,
         "ghi_kwh_m2": 1081.5
       },
       "golgeli": {
@@ -1752,7 +1757,7 @@
           "faiman": 155.0,
           "sapm": 167.0
         },
-        "first_face_days_change_pct": -7.5,
+        "first_face_days_change_pct": -7.2,
         "first_face_days_temp_model_band": [
           122.0,
           167.0
@@ -1763,18 +1768,18 @@
         "ghi_kwh_m2": 1081.5
       },
       "golgeli_vs_acik_time_ratio": {
-        "area_mean": 1.135,
+        "area_mean": 1.13,
         "by_temp_model": {
-          "energy_balance": 1.135,
-          "faiman": 1.128,
-          "sapm": 1.125
+          "energy_balance": 1.13,
+          "faiman": 1.123,
+          "sapm": 1.121
         }
       }
     },
     "2050_Hn_no_clip": {
       "acik": {
         "air_temp_mean_c": 12.07,
-        "area_mean_days": 215.0,
+        "area_mean_days": 216.0,
         "area_mean_days_change_pct": -7.8,
         "area_mean_days_change_pct_by_temp_model": {
           "energy_balance": -7.8,
@@ -1795,7 +1800,7 @@
         ],
         "first_face_days_by_temp_model": {
           "energy_balance": 115.0,
-          "faiman": 145.0,
+          "faiman": 146.0,
           "sapm": 157.0
         },
         "first_face_days_change_pct": -8.2,
@@ -1803,9 +1808,9 @@
           115.0,
           157.0
         ],
-        "first_face_hours_above_50c": 188.0,
+        "first_face_hours_above_50c": 187.0,
         "first_face_temp_mean_c": 14.7,
-        "first_face_uv_295_400_mj_m2": 216.0,
+        "first_face_uv_295_400_mj_m2": 215.6,
         "ghi_kwh_m2": 1087.0
       },
       "golgeli": {
@@ -1814,7 +1819,7 @@
         "area_mean_days_change_pct": -7.8,
         "area_mean_days_change_pct_by_temp_model": {
           "energy_balance": -7.8,
-          "faiman": -7.9,
+          "faiman": -7.8,
           "sapm": -7.8
         },
         "first_face": "ust",
@@ -1834,29 +1839,29 @@
           "faiman": 154.0,
           "sapm": 166.0
         },
-        "first_face_days_change_pct": -8.3,
+        "first_face_days_change_pct": -8.0,
         "first_face_days_temp_model_band": [
           121.0,
           166.0
         ],
         "first_face_hours_above_50c": 183.0,
         "first_face_temp_mean_c": 14.4,
-        "first_face_uv_295_400_mj_m2": 203.4,
+        "first_face_uv_295_400_mj_m2": 203.5,
         "ghi_kwh_m2": 1087.0
       },
       "golgeli_vs_acik_time_ratio": {
-        "area_mean": 1.137,
+        "area_mean": 1.133,
         "by_temp_model": {
-          "energy_balance": 1.137,
-          "faiman": 1.13,
-          "sapm": 1.127
+          "energy_balance": 1.133,
+          "faiman": 1.125,
+          "sapm": 1.122
         }
       }
     },
     "2050_Hn_solar_only": {
       "acik": {
         "air_temp_mean_c": 10.64,
-        "area_mean_days": 229.0,
+        "area_mean_days": 230.0,
         "area_mean_days_change_pct": -1.9,
         "area_mean_days_change_pct_by_temp_model": {
           "energy_balance": -1.9,
@@ -1872,22 +1877,22 @@
         },
         "first_face_days": 122.0,
         "first_face_days_band": [
-          97.0,
-          159.0
+          98.0,
+          160.0
         ],
         "first_face_days_by_temp_model": {
           "energy_balance": 122.0,
-          "faiman": 155.0,
+          "faiman": 156.0,
           "sapm": 168.0
         },
-        "first_face_days_change_pct": -2.6,
+        "first_face_days_change_pct": -2.3,
         "first_face_days_temp_model_band": [
           122.0,
           168.0
         ],
         "first_face_hours_above_50c": 159.0,
         "first_face_temp_mean_c": 13.3,
-        "first_face_uv_295_400_mj_m2": 215.2,
+        "first_face_uv_295_400_mj_m2": 214.9,
         "ghi_kwh_m2": 1081.5
       },
       "golgeli": {
@@ -1914,9 +1919,9 @@
         "first_face_days_by_temp_model": {
           "energy_balance": 129.0,
           "faiman": 165.0,
-          "sapm": 178.0
+          "sapm": 177.0
         },
-        "first_face_days_change_pct": -2.5,
+        "first_face_days_change_pct": -2.2,
         "first_face_days_temp_model_band": [
           129.0,
           177.0
@@ -1927,18 +1932,18 @@
         "ghi_kwh_m2": 1081.5
       },
       "golgeli_vs_acik_time_ratio": {
-        "area_mean": 1.135,
+        "area_mean": 1.131,
         "by_temp_model": {
-          "energy_balance": 1.135,
-          "faiman": 1.128,
-          "sapm": 1.126
+          "energy_balance": 1.131,
+          "faiman": 1.124,
+          "sapm": 1.121
         }
       }
     },
     "2050_Hn_stretch": {
       "acik": {
         "air_temp_mean_c": 12.07,
-        "area_mean_days": 218.0,
+        "area_mean_days": 219.0,
         "area_mean_days_change_pct": -6.7,
         "area_mean_days_change_pct_by_temp_model": {
           "energy_balance": -6.7,
@@ -1955,21 +1960,21 @@
         "first_face_days": 116.0,
         "first_face_days_band": [
           93.0,
-          151.0
+          152.0
         ],
         "first_face_days_by_temp_model": {
           "energy_balance": 116.0,
           "faiman": 147.0,
           "sapm": 158.0
         },
-        "first_face_days_change_pct": -7.3,
+        "first_face_days_change_pct": -7.0,
         "first_face_days_temp_model_band": [
           116.0,
           158.0
         ],
-        "first_face_hours_above_50c": 182.0,
+        "first_face_hours_above_50c": 181.0,
         "first_face_temp_mean_c": 14.7,
-        "first_face_uv_295_400_mj_m2": 215.2,
+        "first_face_uv_295_400_mj_m2": 214.9,
         "ghi_kwh_m2": 1081.5
       },
       "golgeli": {
@@ -1996,9 +2001,9 @@
         "first_face_days_by_temp_model": {
           "energy_balance": 123.0,
           "faiman": 155.0,
-          "sapm": 168.0
+          "sapm": 167.0
         },
-        "first_face_days_change_pct": -7.2,
+        "first_face_days_change_pct": -6.9,
         "first_face_days_temp_model_band": [
           123.0,
           168.0
@@ -2009,11 +2014,11 @@
         "ghi_kwh_m2": 1081.5
       },
       "golgeli_vs_acik_time_ratio": {
-        "area_mean": 1.135,
+        "area_mean": 1.13,
         "by_temp_model": {
-          "energy_balance": 1.135,
-          "faiman": 1.128,
-          "sapm": 1.125
+          "energy_balance": 1.13,
+          "faiman": 1.123,
+          "sapm": 1.121
         }
       }
     },
@@ -2051,12 +2056,12 @@
         ],
         "first_face_hours_above_50c": 172.0,
         "first_face_temp_mean_c": 14.6,
-        "first_face_uv_295_400_mj_m2": 212.6,
+        "first_face_uv_295_400_mj_m2": 212.2,
         "ghi_kwh_m2": 1064.8
       },
       "golgeli": {
         "air_temp_mean_c": 12.07,
-        "area_mean_days": 252.0,
+        "area_mean_days": 251.0,
         "area_mean_days_change_pct": -5.1,
         "area_mean_days_change_pct_by_temp_model": {
           "energy_balance": -5.1,
@@ -2064,9 +2069,9 @@
           "sapm": -5.9
         },
         "first_face": "ust",
-        "first_face_damage_share_above_50c_pct": 23.1,
+        "first_face_damage_share_above_50c_pct": 23.2,
         "first_face_damage_share_above_50c_pct_by_temp_model": {
-          "energy_balance": 23.1,
+          "energy_balance": 23.2,
           "faiman": 1.5,
           "sapm": 0.0
         },
@@ -2080,7 +2085,7 @@
           "faiman": 158.0,
           "sapm": 170.0
         },
-        "first_face_days_change_pct": -5.0,
+        "first_face_days_change_pct": -4.7,
         "first_face_days_temp_model_band": [
           126.0,
           170.0
@@ -2091,18 +2096,18 @@
         "ghi_kwh_m2": 1064.8
       },
       "golgeli_vs_acik_time_ratio": {
-        "area_mean": 1.136,
+        "area_mean": 1.132,
         "by_temp_model": {
-          "energy_balance": 1.136,
-          "faiman": 1.129,
-          "sapm": 1.126
+          "energy_balance": 1.132,
+          "faiman": 1.124,
+          "sapm": 1.122
         }
       }
     },
     "2050_Ld": {
       "acik": {
         "air_temp_mean_c": 11.57,
-        "area_mean_days": 216.0,
+        "area_mean_days": 217.0,
         "area_mean_days_change_pct": -7.4,
         "area_mean_days_change_pct_by_temp_model": {
           "energy_balance": -7.4,
@@ -2123,17 +2128,17 @@
         ],
         "first_face_days_by_temp_model": {
           "energy_balance": 115.0,
-          "faiman": 146.0,
+          "faiman": 147.0,
           "sapm": 158.0
         },
-        "first_face_days_change_pct": -8.2,
+        "first_face_days_change_pct": -7.9,
         "first_face_days_temp_model_band": [
           115.0,
           158.0
         ],
         "first_face_hours_above_50c": 183.0,
         "first_face_temp_mean_c": 14.3,
-        "first_face_uv_295_400_mj_m2": 218.5,
+        "first_face_uv_295_400_mj_m2": 218.1,
         "ghi_kwh_m2": 1102.1
       },
       "golgeli": {
@@ -2162,7 +2167,7 @@
           "faiman": 155.0,
           "sapm": 167.0
         },
-        "first_face_days_change_pct": -8.3,
+        "first_face_days_change_pct": -8.0,
         "first_face_days_temp_model_band": [
           121.0,
           167.0
@@ -2173,18 +2178,18 @@
         "ghi_kwh_m2": 1102.1
       },
       "golgeli_vs_acik_time_ratio": {
-        "area_mean": 1.134,
+        "area_mean": 1.129,
         "by_temp_model": {
-          "energy_balance": 1.134,
-          "faiman": 1.128,
-          "sapm": 1.125
+          "energy_balance": 1.129,
+          "faiman": 1.123,
+          "sapm": 1.12
         }
       }
     },
     "2050_Ld_no_clip": {
       "acik": {
         "air_temp_mean_c": 11.57,
-        "area_mean_days": 210.0,
+        "area_mean_days": 211.0,
         "area_mean_days_change_pct": -9.9,
         "area_mean_days_change_pct_by_temp_model": {
           "energy_balance": -9.9,
@@ -2206,16 +2211,16 @@
         "first_face_days_by_temp_model": {
           "energy_balance": 112.0,
           "faiman": 144.0,
-          "sapm": 155.0
+          "sapm": 156.0
         },
         "first_face_days_change_pct": -10.2,
         "first_face_days_temp_model_band": [
           112.0,
-          155.0
+          156.0
         ],
         "first_face_hours_above_50c": 192.0,
         "first_face_temp_mean_c": 14.4,
-        "first_face_uv_295_400_mj_m2": 220.6,
+        "first_face_uv_295_400_mj_m2": 220.2,
         "ghi_kwh_m2": 1117.1
       },
       "golgeli": {
@@ -2240,11 +2245,11 @@
           154.0
         ],
         "first_face_days_by_temp_model": {
-          "energy_balance": 119.0,
+          "energy_balance": 118.0,
           "faiman": 152.0,
           "sapm": 165.0
         },
-        "first_face_days_change_pct": -10.2,
+        "first_face_days_change_pct": -10.0,
         "first_face_days_temp_model_band": [
           119.0,
           165.0
@@ -2255,18 +2260,18 @@
         "ghi_kwh_m2": 1117.1
       },
       "golgeli_vs_acik_time_ratio": {
-        "area_mean": 1.139,
+        "area_mean": 1.134,
         "by_temp_model": {
-          "energy_balance": 1.139,
-          "faiman": 1.131,
-          "sapm": 1.129
+          "energy_balance": 1.134,
+          "faiman": 1.127,
+          "sapm": 1.124
         }
       }
     },
     "2050_Ld_solar_only": {
       "acik": {
         "air_temp_mean_c": 10.64,
-        "area_mean_days": 224.0,
+        "area_mean_days": 225.0,
         "area_mean_days_change_pct": -4.0,
         "area_mean_days_change_pct_by_temp_model": {
           "energy_balance": -4.0,
@@ -2282,7 +2287,7 @@
         },
         "first_face_days": 119.0,
         "first_face_days_band": [
-          95.0,
+          96.0,
           155.0
         ],
         "first_face_days_by_temp_model": {
@@ -2297,7 +2302,7 @@
         ],
         "first_face_hours_above_50c": 164.0,
         "first_face_temp_mean_c": 13.4,
-        "first_face_uv_295_400_mj_m2": 218.5,
+        "first_face_uv_295_400_mj_m2": 218.1,
         "ghi_kwh_m2": 1102.1
       },
       "golgeli": {
@@ -2323,10 +2328,10 @@
         ],
         "first_face_days_by_temp_model": {
           "energy_balance": 126.0,
-          "faiman": 162.0,
+          "faiman": 161.0,
           "sapm": 174.0
         },
-        "first_face_days_change_pct": -5.0,
+        "first_face_days_change_pct": -4.7,
         "first_face_days_temp_model_band": [
           126.0,
           174.0
@@ -2337,11 +2342,11 @@
         "ghi_kwh_m2": 1102.1
       },
       "golgeli_vs_acik_time_ratio": {
-        "area_mean": 1.134,
+        "area_mean": 1.13,
         "by_temp_model": {
-          "energy_balance": 1.134,
-          "faiman": 1.128,
-          "sapm": 1.125
+          "energy_balance": 1.13,
+          "faiman": 1.123,
+          "sapm": 1.121
         }
       }
     },
@@ -2356,9 +2361,9 @@
           "sapm": -7.3
         },
         "first_face": "ust",
-        "first_face_damage_share_above_50c_pct": 23.6,
+        "first_face_damage_share_above_50c_pct": 23.7,
         "first_face_damage_share_above_50c_pct_by_temp_model": {
-          "energy_balance": 23.6,
+          "energy_balance": 23.7,
           "faiman": 1.4,
           "sapm": 0.0
         },
@@ -2370,21 +2375,21 @@
         "first_face_days_by_temp_model": {
           "energy_balance": 115.0,
           "faiman": 146.0,
-          "sapm": 157.0
+          "sapm": 158.0
         },
-        "first_face_days_change_pct": -8.5,
+        "first_face_days_change_pct": -8.2,
         "first_face_days_temp_model_band": [
           115.0,
-          157.0
+          158.0
         ],
         "first_face_hours_above_50c": 187.0,
         "first_face_temp_mean_c": 14.3,
-        "first_face_uv_295_400_mj_m2": 218.5,
+        "first_face_uv_295_400_mj_m2": 218.1,
         "ghi_kwh_m2": 1102.1
       },
       "golgeli": {
         "air_temp_mean_c": 11.57,
-        "area_mean_days": 245.0,
+        "area_mean_days": 244.0,
         "area_mean_days_change_pct": -7.9,
         "area_mean_days_change_pct_by_temp_model": {
           "energy_balance": -7.9,
@@ -2392,9 +2397,9 @@
           "sapm": -7.4
         },
         "first_face": "ust",
-        "first_face_damage_share_above_50c_pct": 24.4,
+        "first_face_damage_share_above_50c_pct": 24.5,
         "first_face_damage_share_above_50c_pct_by_temp_model": {
-          "energy_balance": 24.4,
+          "energy_balance": 24.5,
           "faiman": 1.5,
           "sapm": 0.0
         },
@@ -2408,10 +2413,10 @@
           "faiman": 154.0,
           "sapm": 167.0
         },
-        "first_face_days_change_pct": -8.6,
+        "first_face_days_change_pct": -8.3,
         "first_face_days_temp_model_band": [
           121.0,
-          167.0
+          166.0
         ],
         "first_face_hours_above_50c": 184.0,
         "first_face_temp_mean_c": 14.0,
@@ -2419,18 +2424,18 @@
         "ghi_kwh_m2": 1102.1
       },
       "golgeli_vs_acik_time_ratio": {
-        "area_mean": 1.134,
+        "area_mean": 1.13,
         "by_temp_model": {
-          "energy_balance": 1.134,
-          "faiman": 1.128,
-          "sapm": 1.125
+          "energy_balance": 1.13,
+          "faiman": 1.123,
+          "sapm": 1.12
         }
       }
     },
     "2050_Ld_temp_only": {
       "acik": {
         "air_temp_mean_c": 11.57,
-        "area_mean_days": 225.0,
+        "area_mean_days": 226.0,
         "area_mean_days_change_pct": -3.5,
         "area_mean_days_change_pct_by_temp_model": {
           "energy_balance": -3.5,
@@ -2461,12 +2466,12 @@
         ],
         "first_face_hours_above_50c": 167.0,
         "first_face_temp_mean_c": 14.1,
-        "first_face_uv_295_400_mj_m2": 212.6,
+        "first_face_uv_295_400_mj_m2": 212.2,
         "ghi_kwh_m2": 1064.8
       },
       "golgeli": {
         "air_temp_mean_c": 11.57,
-        "area_mean_days": 256.0,
+        "area_mean_days": 255.0,
         "area_mean_days_change_pct": -3.6,
         "area_mean_days_change_pct_by_temp_model": {
           "energy_balance": -3.6,
@@ -2482,7 +2487,7 @@
         },
         "first_face_days": 127.0,
         "first_face_days_band": [
-          102.0,
+          101.0,
           166.0
         ],
         "first_face_days_by_temp_model": {
@@ -2490,7 +2495,7 @@
           "faiman": 161.0,
           "sapm": 173.0
         },
-        "first_face_days_change_pct": -3.6,
+        "first_face_days_change_pct": -3.3,
         "first_face_days_temp_model_band": [
           127.0,
           173.0
@@ -2501,11 +2506,11 @@
         "ghi_kwh_m2": 1064.8
       },
       "golgeli_vs_acik_time_ratio": {
-        "area_mean": 1.136,
+        "area_mean": 1.132,
         "by_temp_model": {
-          "energy_balance": 1.136,
-          "faiman": 1.129,
-          "sapm": 1.126
+          "energy_balance": 1.132,
+          "faiman": 1.124,
+          "sapm": 1.121
         }
       }
     },
@@ -2513,9 +2518,9 @@
       "acik": {
         "air_temp_mean_c": 11.49,
         "area_mean_days": 219.0,
-        "area_mean_days_change_pct": -6.4,
+        "area_mean_days_change_pct": -6.3,
         "area_mean_days_change_pct_by_temp_model": {
-          "energy_balance": -6.4,
+          "energy_balance": -6.3,
           "faiman": -6.2,
           "sapm": -6.1
         },
@@ -2526,7 +2531,7 @@
           "faiman": 1.1,
           "sapm": 0.0
         },
-        "first_face_days": 116.0,
+        "first_face_days": 117.0,
         "first_face_days_band": [
           93.0,
           152.0
@@ -2536,14 +2541,14 @@
           "faiman": 148.0,
           "sapm": 160.0
         },
-        "first_face_days_change_pct": -7.0,
+        "first_face_days_change_pct": -6.7,
         "first_face_days_temp_model_band": [
-          116.0,
+          117.0,
           160.0
         ],
         "first_face_hours_above_50c": 177.0,
         "first_face_temp_mean_c": 14.2,
-        "first_face_uv_295_400_mj_m2": 217.4,
+        "first_face_uv_295_400_mj_m2": 217.0,
         "ghi_kwh_m2": 1095.5
       },
       "golgeli": {
@@ -2572,22 +2577,22 @@
           "faiman": 157.0,
           "sapm": 169.0
         },
-        "first_face_days_change_pct": -6.9,
+        "first_face_days_change_pct": -6.6,
         "first_face_days_temp_model_band": [
           123.0,
           169.0
         ],
         "first_face_hours_above_50c": 175.0,
         "first_face_temp_mean_c": 13.9,
-        "first_face_uv_295_400_mj_m2": 204.9,
+        "first_face_uv_295_400_mj_m2": 205.0,
         "ghi_kwh_m2": 1095.5
       },
       "golgeli_vs_acik_time_ratio": {
-        "area_mean": 1.135,
+        "area_mean": 1.13,
         "by_temp_model": {
-          "energy_balance": 1.135,
-          "faiman": 1.128,
-          "sapm": 1.125
+          "energy_balance": 1.13,
+          "faiman": 1.123,
+          "sapm": 1.121
         }
       }
     },
@@ -2608,24 +2613,24 @@
           "faiman": 2.1,
           "sapm": 0.0
         },
-        "first_face_days": 114.0,
+        "first_face_days": 115.0,
         "first_face_days_band": [
           92.0,
           149.0
         ],
         "first_face_days_by_temp_model": {
-          "energy_balance": 114.0,
+          "energy_balance": 115.0,
           "faiman": 146.0,
           "sapm": 158.0
         },
-        "first_face_days_change_pct": -8.7,
+        "first_face_days_change_pct": -8.5,
         "first_face_days_temp_model_band": [
-          114.0,
+          115.0,
           158.0
         ],
         "first_face_hours_above_50c": 183.0,
         "first_face_temp_mean_c": 14.3,
-        "first_face_uv_295_400_mj_m2": 219.1,
+        "first_face_uv_295_400_mj_m2": 218.7,
         "ghi_kwh_m2": 1107.7
       },
       "golgeli": {
@@ -2654,29 +2659,29 @@
           "faiman": 155.0,
           "sapm": 167.0
         },
-        "first_face_days_change_pct": -8.6,
+        "first_face_days_change_pct": -8.3,
         "first_face_days_temp_model_band": [
           121.0,
           167.0
         ],
         "first_face_hours_above_50c": 182.0,
         "first_face_temp_mean_c": 14.0,
-        "first_face_uv_295_400_mj_m2": 206.3,
+        "first_face_uv_295_400_mj_m2": 206.4,
         "ghi_kwh_m2": 1107.7
       },
       "golgeli_vs_acik_time_ratio": {
-        "area_mean": 1.139,
+        "area_mean": 1.134,
         "by_temp_model": {
-          "energy_balance": 1.139,
-          "faiman": 1.131,
-          "sapm": 1.128
+          "energy_balance": 1.134,
+          "faiman": 1.127,
+          "sapm": 1.124
         }
       }
     },
     "2050_Ln_solar_only": {
       "acik": {
         "air_temp_mean_c": 10.64,
-        "area_mean_days": 226.0,
+        "area_mean_days": 227.0,
         "area_mean_days_change_pct": -3.3,
         "area_mean_days_change_pct_by_temp_model": {
           "energy_balance": -3.3,
@@ -2684,9 +2689,9 @@
           "sapm": -2.5
         },
         "first_face": "ust",
-        "first_face_damage_share_above_50c_pct": 21.3,
+        "first_face_damage_share_above_50c_pct": 21.4,
         "first_face_damage_share_above_50c_pct_by_temp_model": {
-          "energy_balance": 21.3,
+          "energy_balance": 21.4,
           "faiman": 0.5,
           "sapm": 0.0
         },
@@ -2696,7 +2701,7 @@
           157.0
         ],
         "first_face_days_by_temp_model": {
-          "energy_balance": 120.0,
+          "energy_balance": 121.0,
           "faiman": 154.0,
           "sapm": 166.0
         },
@@ -2707,12 +2712,12 @@
         ],
         "first_face_hours_above_50c": 161.0,
         "first_face_temp_mean_c": 13.4,
-        "first_face_uv_295_400_mj_m2": 217.4,
+        "first_face_uv_295_400_mj_m2": 217.0,
         "ghi_kwh_m2": 1095.5
       },
       "golgeli": {
         "air_temp_mean_c": 10.64,
-        "area_mean_days": 257.0,
+        "area_mean_days": 256.0,
         "area_mean_days_change_pct": -3.4,
         "area_mean_days_change_pct_by_temp_model": {
           "energy_balance": -3.4,
@@ -2729,36 +2734,36 @@
         "first_face_days": 127.0,
         "first_face_days_band": [
           101.0,
-          166.0
+          165.0
         ],
         "first_face_days_by_temp_model": {
           "energy_balance": 127.0,
           "faiman": 163.0,
           "sapm": 176.0
         },
-        "first_face_days_change_pct": -3.9,
+        "first_face_days_change_pct": -3.6,
         "first_face_days_temp_model_band": [
           127.0,
           176.0
         ],
         "first_face_hours_above_50c": 159.0,
         "first_face_temp_mean_c": 13.1,
-        "first_face_uv_295_400_mj_m2": 204.9,
+        "first_face_uv_295_400_mj_m2": 205.0,
         "ghi_kwh_m2": 1095.5
       },
       "golgeli_vs_acik_time_ratio": {
-        "area_mean": 1.135,
+        "area_mean": 1.13,
         "by_temp_model": {
-          "energy_balance": 1.135,
-          "faiman": 1.128,
-          "sapm": 1.126
+          "energy_balance": 1.13,
+          "faiman": 1.123,
+          "sapm": 1.121
         }
       }
     },
     "2050_Ln_stretch": {
       "acik": {
         "air_temp_mean_c": 11.49,
-        "area_mean_days": 218.0,
+        "area_mean_days": 219.0,
         "area_mean_days_change_pct": -6.5,
         "area_mean_days_change_pct_by_temp_model": {
           "energy_balance": -6.5,
@@ -2778,9 +2783,9 @@
           152.0
         ],
         "first_face_days_by_temp_model": {
-          "energy_balance": 116.0,
+          "energy_balance": 117.0,
           "faiman": 148.0,
-          "sapm": 159.0
+          "sapm": 160.0
         },
         "first_face_days_change_pct": -7.0,
         "first_face_days_temp_model_band": [
@@ -2789,12 +2794,12 @@
         ],
         "first_face_hours_above_50c": 178.0,
         "first_face_temp_mean_c": 14.2,
-        "first_face_uv_295_400_mj_m2": 217.4,
+        "first_face_uv_295_400_mj_m2": 217.0,
         "ghi_kwh_m2": 1095.5
       },
       "golgeli": {
         "air_temp_mean_c": 11.49,
-        "area_mean_days": 248.0,
+        "area_mean_days": 247.0,
         "area_mean_days_change_pct": -6.7,
         "area_mean_days_change_pct_by_temp_model": {
           "energy_balance": -6.7,
@@ -2818,29 +2823,29 @@
           "faiman": 156.0,
           "sapm": 169.0
         },
-        "first_face_days_change_pct": -7.2,
+        "first_face_days_change_pct": -6.9,
         "first_face_days_temp_model_band": [
           123.0,
           169.0
         ],
         "first_face_hours_above_50c": 176.0,
         "first_face_temp_mean_c": 13.9,
-        "first_face_uv_295_400_mj_m2": 204.9,
+        "first_face_uv_295_400_mj_m2": 205.0,
         "ghi_kwh_m2": 1095.5
       },
       "golgeli_vs_acik_time_ratio": {
-        "area_mean": 1.135,
+        "area_mean": 1.13,
         "by_temp_model": {
-          "energy_balance": 1.135,
-          "faiman": 1.128,
-          "sapm": 1.125
+          "energy_balance": 1.13,
+          "faiman": 1.123,
+          "sapm": 1.121
         }
       }
     },
     "2050_Ln_temp_only": {
       "acik": {
         "air_temp_mean_c": 11.49,
-        "area_mean_days": 226.0,
+        "area_mean_days": 227.0,
         "area_mean_days_change_pct": -3.2,
         "area_mean_days_change_pct_by_temp_model": {
           "energy_balance": -3.2,
@@ -2867,11 +2872,11 @@
         "first_face_days_change_pct": -3.2,
         "first_face_days_temp_model_band": [
           121.0,
-          164.0
+          165.0
         ],
-        "first_face_hours_above_50c": 167.0,
+        "first_face_hours_above_50c": 166.0,
         "first_face_temp_mean_c": 14.1,
-        "first_face_uv_295_400_mj_m2": 212.6,
+        "first_face_uv_295_400_mj_m2": 212.2,
         "ghi_kwh_m2": 1064.8
       },
       "golgeli": {
@@ -2900,7 +2905,7 @@
           "faiman": 162.0,
           "sapm": 174.0
         },
-        "first_face_days_change_pct": -3.3,
+        "first_face_days_change_pct": -3.0,
         "first_face_days_temp_model_band": [
           128.0,
           174.0
@@ -2911,18 +2916,18 @@
         "ghi_kwh_m2": 1064.8
       },
       "golgeli_vs_acik_time_ratio": {
-        "area_mean": 1.136,
+        "area_mean": 1.132,
         "by_temp_model": {
-          "energy_balance": 1.136,
-          "faiman": 1.129,
-          "sapm": 1.126
+          "energy_balance": 1.132,
+          "faiman": 1.124,
+          "sapm": 1.122
         }
       }
     },
     "2100_Hd": {
       "acik": {
         "air_temp_mean_c": 15.0,
-        "area_mean_days": 190.0,
+        "area_mean_days": 191.0,
         "area_mean_days_change_pct": -18.5,
         "area_mean_days_change_pct_by_temp_model": {
           "energy_balance": -18.5,
@@ -2946,14 +2951,14 @@
           "faiman": 126.0,
           "sapm": 136.0
         },
-        "first_face_days_change_pct": -19.5,
+        "first_face_days_change_pct": -19.2,
         "first_face_days_temp_model_band": [
           101.0,
           136.0
         ],
         "first_face_hours_above_50c": 278.0,
         "first_face_temp_mean_c": 17.6,
-        "first_face_uv_295_400_mj_m2": 219.3,
+        "first_face_uv_295_400_mj_m2": 218.9,
         "ghi_kwh_m2": 1106.2
       },
       "golgeli": {
@@ -2982,7 +2987,7 @@
           "faiman": 133.0,
           "sapm": 144.0
         },
-        "first_face_days_change_pct": -19.6,
+        "first_face_days_change_pct": -19.4,
         "first_face_days_temp_model_band": [
           106.0,
           143.0
@@ -2993,18 +2998,18 @@
         "ghi_kwh_m2": 1106.2
       },
       "golgeli_vs_acik_time_ratio": {
-        "area_mean": 1.131,
+        "area_mean": 1.127,
         "by_temp_model": {
-          "energy_balance": 1.131,
-          "faiman": 1.126,
-          "sapm": 1.123
+          "energy_balance": 1.127,
+          "faiman": 1.121,
+          "sapm": 1.119
         }
       }
     },
     "2100_Hd_no_clip": {
       "acik": {
         "air_temp_mean_c": 15.0,
-        "area_mean_days": 183.0,
+        "area_mean_days": 184.0,
         "area_mean_days_change_pct": -21.6,
         "area_mean_days_change_pct_by_temp_model": {
           "energy_balance": -21.6,
@@ -3015,7 +3020,7 @@
         "first_face_damage_share_above_50c_pct": 34.6,
         "first_face_damage_share_above_50c_pct_by_temp_model": {
           "energy_balance": 34.6,
-          "faiman": 9.8,
+          "faiman": 9.9,
           "sapm": 2.0
         },
         "first_face_days": 97.0,
@@ -3028,14 +3033,14 @@
           "faiman": 122.0,
           "sapm": 132.0
         },
-        "first_face_days_change_pct": -22.7,
+        "first_face_days_change_pct": -22.4,
         "first_face_days_temp_model_band": [
           97.0,
           132.0
         ],
         "first_face_hours_above_50c": 298.0,
         "first_face_temp_mean_c": 17.7,
-        "first_face_uv_295_400_mj_m2": 222.3,
+        "first_face_uv_295_400_mj_m2": 222.0,
         "ghi_kwh_m2": 1127.9
       },
       "golgeli": {
@@ -3064,29 +3069,29 @@
           "faiman": 130.0,
           "sapm": 140.0
         },
-        "first_face_days_change_pct": -22.7,
+        "first_face_days_change_pct": -22.4,
         "first_face_days_temp_model_band": [
           102.0,
           140.0
         ],
         "first_face_hours_above_50c": 294.0,
         "first_face_temp_mean_c": 17.4,
-        "first_face_uv_295_400_mj_m2": 209.2,
+        "first_face_uv_295_400_mj_m2": 209.3,
         "ghi_kwh_m2": 1127.9
       },
       "golgeli_vs_acik_time_ratio": {
-        "area_mean": 1.138,
+        "area_mean": 1.133,
         "by_temp_model": {
-          "energy_balance": 1.138,
-          "faiman": 1.131,
-          "sapm": 1.128
+          "energy_balance": 1.133,
+          "faiman": 1.126,
+          "sapm": 1.124
         }
       }
     },
     "2100_Hd_solar_only": {
       "acik": {
         "air_temp_mean_c": 10.64,
-        "area_mean_days": 223.0,
+        "area_mean_days": 224.0,
         "area_mean_days_change_pct": -4.5,
         "area_mean_days_change_pct_by_temp_model": {
           "energy_balance": -4.5,
@@ -3110,19 +3115,19 @@
           "faiman": 151.0,
           "sapm": 163.0
         },
-        "first_face_days_change_pct": -6.1,
+        "first_face_days_change_pct": -5.8,
         "first_face_days_temp_model_band": [
           118.0,
           163.0
         ],
         "first_face_hours_above_50c": 168.0,
         "first_face_temp_mean_c": 13.5,
-        "first_face_uv_295_400_mj_m2": 219.3,
+        "first_face_uv_295_400_mj_m2": 218.9,
         "ghi_kwh_m2": 1106.2
       },
       "golgeli": {
         "air_temp_mean_c": 10.64,
-        "area_mean_days": 253.0,
+        "area_mean_days": 252.0,
         "area_mean_days_change_pct": -4.8,
         "area_mean_days_change_pct_by_temp_model": {
           "energy_balance": -4.8,
@@ -3146,7 +3151,7 @@
           "faiman": 160.0,
           "sapm": 173.0
         },
-        "first_face_days_change_pct": -6.4,
+        "first_face_days_change_pct": -6.1,
         "first_face_days_temp_model_band": [
           124.0,
           173.0
@@ -3157,18 +3162,18 @@
         "ghi_kwh_m2": 1106.2
       },
       "golgeli_vs_acik_time_ratio": {
-        "area_mean": 1.133,
+        "area_mean": 1.128,
         "by_temp_model": {
-          "energy_balance": 1.133,
-          "faiman": 1.127,
-          "sapm": 1.124
+          "energy_balance": 1.128,
+          "faiman": 1.122,
+          "sapm": 1.119
         }
       }
     },
     "2100_Hd_stretch": {
       "acik": {
         "air_temp_mean_c": 15.0,
-        "area_mean_days": 190.0,
+        "area_mean_days": 191.0,
         "area_mean_days_change_pct": -18.5,
         "area_mean_days_change_pct_by_temp_model": {
           "energy_balance": -18.5,
@@ -3176,9 +3181,9 @@
           "sapm": -19.9
         },
         "first_face": "ust",
-        "first_face_damage_share_above_50c_pct": 31.4,
+        "first_face_damage_share_above_50c_pct": 31.5,
         "first_face_damage_share_above_50c_pct_by_temp_model": {
-          "energy_balance": 31.4,
+          "energy_balance": 31.5,
           "faiman": 6.8,
           "sapm": 0.2
         },
@@ -3199,7 +3204,7 @@
         ],
         "first_face_hours_above_50c": 278.0,
         "first_face_temp_mean_c": 17.6,
-        "first_face_uv_295_400_mj_m2": 219.3,
+        "first_face_uv_295_400_mj_m2": 218.9,
         "ghi_kwh_m2": 1106.2
       },
       "golgeli": {
@@ -3215,7 +3220,7 @@
         "first_face_damage_share_above_50c_pct": 32.9,
         "first_face_damage_share_above_50c_pct_by_temp_model": {
           "energy_balance": 32.9,
-          "faiman": 6.6,
+          "faiman": 6.7,
           "sapm": 0.2
         },
         "first_face_days": 106.0,
@@ -3226,9 +3231,9 @@
         "first_face_days_by_temp_model": {
           "energy_balance": 106.0,
           "faiman": 133.0,
-          "sapm": 144.0
+          "sapm": 143.0
         },
-        "first_face_days_change_pct": -19.6,
+        "first_face_days_change_pct": -19.4,
         "first_face_days_temp_model_band": [
           106.0,
           143.0
@@ -3239,18 +3244,18 @@
         "ghi_kwh_m2": 1106.2
       },
       "golgeli_vs_acik_time_ratio": {
-        "area_mean": 1.131,
+        "area_mean": 1.127,
         "by_temp_model": {
-          "energy_balance": 1.131,
-          "faiman": 1.126,
-          "sapm": 1.123
+          "energy_balance": 1.127,
+          "faiman": 1.121,
+          "sapm": 1.118
         }
       }
     },
     "2100_Hd_temp_only": {
       "acik": {
         "air_temp_mean_c": 15.0,
-        "area_mean_days": 199.0,
+        "area_mean_days": 200.0,
         "area_mean_days_change_pct": -14.7,
         "area_mean_days_change_pct_by_temp_model": {
           "energy_balance": -14.7,
@@ -3281,7 +3286,7 @@
         ],
         "first_face_hours_above_50c": 237.0,
         "first_face_temp_mean_c": 17.4,
-        "first_face_uv_295_400_mj_m2": 212.6,
+        "first_face_uv_295_400_mj_m2": 212.2,
         "ghi_kwh_m2": 1064.8
       },
       "golgeli": {
@@ -3303,14 +3308,14 @@
         "first_face_days": 113.0,
         "first_face_days_band": [
           91.0,
-          148.0
+          147.0
         ],
         "first_face_days_by_temp_model": {
           "energy_balance": 113.0,
           "faiman": 140.0,
           "sapm": 150.0
         },
-        "first_face_days_change_pct": -14.4,
+        "first_face_days_change_pct": -14.1,
         "first_face_days_temp_model_band": [
           113.0,
           150.0
@@ -3321,18 +3326,18 @@
         "ghi_kwh_m2": 1064.8
       },
       "golgeli_vs_acik_time_ratio": {
-        "area_mean": 1.135,
+        "area_mean": 1.131,
         "by_temp_model": {
-          "energy_balance": 1.135,
-          "faiman": 1.128,
-          "sapm": 1.126
+          "energy_balance": 1.131,
+          "faiman": 1.124,
+          "sapm": 1.121
         }
       }
     },
     "2100_Hn": {
       "acik": {
         "air_temp_mean_c": 14.82,
-        "area_mean_days": 200.0,
+        "area_mean_days": 201.0,
         "area_mean_days_change_pct": -14.3,
         "area_mean_days_change_pct_by_temp_model": {
           "energy_balance": -14.3,
@@ -3352,7 +3357,7 @@
           139.0
         ],
         "first_face_days_by_temp_model": {
-          "energy_balance": 106.0,
+          "energy_balance": 107.0,
           "faiman": 132.0,
           "sapm": 142.0
         },
@@ -3361,24 +3366,24 @@
           107.0,
           142.0
         ],
-        "first_face_hours_above_50c": 241.0,
+        "first_face_hours_above_50c": 240.0,
         "first_face_temp_mean_c": 17.3,
-        "first_face_uv_295_400_mj_m2": 213.7,
+        "first_face_uv_295_400_mj_m2": 213.3,
         "ghi_kwh_m2": 1070.6
       },
       "golgeli": {
         "air_temp_mean_c": 14.82,
-        "area_mean_days": 227.0,
+        "area_mean_days": 226.0,
         "area_mean_days_change_pct": -14.6,
         "area_mean_days_change_pct_by_temp_model": {
           "energy_balance": -14.6,
           "faiman": -16.4,
-          "sapm": -16.6
+          "sapm": -16.5
         },
         "first_face": "ust",
-        "first_face_damage_share_above_50c_pct": 29.4,
+        "first_face_damage_share_above_50c_pct": 29.5,
         "first_face_damage_share_above_50c_pct_by_temp_model": {
-          "energy_balance": 29.4,
+          "energy_balance": 29.5,
           "faiman": 5.7,
           "sapm": 0.0
         },
@@ -3392,22 +3397,22 @@
           "faiman": 140.0,
           "sapm": 150.0
         },
-        "first_face_days_change_pct": -14.9,
+        "first_face_days_change_pct": -14.7,
         "first_face_days_temp_model_band": [
           112.0,
           150.0
         ],
         "first_face_hours_above_50c": 236.0,
         "first_face_temp_mean_c": 17.0,
-        "first_face_uv_295_400_mj_m2": 201.4,
+        "first_face_uv_295_400_mj_m2": 201.5,
         "ghi_kwh_m2": 1070.6
       },
       "golgeli_vs_acik_time_ratio": {
-        "area_mean": 1.133,
+        "area_mean": 1.128,
         "by_temp_model": {
-          "energy_balance": 1.133,
-          "faiman": 1.127,
-          "sapm": 1.124
+          "energy_balance": 1.128,
+          "faiman": 1.122,
+          "sapm": 1.119
         }
       }
     },
@@ -3443,9 +3448,9 @@
           105.0,
           141.0
         ],
-        "first_face_hours_above_50c": 250.0,
+        "first_face_hours_above_50c": 249.0,
         "first_face_temp_mean_c": 17.3,
-        "first_face_uv_295_400_mj_m2": 214.6,
+        "first_face_uv_295_400_mj_m2": 214.2,
         "ghi_kwh_m2": 1077.3
       },
       "golgeli": {
@@ -3454,8 +3459,8 @@
         "area_mean_days_change_pct": -15.4,
         "area_mean_days_change_pct_by_temp_model": {
           "energy_balance": -15.4,
-          "faiman": -17.0,
-          "sapm": -17.1
+          "faiman": -16.9,
+          "sapm": -17.0
         },
         "first_face": "ust",
         "first_face_damage_share_above_50c_pct": 30.9,
@@ -3474,29 +3479,29 @@
           "faiman": 139.0,
           "sapm": 149.0
         },
-        "first_face_days_change_pct": -16.0,
+        "first_face_days_change_pct": -15.8,
         "first_face_days_temp_model_band": [
           111.0,
           149.0
         ],
         "first_face_hours_above_50c": 245.0,
         "first_face_temp_mean_c": 17.0,
-        "first_face_uv_295_400_mj_m2": 202.1,
+        "first_face_uv_295_400_mj_m2": 202.2,
         "ghi_kwh_m2": 1077.3
       },
       "golgeli_vs_acik_time_ratio": {
-        "area_mean": 1.136,
+        "area_mean": 1.131,
         "by_temp_model": {
-          "energy_balance": 1.136,
-          "faiman": 1.129,
-          "sapm": 1.126
+          "energy_balance": 1.131,
+          "faiman": 1.124,
+          "sapm": 1.122
         }
       }
     },
     "2100_Hn_solar_only": {
       "acik": {
         "air_temp_mean_c": 10.64,
-        "area_mean_days": 232.0,
+        "area_mean_days": 233.0,
         "area_mean_days_change_pct": -0.6,
         "area_mean_days_change_pct_by_temp_model": {
           "energy_balance": -0.6,
@@ -3513,12 +3518,12 @@
         "first_face_days": 123.0,
         "first_face_days_band": [
           98.0,
-          160.0
+          161.0
         ],
         "first_face_days_by_temp_model": {
           "energy_balance": 123.0,
           "faiman": 156.0,
-          "sapm": 168.0
+          "sapm": 169.0
         },
         "first_face_days_change_pct": -1.7,
         "first_face_days_temp_model_band": [
@@ -3527,7 +3532,7 @@
         ],
         "first_face_hours_above_50c": 154.0,
         "first_face_temp_mean_c": 13.3,
-        "first_face_uv_295_400_mj_m2": 213.7,
+        "first_face_uv_295_400_mj_m2": 213.3,
         "ghi_kwh_m2": 1070.6
       },
       "golgeli": {
@@ -3548,7 +3553,7 @@
         },
         "first_face_days": 130.0,
         "first_face_days_band": [
-          104.0,
+          103.0,
           169.0
         ],
         "first_face_days_by_temp_model": {
@@ -3556,22 +3561,22 @@
           "faiman": 165.0,
           "sapm": 178.0
         },
-        "first_face_days_change_pct": -1.9,
+        "first_face_days_change_pct": -1.7,
         "first_face_days_temp_model_band": [
           130.0,
           178.0
         ],
         "first_face_hours_above_50c": 151.0,
         "first_face_temp_mean_c": 13.0,
-        "first_face_uv_295_400_mj_m2": 201.4,
+        "first_face_uv_295_400_mj_m2": 201.5,
         "ghi_kwh_m2": 1070.6
       },
       "golgeli_vs_acik_time_ratio": {
-        "area_mean": 1.134,
+        "area_mean": 1.129,
         "by_temp_model": {
-          "energy_balance": 1.134,
-          "faiman": 1.127,
-          "sapm": 1.125
+          "energy_balance": 1.129,
+          "faiman": 1.122,
+          "sapm": 1.12
         }
       }
     },
@@ -3594,8 +3599,8 @@
         },
         "first_face_days": 107.0,
         "first_face_days_band": [
-          85.0,
-          139.0
+          86.0,
+          140.0
         ],
         "first_face_days_by_temp_model": {
           "energy_balance": 107.0,
@@ -3609,12 +3614,12 @@
         ],
         "first_face_hours_above_50c": 236.0,
         "first_face_temp_mean_c": 17.3,
-        "first_face_uv_295_400_mj_m2": 213.7,
+        "first_face_uv_295_400_mj_m2": 213.3,
         "ghi_kwh_m2": 1070.6
       },
       "golgeli": {
         "air_temp_mean_c": 14.82,
-        "area_mean_days": 228.0,
+        "area_mean_days": 227.0,
         "area_mean_days_change_pct": -14.2,
         "area_mean_days_change_pct_by_temp_model": {
           "energy_balance": -14.2,
@@ -3635,32 +3640,32 @@
         ],
         "first_face_days_by_temp_model": {
           "energy_balance": 113.0,
-          "faiman": 141.0,
+          "faiman": 140.0,
           "sapm": 151.0
         },
-        "first_face_days_change_pct": -14.6,
+        "first_face_days_change_pct": -14.4,
         "first_face_days_temp_model_band": [
           113.0,
           151.0
         ],
         "first_face_hours_above_50c": 231.0,
         "first_face_temp_mean_c": 17.0,
-        "first_face_uv_295_400_mj_m2": 201.4,
+        "first_face_uv_295_400_mj_m2": 201.5,
         "ghi_kwh_m2": 1070.6
       },
       "golgeli_vs_acik_time_ratio": {
-        "area_mean": 1.132,
+        "area_mean": 1.128,
         "by_temp_model": {
-          "energy_balance": 1.132,
-          "faiman": 1.126,
-          "sapm": 1.124
+          "energy_balance": 1.128,
+          "faiman": 1.122,
+          "sapm": 1.119
         }
       }
     },
     "2100_Hn_temp_only": {
       "acik": {
         "air_temp_mean_c": 14.82,
-        "area_mean_days": 201.0,
+        "area_mean_days": 202.0,
         "area_mean_days_change_pct": -13.7,
         "area_mean_days_change_pct_by_temp_model": {
           "energy_balance": -13.7,
@@ -3680,7 +3685,7 @@
           142.0
         ],
         "first_face_days_by_temp_model": {
-          "energy_balance": 108.0,
+          "energy_balance": 109.0,
           "faiman": 134.0,
           "sapm": 144.0
         },
@@ -3691,12 +3696,12 @@
         ],
         "first_face_hours_above_50c": 226.0,
         "first_face_temp_mean_c": 17.2,
-        "first_face_uv_295_400_mj_m2": 212.6,
+        "first_face_uv_295_400_mj_m2": 212.2,
         "ghi_kwh_m2": 1064.8
       },
       "golgeli": {
         "air_temp_mean_c": 14.82,
-        "area_mean_days": 229.0,
+        "area_mean_days": 228.0,
         "area_mean_days_change_pct": -13.8,
         "area_mean_days_change_pct_by_temp_model": {
           "energy_balance": -13.8,
@@ -3718,9 +3723,9 @@
         "first_face_days_by_temp_model": {
           "energy_balance": 114.0,
           "faiman": 142.0,
-          "sapm": 153.0
+          "sapm": 152.0
         },
-        "first_face_days_change_pct": -13.5,
+        "first_face_days_change_pct": -13.3,
         "first_face_days_temp_model_band": [
           114.0,
           153.0
@@ -3731,18 +3736,18 @@
         "ghi_kwh_m2": 1064.8
       },
       "golgeli_vs_acik_time_ratio": {
-        "area_mean": 1.136,
+        "area_mean": 1.131,
         "by_temp_model": {
-          "energy_balance": 1.136,
-          "faiman": 1.129,
-          "sapm": 1.126
+          "energy_balance": 1.131,
+          "faiman": 1.124,
+          "sapm": 1.121
         }
       }
     },
     "2100_Ld": {
       "acik": {
         "air_temp_mean_c": 11.57,
-        "area_mean_days": 216.0,
+        "area_mean_days": 217.0,
         "area_mean_days_change_pct": -7.4,
         "area_mean_days_change_pct_by_temp_model": {
           "energy_balance": -7.4,
@@ -3763,17 +3768,17 @@
         ],
         "first_face_days_by_temp_model": {
           "energy_balance": 115.0,
-          "faiman": 146.0,
+          "faiman": 147.0,
           "sapm": 158.0
         },
-        "first_face_days_change_pct": -8.2,
+        "first_face_days_change_pct": -7.9,
         "first_face_days_temp_model_band": [
           115.0,
           158.0
         ],
         "first_face_hours_above_50c": 183.0,
         "first_face_temp_mean_c": 14.3,
-        "first_face_uv_295_400_mj_m2": 218.5,
+        "first_face_uv_295_400_mj_m2": 218.1,
         "ghi_kwh_m2": 1102.1
       },
       "golgeli": {
@@ -3802,7 +3807,7 @@
           "faiman": 155.0,
           "sapm": 167.0
         },
-        "first_face_days_change_pct": -8.3,
+        "first_face_days_change_pct": -8.0,
         "first_face_days_temp_model_band": [
           121.0,
           167.0
@@ -3813,18 +3818,18 @@
         "ghi_kwh_m2": 1102.1
       },
       "golgeli_vs_acik_time_ratio": {
-        "area_mean": 1.134,
+        "area_mean": 1.129,
         "by_temp_model": {
-          "energy_balance": 1.134,
-          "faiman": 1.128,
-          "sapm": 1.125
+          "energy_balance": 1.129,
+          "faiman": 1.123,
+          "sapm": 1.12
         }
       }
     },
     "2100_Ld_no_clip": {
       "acik": {
         "air_temp_mean_c": 11.57,
-        "area_mean_days": 210.0,
+        "area_mean_days": 211.0,
         "area_mean_days_change_pct": -9.9,
         "area_mean_days_change_pct_by_temp_model": {
           "energy_balance": -9.9,
@@ -3846,16 +3851,16 @@
         "first_face_days_by_temp_model": {
           "energy_balance": 112.0,
           "faiman": 144.0,
-          "sapm": 155.0
+          "sapm": 156.0
         },
         "first_face_days_change_pct": -10.2,
         "first_face_days_temp_model_band": [
           112.0,
-          155.0
+          156.0
         ],
         "first_face_hours_above_50c": 192.0,
         "first_face_temp_mean_c": 14.4,
-        "first_face_uv_295_400_mj_m2": 220.6,
+        "first_face_uv_295_400_mj_m2": 220.2,
         "ghi_kwh_m2": 1117.1
       },
       "golgeli": {
@@ -3880,11 +3885,11 @@
           154.0
         ],
         "first_face_days_by_temp_model": {
-          "energy_balance": 119.0,
+          "energy_balance": 118.0,
           "faiman": 152.0,
           "sapm": 165.0
         },
-        "first_face_days_change_pct": -10.2,
+        "first_face_days_change_pct": -10.0,
         "first_face_days_temp_model_band": [
           119.0,
           165.0
@@ -3895,18 +3900,18 @@
         "ghi_kwh_m2": 1117.1
       },
       "golgeli_vs_acik_time_ratio": {
-        "area_mean": 1.139,
+        "area_mean": 1.134,
         "by_temp_model": {
-          "energy_balance": 1.139,
-          "faiman": 1.131,
-          "sapm": 1.129
+          "energy_balance": 1.134,
+          "faiman": 1.127,
+          "sapm": 1.124
         }
       }
     },
     "2100_Ld_solar_only": {
       "acik": {
         "air_temp_mean_c": 10.64,
-        "area_mean_days": 224.0,
+        "area_mean_days": 225.0,
         "area_mean_days_change_pct": -4.0,
         "area_mean_days_change_pct_by_temp_model": {
           "energy_balance": -4.0,
@@ -3922,7 +3927,7 @@
         },
         "first_face_days": 119.0,
         "first_face_days_band": [
-          95.0,
+          96.0,
           155.0
         ],
         "first_face_days_by_temp_model": {
@@ -3937,7 +3942,7 @@
         ],
         "first_face_hours_above_50c": 164.0,
         "first_face_temp_mean_c": 13.4,
-        "first_face_uv_295_400_mj_m2": 218.5,
+        "first_face_uv_295_400_mj_m2": 218.1,
         "ghi_kwh_m2": 1102.1
       },
       "golgeli": {
@@ -3963,10 +3968,10 @@
         ],
         "first_face_days_by_temp_model": {
           "energy_balance": 126.0,
-          "faiman": 162.0,
+          "faiman": 161.0,
           "sapm": 174.0
         },
-        "first_face_days_change_pct": -5.0,
+        "first_face_days_change_pct": -4.7,
         "first_face_days_temp_model_band": [
           126.0,
           174.0
@@ -3977,11 +3982,11 @@
         "ghi_kwh_m2": 1102.1
       },
       "golgeli_vs_acik_time_ratio": {
-        "area_mean": 1.134,
+        "area_mean": 1.13,
         "by_temp_model": {
-          "energy_balance": 1.134,
-          "faiman": 1.128,
-          "sapm": 1.125
+          "energy_balance": 1.13,
+          "faiman": 1.123,
+          "sapm": 1.121
         }
       }
     },
@@ -3996,9 +4001,9 @@
           "sapm": -7.3
         },
         "first_face": "ust",
-        "first_face_damage_share_above_50c_pct": 23.6,
+        "first_face_damage_share_above_50c_pct": 23.7,
         "first_face_damage_share_above_50c_pct_by_temp_model": {
-          "energy_balance": 23.6,
+          "energy_balance": 23.7,
           "faiman": 1.4,
           "sapm": 0.0
         },
@@ -4010,21 +4015,21 @@
         "first_face_days_by_temp_model": {
           "energy_balance": 115.0,
           "faiman": 146.0,
-          "sapm": 157.0
+          "sapm": 158.0
         },
-        "first_face_days_change_pct": -8.5,
+        "first_face_days_change_pct": -8.2,
         "first_face_days_temp_model_band": [
           115.0,
-          157.0
+          158.0
         ],
         "first_face_hours_above_50c": 187.0,
         "first_face_temp_mean_c": 14.3,
-        "first_face_uv_295_400_mj_m2": 218.5,
+        "first_face_uv_295_400_mj_m2": 218.1,
         "ghi_kwh_m2": 1102.1
       },
       "golgeli": {
         "air_temp_mean_c": 11.57,
-        "area_mean_days": 245.0,
+        "area_mean_days": 244.0,
         "area_mean_days_change_pct": -7.9,
         "area_mean_days_change_pct_by_temp_model": {
           "energy_balance": -7.9,
@@ -4032,9 +4037,9 @@
           "sapm": -7.4
         },
         "first_face": "ust",
-        "first_face_damage_share_above_50c_pct": 24.4,
+        "first_face_damage_share_above_50c_pct": 24.5,
         "first_face_damage_share_above_50c_pct_by_temp_model": {
-          "energy_balance": 24.4,
+          "energy_balance": 24.5,
           "faiman": 1.5,
           "sapm": 0.0
         },
@@ -4048,10 +4053,10 @@
           "faiman": 154.0,
           "sapm": 167.0
         },
-        "first_face_days_change_pct": -8.6,
+        "first_face_days_change_pct": -8.3,
         "first_face_days_temp_model_band": [
           121.0,
-          167.0
+          166.0
         ],
         "first_face_hours_above_50c": 184.0,
         "first_face_temp_mean_c": 14.0,
@@ -4059,18 +4064,18 @@
         "ghi_kwh_m2": 1102.1
       },
       "golgeli_vs_acik_time_ratio": {
-        "area_mean": 1.134,
+        "area_mean": 1.13,
         "by_temp_model": {
-          "energy_balance": 1.134,
-          "faiman": 1.128,
-          "sapm": 1.125
+          "energy_balance": 1.13,
+          "faiman": 1.123,
+          "sapm": 1.12
         }
       }
     },
     "2100_Ld_temp_only": {
       "acik": {
         "air_temp_mean_c": 11.57,
-        "area_mean_days": 225.0,
+        "area_mean_days": 226.0,
         "area_mean_days_change_pct": -3.5,
         "area_mean_days_change_pct_by_temp_model": {
           "energy_balance": -3.5,
@@ -4101,12 +4106,12 @@
         ],
         "first_face_hours_above_50c": 167.0,
         "first_face_temp_mean_c": 14.1,
-        "first_face_uv_295_400_mj_m2": 212.6,
+        "first_face_uv_295_400_mj_m2": 212.2,
         "ghi_kwh_m2": 1064.8
       },
       "golgeli": {
         "air_temp_mean_c": 11.57,
-        "area_mean_days": 256.0,
+        "area_mean_days": 255.0,
         "area_mean_days_change_pct": -3.6,
         "area_mean_days_change_pct_by_temp_model": {
           "energy_balance": -3.6,
@@ -4122,7 +4127,7 @@
         },
         "first_face_days": 127.0,
         "first_face_days_band": [
-          102.0,
+          101.0,
           166.0
         ],
         "first_face_days_by_temp_model": {
@@ -4130,7 +4135,7 @@
           "faiman": 161.0,
           "sapm": 173.0
         },
-        "first_face_days_change_pct": -3.6,
+        "first_face_days_change_pct": -3.3,
         "first_face_days_temp_model_band": [
           127.0,
           173.0
@@ -4141,11 +4146,11 @@
         "ghi_kwh_m2": 1064.8
       },
       "golgeli_vs_acik_time_ratio": {
-        "area_mean": 1.136,
+        "area_mean": 1.132,
         "by_temp_model": {
-          "energy_balance": 1.136,
-          "faiman": 1.129,
-          "sapm": 1.126
+          "energy_balance": 1.132,
+          "faiman": 1.124,
+          "sapm": 1.121
         }
       }
     },
@@ -4153,9 +4158,9 @@
       "acik": {
         "air_temp_mean_c": 11.49,
         "area_mean_days": 219.0,
-        "area_mean_days_change_pct": -6.4,
+        "area_mean_days_change_pct": -6.3,
         "area_mean_days_change_pct_by_temp_model": {
-          "energy_balance": -6.4,
+          "energy_balance": -6.3,
           "faiman": -6.2,
           "sapm": -6.1
         },
@@ -4166,7 +4171,7 @@
           "faiman": 1.1,
           "sapm": 0.0
         },
-        "first_face_days": 116.0,
+        "first_face_days": 117.0,
         "first_face_days_band": [
           93.0,
           152.0
@@ -4176,14 +4181,14 @@
           "faiman": 148.0,
           "sapm": 160.0
         },
-        "first_face_days_change_pct": -7.0,
+        "first_face_days_change_pct": -6.7,
         "first_face_days_temp_model_band": [
-          116.0,
+          117.0,
           160.0
         ],
         "first_face_hours_above_50c": 177.0,
         "first_face_temp_mean_c": 14.2,
-        "first_face_uv_295_400_mj_m2": 217.4,
+        "first_face_uv_295_400_mj_m2": 217.0,
         "ghi_kwh_m2": 1095.5
       },
       "golgeli": {
@@ -4212,22 +4217,22 @@
           "faiman": 157.0,
           "sapm": 169.0
         },
-        "first_face_days_change_pct": -6.9,
+        "first_face_days_change_pct": -6.6,
         "first_face_days_temp_model_band": [
           123.0,
           169.0
         ],
         "first_face_hours_above_50c": 175.0,
         "first_face_temp_mean_c": 13.9,
-        "first_face_uv_295_400_mj_m2": 204.9,
+        "first_face_uv_295_400_mj_m2": 205.0,
         "ghi_kwh_m2": 1095.5
       },
       "golgeli_vs_acik_time_ratio": {
-        "area_mean": 1.135,
+        "area_mean": 1.13,
         "by_temp_model": {
-          "energy_balance": 1.135,
-          "faiman": 1.128,
-          "sapm": 1.125
+          "energy_balance": 1.13,
+          "faiman": 1.123,
+          "sapm": 1.121
         }
       }
     },
@@ -4248,24 +4253,24 @@
           "faiman": 2.1,
           "sapm": 0.0
         },
-        "first_face_days": 114.0,
+        "first_face_days": 115.0,
         "first_face_days_band": [
           92.0,
           149.0
         ],
         "first_face_days_by_temp_model": {
-          "energy_balance": 114.0,
+          "energy_balance": 115.0,
           "faiman": 146.0,
           "sapm": 158.0
         },
-        "first_face_days_change_pct": -8.7,
+        "first_face_days_change_pct": -8.5,
         "first_face_days_temp_model_band": [
-          114.0,
+          115.0,
           158.0
         ],
         "first_face_hours_above_50c": 183.0,
         "first_face_temp_mean_c": 14.3,
-        "first_face_uv_295_400_mj_m2": 219.1,
+        "first_face_uv_295_400_mj_m2": 218.7,
         "ghi_kwh_m2": 1107.7
       },
       "golgeli": {
@@ -4294,29 +4299,29 @@
           "faiman": 155.0,
           "sapm": 167.0
         },
-        "first_face_days_change_pct": -8.6,
+        "first_face_days_change_pct": -8.3,
         "first_face_days_temp_model_band": [
           121.0,
           167.0
         ],
         "first_face_hours_above_50c": 182.0,
         "first_face_temp_mean_c": 14.0,
-        "first_face_uv_295_400_mj_m2": 206.3,
+        "first_face_uv_295_400_mj_m2": 206.4,
         "ghi_kwh_m2": 1107.7
       },
       "golgeli_vs_acik_time_ratio": {
-        "area_mean": 1.139,
+        "area_mean": 1.134,
         "by_temp_model": {
-          "energy_balance": 1.139,
-          "faiman": 1.131,
-          "sapm": 1.128
+          "energy_balance": 1.134,
+          "faiman": 1.127,
+          "sapm": 1.124
         }
       }
     },
     "2100_Ln_solar_only": {
       "acik": {
         "air_temp_mean_c": 10.64,
-        "area_mean_days": 226.0,
+        "area_mean_days": 227.0,
         "area_mean_days_change_pct": -3.3,
         "area_mean_days_change_pct_by_temp_model": {
           "energy_balance": -3.3,
@@ -4324,9 +4329,9 @@
           "sapm": -2.5
         },
         "first_face": "ust",
-        "first_face_damage_share_above_50c_pct": 21.3,
+        "first_face_damage_share_above_50c_pct": 21.4,
         "first_face_damage_share_above_50c_pct_by_temp_model": {
-          "energy_balance": 21.3,
+          "energy_balance": 21.4,
           "faiman": 0.5,
           "sapm": 0.0
         },
@@ -4336,7 +4341,7 @@
           157.0
         ],
         "first_face_days_by_temp_model": {
-          "energy_balance": 120.0,
+          "energy_balance": 121.0,
           "faiman": 154.0,
           "sapm": 166.0
         },
@@ -4347,12 +4352,12 @@
         ],
         "first_face_hours_above_50c": 161.0,
         "first_face_temp_mean_c": 13.4,
-        "first_face_uv_295_400_mj_m2": 217.4,
+        "first_face_uv_295_400_mj_m2": 217.0,
         "ghi_kwh_m2": 1095.5
       },
       "golgeli": {
         "air_temp_mean_c": 10.64,
-        "area_mean_days": 257.0,
+        "area_mean_days": 256.0,
         "area_mean_days_change_pct": -3.4,
         "area_mean_days_change_pct_by_temp_model": {
           "energy_balance": -3.4,
@@ -4369,36 +4374,36 @@
         "first_face_days": 127.0,
         "first_face_days_band": [
           101.0,
-          166.0
+          165.0
         ],
         "first_face_days_by_temp_model": {
           "energy_balance": 127.0,
           "faiman": 163.0,
           "sapm": 176.0
         },
-        "first_face_days_change_pct": -3.9,
+        "first_face_days_change_pct": -3.6,
         "first_face_days_temp_model_band": [
           127.0,
           176.0
         ],
         "first_face_hours_above_50c": 159.0,
         "first_face_temp_mean_c": 13.1,
-        "first_face_uv_295_400_mj_m2": 204.9,
+        "first_face_uv_295_400_mj_m2": 205.0,
         "ghi_kwh_m2": 1095.5
       },
       "golgeli_vs_acik_time_ratio": {
-        "area_mean": 1.135,
+        "area_mean": 1.13,
         "by_temp_model": {
-          "energy_balance": 1.135,
-          "faiman": 1.128,
-          "sapm": 1.126
+          "energy_balance": 1.13,
+          "faiman": 1.123,
+          "sapm": 1.121
         }
       }
     },
     "2100_Ln_stretch": {
       "acik": {
         "air_temp_mean_c": 11.49,
-        "area_mean_days": 218.0,
+        "area_mean_days": 219.0,
         "area_mean_days_change_pct": -6.5,
         "area_mean_days_change_pct_by_temp_model": {
           "energy_balance": -6.5,
@@ -4418,9 +4423,9 @@
           152.0
         ],
         "first_face_days_by_temp_model": {
-          "energy_balance": 116.0,
+          "energy_balance": 117.0,
           "faiman": 148.0,
-          "sapm": 159.0
+          "sapm": 160.0
         },
         "first_face_days_change_pct": -7.0,
         "first_face_days_temp_model_band": [
@@ -4429,12 +4434,12 @@
         ],
         "first_face_hours_above_50c": 178.0,
         "first_face_temp_mean_c": 14.2,
-        "first_face_uv_295_400_mj_m2": 217.4,
+        "first_face_uv_295_400_mj_m2": 217.0,
         "ghi_kwh_m2": 1095.5
       },
       "golgeli": {
         "air_temp_mean_c": 11.49,
-        "area_mean_days": 248.0,
+        "area_mean_days": 247.0,
         "area_mean_days_change_pct": -6.7,
         "area_mean_days_change_pct_by_temp_model": {
           "energy_balance": -6.7,
@@ -4458,29 +4463,29 @@
           "faiman": 156.0,
           "sapm": 169.0
         },
-        "first_face_days_change_pct": -7.2,
+        "first_face_days_change_pct": -6.9,
         "first_face_days_temp_model_band": [
           123.0,
           169.0
         ],
         "first_face_hours_above_50c": 176.0,
         "first_face_temp_mean_c": 13.9,
-        "first_face_uv_295_400_mj_m2": 204.9,
+        "first_face_uv_295_400_mj_m2": 205.0,
         "ghi_kwh_m2": 1095.5
       },
       "golgeli_vs_acik_time_ratio": {
-        "area_mean": 1.135,
+        "area_mean": 1.13,
         "by_temp_model": {
-          "energy_balance": 1.135,
-          "faiman": 1.128,
-          "sapm": 1.125
+          "energy_balance": 1.13,
+          "faiman": 1.123,
+          "sapm": 1.121
         }
       }
     },
     "2100_Ln_temp_only": {
       "acik": {
         "air_temp_mean_c": 11.49,
-        "area_mean_days": 226.0,
+        "area_mean_days": 227.0,
         "area_mean_days_change_pct": -3.2,
         "area_mean_days_change_pct_by_temp_model": {
           "energy_balance": -3.2,
@@ -4507,11 +4512,11 @@
         "first_face_days_change_pct": -3.2,
         "first_face_days_temp_model_band": [
           121.0,
-          164.0
+          165.0
         ],
-        "first_face_hours_above_50c": 167.0,
+        "first_face_hours_above_50c": 166.0,
         "first_face_temp_mean_c": 14.1,
-        "first_face_uv_295_400_mj_m2": 212.6,
+        "first_face_uv_295_400_mj_m2": 212.2,
         "ghi_kwh_m2": 1064.8
       },
       "golgeli": {
@@ -4540,7 +4545,7 @@
           "faiman": 162.0,
           "sapm": 174.0
         },
-        "first_face_days_change_pct": -3.3,
+        "first_face_days_change_pct": -3.0,
         "first_face_days_temp_model_band": [
           128.0,
           174.0
@@ -4551,11 +4556,11 @@
         "ghi_kwh_m2": 1064.8
       },
       "golgeli_vs_acik_time_ratio": {
-        "area_mean": 1.136,
+        "area_mean": 1.132,
         "by_temp_model": {
-          "energy_balance": 1.136,
-          "faiman": 1.129,
-          "sapm": 1.126
+          "energy_balance": 1.132,
+          "faiman": 1.124,
+          "sapm": 1.122
         }
       }
     },
@@ -4583,17 +4588,17 @@
         ],
         "first_face_days_by_temp_model": {
           "energy_balance": 125.0,
-          "faiman": 158.0,
+          "faiman": 159.0,
           "sapm": 171.0
         },
         "first_face_days_change_pct": 0.0,
         "first_face_days_temp_model_band": [
           125.0,
-          170.0
+          171.0
         ],
         "first_face_hours_above_50c": 141.0,
         "first_face_temp_mean_c": 13.3,
-        "first_face_uv_295_400_mj_m2": 212.6,
+        "first_face_uv_295_400_mj_m2": 212.2,
         "ghi_kwh_m2": 1064.8
       },
       "golgeli": {
@@ -4633,11 +4638,11 @@
         "ghi_kwh_m2": 1064.8
       },
       "golgeli_vs_acik_time_ratio": {
-        "area_mean": 1.137,
+        "area_mean": 1.132,
         "by_temp_model": {
-          "energy_balance": 1.137,
-          "faiman": 1.129,
-          "sapm": 1.126
+          "energy_balance": 1.132,
+          "faiman": 1.125,
+          "sapm": 1.122
         }
       }
     }
@@ -4647,7 +4652,7 @@
       "acik": {
         "area_mean_days_change_pct_band": [
           -9.6,
-          -6.4
+          -6.3
         ],
         "area_mean_days_change_pct_band_all_temp_models": [
           -9.8,
@@ -4674,12 +4679,12 @@
           24.8
         ],
         "first_face_days_change_pct_band": [
-          -10.5,
-          -7.0
+          -10.2,
+          -6.7
         ],
         "first_face_hours_above_50c_band": [
           177.0,
-          200.0
+          199.0
         ]
       },
       "golgeli": {
@@ -4712,8 +4717,8 @@
           25.6
         ],
         "first_face_days_change_pct_band": [
-          -10.5,
-          -6.9
+          -10.2,
+          -6.6
         ],
         "first_face_hours_above_50c_band": [
           175.0,
@@ -4721,15 +4726,15 @@
         ]
       },
       "golgeli_vs_acik_time_ratio_band": [
-        1.134,
-        1.135
+        1.129,
+        1.13
       ]
     },
     "2100": {
       "acik": {
         "area_mean_days_change_pct_band": [
           -18.5,
-          -6.4
+          -6.3
         ],
         "area_mean_days_change_pct_band_all_temp_models": [
           -19.9,
@@ -4756,8 +4761,8 @@
           31.4
         ],
         "first_face_days_change_pct_band": [
-          -19.5,
-          -7.0
+          -19.2,
+          -6.7
         ],
         "first_face_hours_above_50c_band": [
           177.0,
@@ -4794,8 +4799,8 @@
           32.6
         ],
         "first_face_days_change_pct_band": [
-          -19.6,
-          -6.9
+          -19.4,
+          -6.6
         ],
         "first_face_hours_above_50c_band": [
           175.0,
@@ -4803,8 +4808,8 @@
         ]
       },
       "golgeli_vs_acik_time_ratio_band": [
-        1.131,
-        1.135
+        1.127,
+        1.13
       ]
     },
     "today": {
@@ -4820,7 +4825,7 @@
         "first_face_days": 132.0,
         "first_face_hours_above_50c": 138.0
       },
-      "golgeli_vs_acik_time_ratio": 1.137
+      "golgeli_vs_acik_time_ratio": 1.132
     }
   },
   "variants": {
