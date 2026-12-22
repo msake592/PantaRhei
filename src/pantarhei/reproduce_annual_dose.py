@@ -5,7 +5,8 @@ Kullanım:
         [--out decisions/evidence/annual_dose.json]
 
 Hesaplananlar (PVGIS TMY, saat ortası K-015; görünür Güneş K-017; nokta
-ışını, DDA K-016/K-022; AHN 300 m yarı pencere K-014):
+ışını, DDA K-016/K-022; AHN'ye hizalı ortak 360 m pencere ve taban
+maskeleme, `sites.py`, K-033):
 - Her yüz: gölgesiz ve gölgeli yıllık doğrudan doz (kWh/m² ve MJ/m²),
   soğurulan doz (α, K-011; yaklaşık), güneşli kesir, eksik saatler.
 - Kutu toplamı: Σ alan · doz (kWh/yıl) ve alan ağırlıklı ortalama.
@@ -18,6 +19,10 @@ Hesaplananlar (PVGIS TMY, saat ortası K-015; görünür Güneş K-017; nokta
   karşılaştırma çekirdeği 0,5 / 0,25 / 0,125 / 0,05 m adımla da koşturulur;
   adım küçüldükçe sonuç DDA'ya tek yönde yaklaşır (sabit adım gölgeyi
   yalnızca kaçırır). K-021'in adım bandının yerini aldı.
+- Konum duyarlılığı (K-033): kutunun güneybatı köşesine bitişik cisim
+  silinmiş ("cisimsiz") değer ve kutu ±2 m içinde 1 m adımla kaydırılınca
+  (13 yerleşim) kutu toplamının ve göreceli farkın bandı. Geçersiz
+  yerleşimler (taban zemin değil) banda girmez, sayısı raporlanır.
 - Uzun vade: N yıllık doz = N × tipik yıl (K-019), örnek olarak 10 yıl.
 - Doğrulama: gölgesiz değerler M3 kanıtıyla (`unshaded_irradiance.json`);
   gölgesiz yatay doz TMY'deki GHI − DHI toplamıyla (PVGIS'in kendi
@@ -31,6 +36,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import time
 from pathlib import Path
 
@@ -41,10 +47,18 @@ from pantarhei.config import MATERIAL, SITES
 from pantarhei.dose import BOX, MJ_PER_KWH, absorbed_kwh_m2, box_dose, cumulative_kwh_m2
 from pantarhei.irradiance import BOX_FACES, TMY_OFFSET_MINUTES
 from pantarhei.loaders import pvgis
-from pantarhei.loaders.ahn import load_raster
+from pantarhei.placement import Placement, evaluate_many
+from pantarhei.sites import (
+    CLEAR_MARGIN_M,
+    SITE_WINDOW_HALF_SIZE_M,
+    load_site_scene,
+    site_window_inputs,
+    site_window_paths,
+)
 from pantarhei.solar import tmy_solar_position
 
-HALF_SIZE_M = 300.0
+NEIGHBOUR_RADIUS_M = 2.0  # konum bandı: kutu merkezi bu yarıçap içinde kaydırılır
+NEIGHBOUR_STEP_M = 1.0
 EXAMPLE_YEARS = 10  # N yıllık doz örneği (K-019: TMY × N)
 SPACING_M = 0.25  # sonuç örnekleme aralığı
 CONVERGENCE_SPACINGS = (None, 0.5, 0.25, 0.125)  # None = yüz merkezi
@@ -64,19 +78,21 @@ def _label(spacing: float | None) -> str:
     return "center" if spacing is None else f"{spacing}"
 
 
-def site_block(raw: Path, key: str, tmy, timings: dict) -> dict:
+def neighbour_offsets(radius_m: float = NEIGHBOUR_RADIUS_M, step_m: float = NEIGHBOUR_STEP_M) -> list[tuple[float, float]]:
+    """Yarıçap içindeki (dx, dy) kaydırmaları, metre; (0, 0) dahil."""
+    n = int(np.floor(radius_m / step_m + 1e-9))
+    k = np.arange(-n, n + 1) * step_m
+    return [(float(dx), float(dy)) for dy in k for dx in k if np.hypot(dx, dy) <= radius_m + 1e-9]
+
+
+def site_block(raw: Path, key: str, tmy, timings: dict, workers: int) -> dict:
     site = SITES[key]
-    dsm_path = fetch.ahn_path(raw, key, "dsm_05m", HALF_SIZE_M)
-    dtm_path = fetch.ahn_path(raw, key, "dtm_05m", HALF_SIZE_M)
-    dsm, dtm = load_raster(dsm_path), load_raster(dtm_path)
-    x, y = site.rd()
-    ground = float(dtm.values[dtm.rowcol(x, y)])
-    if not np.isfinite(ground):
-        raise ValueError(f"{key}: kutu merkezinde DTM yok")
+    scene = load_site_scene(raw, key)
+    x, y, ground = scene.x, scene.y, scene.ground_z
 
     sun = tmy_solar_position(tmy.index, site.lat, site.lon, TMY_OFFSET_MINUTES)
     dni = tmy["dni_w_m2"].to_numpy()
-    args = (dsm, x, y, ground, dni, sun.apparent_elevation_deg, sun.azimuth_deg)
+    args = (scene.dsm, x, y, ground, dni, sun.apparent_elevation_deg, sun.azimuth_deg)
 
     runs = {}
     for spacing in CONVERGENCE_SPACINGS:
@@ -120,16 +136,27 @@ def site_block(raw: Path, key: str, tmy, timings: dict) -> dict:
             block["sunlit_hours_other_rows_mean"] = _r(per_point[:, 1:].mean(), 1)
         faces[f.key] = block
 
+    # K-033: bitişik cisim silinmiş varyant ve kutunun yakın çevresi.
+    t0 = time.perf_counter()
+    clear = load_site_scene(raw, key, CLEAR_MARGIN_M)
+    clear_run = box_dose(clear.dsm, *args[1:], spacing_m=SPACING_M, faces=FACES)
+    clear_total = sum(clear_run[f.key].shaded_kwh_m2 * clear_run[f.key].area_m2 for f in FACES)
+    offsets = neighbour_offsets()
+    moved = evaluate_many(
+        scene.dsm_unmasked, scene.dtm, [Placement(x + dx, y + dy) for dx, dy in offsets],
+        dni, sun.apparent_elevation_deg, sun.azimuth_deg, SPACING_M, workers=workers,
+    )
+    moved_totals = np.array([m.total_kwh for m in moved])
+    timings[f"{key}_sensitivity"] = time.perf_counter() - t0
+
     total = sum(main[f.key].shaded_kwh_m2 * main[f.key].area_m2 for f in FACES)
     total_unshaded = sum(main[f.key].unshaded_kwh_m2 * main[f.key].area_m2 for f in FACES)
     area = sum(main[f.key].area_m2 for f in FACES)
     return {
         "input": {
-            "dsm_file": dsm_path.name,
-            "dsm_sha256": _sha(dsm_path),
-            "dtm_file": dtm_path.name,
-            "dtm_sha256": _sha(dtm_path),
+            **site_window_inputs(raw),
             "ground_z_nap_m": _r(ground, 3),
+            "footprint_max_object_height_m": _r(scene.check.max_object_height_m, 3),
         },
         "faces": faces,
         "box": {
@@ -143,6 +170,27 @@ def site_block(raw: Path, key: str, tmy, timings: dict) -> dict:
             if MATERIAL.solar_absorptance is not None
             else None,
         },
+        "sensitivity": {
+            "without_adjacent_object": {
+                "clear_margin_m": CLEAR_MARGIN_M,
+                "box_shaded_kwh_per_year": _r(clear_total),
+                "faces_shaded_kwh_m2": {f.key: _r(clear_run[f.key].shaded_kwh_m2) for f in FACES},
+            },
+            "neighbourhood": {
+                "radius_m": NEIGHBOUR_RADIUS_M,
+                "step_m": NEIGHBOUR_STEP_M,
+                "n_placements": len(offsets),
+                "n_invalid": int(np.isnan(moved_totals).sum()),
+                "box_shaded_kwh_per_year_min_median_max": [
+                    _r(np.nanmin(moved_totals)), _r(np.nanmedian(moved_totals)), _r(np.nanmax(moved_totals))
+                ],
+                "box_shaded_kwh_per_year_by_offset": {
+                    f"dx={dx:+g},dy={dy:+g}": None if np.isnan(v) else _r(v) for (dx, dy), v in zip(offsets, moved_totals)
+                },
+            },
+        },
+        "_raw_clear": clear_total,
+        "_raw_moved": moved_totals,
         "_raw": {f.key: main[f.key].shaded_kwh_m2 for f in FACES} | {"box": total},
         "_raw_steps": {
             k: {f.key: r[f.key].shaded_kwh_m2 for f in FACES} | {"box": step_totals[k]} for k, r in step_runs.items()
@@ -150,11 +198,11 @@ def site_block(raw: Path, key: str, tmy, timings: dict) -> dict:
     }
 
 
-def compute(raw: Path, m3_evidence: Path) -> tuple[dict, dict]:
+def compute(raw: Path, m3_evidence: Path, workers: int = 1) -> tuple[dict, dict]:
     tmy_path = fetch.tmy_path(raw, False)
     tmy = pvgis.load_tmy(tmy_path).data
     timings: dict = {}
-    sites = {key: site_block(raw, key, tmy, timings) for key in SITES}
+    sites = {key: site_block(raw, key, tmy, timings, workers) for key in SITES}
 
     raw_a, raw_b = sites["acik"].pop("_raw"), sites["golgeli"].pop("_raw")
     steps_a, steps_b = sites["acik"].pop("_raw_steps"), sites["golgeli"].pop("_raw_steps")
@@ -169,6 +217,16 @@ def compute(raw: Path, m3_evidence: Path) -> tuple[dict, dict]:
                 st: _r(100 * (1 - steps_b[st][k] / steps_a[st][k]), 2) for st in steps_a
             },
         }
+
+    # K-033: açık konum yerinde sabit; gölgeli konum cisimsiz / kaydırılmış.
+    clear_a, clear_b = sites["acik"].pop("_raw_clear"), sites["golgeli"].pop("_raw_clear")
+    moved_a, moved_b = sites["acik"].pop("_raw_moved"), sites["golgeli"].pop("_raw_moved")
+    pct = 100 * (1 - moved_b / raw_a["box"])
+    comparison["box"]["golgeli_less_than_acik_pct_without_adjacent_object"] = _r(100 * (1 - clear_b / clear_a), 1)
+    comparison["box"]["golgeli_less_than_acik_pct_neighbourhood_min_median_max"] = [
+        _r(np.nanmin(pct)), _r(np.nanmedian(pct)), _r(np.nanmax(pct))
+    ]
+    comparison["box"]["acik_neighbourhood_spread_pct"] = _r(100 * (np.nanmax(moved_a) / np.nanmin(moved_a) - 1), 2)
 
     # Doğrulama 1: gölgesiz yüzler M3 kanıtıyla aynı mı? (M3 konum ortalaması kullanır.)
     m3 = json.loads(m3_evidence.read_text(encoding="utf-8"))["annual_unshaded_beam_by_face"]
@@ -188,7 +246,8 @@ def compute(raw: Path, m3_evidence: Path) -> tuple[dict, dict]:
 
     result = {
         "settings": {
-            "half_size_m": HALF_SIZE_M,
+            "half_size_m": SITE_WINDOW_HALF_SIZE_M,
+            "window": "AHN-aligned map window shared by both sites; box footprint masked DSM->DTM (K-033)",
             "box_m": {"length_ew": BOX.length_ew_m, "width_ns": BOX.width_ns_m, "height": BOX.height_m},
             "spacing_m": SPACING_M,
             "ray_kernel": "exact pixel traversal (Amanatides-Woo DDA), pixel = full column (K-022)",
@@ -215,13 +274,12 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--raw", type=Path, default=Path("data/raw"))
     parser.add_argument("--m3", type=Path, default=Path("decisions/evidence/unshaded_irradiance.json"))
     parser.add_argument("--out", type=Path, default=Path("decisions/evidence/annual_dose.json"))
+    parser.add_argument("--workers", type=int, default=os.cpu_count() or 1)
     args = parser.parse_args(argv)
-    needed = [fetch.tmy_path(args.raw, False)] + [
-        fetch.ahn_path(args.raw, k, cov, HALF_SIZE_M) for k in SITES for cov in ("dsm_05m", "dtm_05m")
-    ]
+    needed = [fetch.tmy_path(args.raw, False), *site_window_paths(args.raw).values()]
     if not all(p.exists() for p in needed):
         fetch.main(["--out", str(args.raw)])
-    result, timings = compute(args.raw, args.m3)
+    result, timings = compute(args.raw, args.m3, args.workers)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(result, indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
     for name, value in timings.items():

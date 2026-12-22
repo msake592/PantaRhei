@@ -37,11 +37,11 @@ from pantarhei.config import SITES  # noqa: E402
 from pantarhei.horizon import horizon_profile  # noqa: E402
 from pantarhei.loaders.ahn import Raster, load_raster  # noqa: E402
 from pantarhei.shadow import point_sunlit, shadow_map  # noqa: E402
+from pantarhei.sites import site_window_paths  # noqa: E402
 from pantarhei.solar import solar_position  # noqa: E402
 
 OUT = Path("outputs")
 RAW = Path("data/raw")
-HALF_SIZE_M = 300.0
 # Figür etiketleri İngilizce (config.SITES adları Türkçe kalır; kod/CLI çıktısı için).
 SITE_LABEL = {"golgeli": "Partly shaded", "acik": "Open"}
 SHADOW_CMAP = ListedColormap([(0, 0, 0, 0), (0.05, 0.1, 0.35, 0.55)])
@@ -128,8 +128,8 @@ def synthetic(out: Path, fps: int = 4) -> Path:
 def day(date: str, site_key: str, out: Path, minutes: int = 15, view_half_m: float = 100.0, fps: int = 4) -> Path:
     """Bir günün gölge animasyonu, konum çevresinde (iç bölge), h ≥ 5°."""
     site = SITES[site_key]
-    dsm = load_raster(fetch.ahn_path(RAW, site_key, "dsm_05m", HALF_SIZE_M))
-    dtm = load_raster(fetch.ahn_path(RAW, site_key, "dtm_05m", HALF_SIZE_M))
+    dsm = load_raster(site_window_paths(RAW)["dsm_05m"])
+    dtm = load_raster(site_window_paths(RAW)["dtm_05m"])
     rows, cols, extent = _crop(dsm, *site.rd(), view_half_m)
     shade = _hillshade(dsm.values, min(dsm.pixel_size_m))[rows, cols]
     times = pd.date_range(f"{date} 00:00", periods=24 * 60 // minutes, freq=f"{minutes}min", tz="UTC")
@@ -179,8 +179,8 @@ def polar(out: Path, days: tuple[str, ...] = ("2025-03-20", "2025-06-21", "2025-
     """
     fig, axes = plt.subplots(1, len(SITES), figsize=(12, 6), subplot_kw={"projection": "polar"})
     for ax, (key, site) in zip(np.atleast_1d(axes), SITES.items()):
-        dsm = load_raster(fetch.ahn_path(RAW, key, "dsm_05m", HALF_SIZE_M))
-        dtm = load_raster(fetch.ahn_path(RAW, key, "dtm_05m", HALF_SIZE_M))
+        dsm = load_raster(site_window_paths(RAW)["dsm_05m"])
+        dtm = load_raster(site_window_paths(RAW)["dtm_05m"])
         x, y = site.rd()
         r, c = dtm.rowcol(x, y)
         prof = horizon_profile(dsm, x, y, float(dtm.values[r, c]) + 1.5)

@@ -5,8 +5,8 @@ Kullanım:
     python -m pantarhei.reproduce_climate [--raw data/raw]
         [--out decisions/evidence/climate.json]
 
-Yerleşimler: M5'in iki konumu (kendi 300 m pencereleri, kendi Güneşleri)
-ve M7'nin en az ve en çok doğrudan doz alan yerleşimi (360 m harita
+Yerleşimler: M5'in iki konumu (AHN'ye hizalı ortak 360 m pencere, taban
+maskeli, kendi Güneşleri; K-033), gölgeli konumun cisimsiz varyantı ve M7'nin en az ve en çok doğrudan doz alan yerleşimi (360 m harita
 penceresi, harita merkezinde Güneş, taban maskeli DSM; K-023).
 
 Hesaplananlar:
@@ -57,10 +57,11 @@ from pantarhei.loaders.ahn import Raster, load_raster
 from pantarhei.placement import DOSE_FACES, Placement, check_site, masked_dsm, placement_face_points, rotated_face
 from pantarhei.sky import points_sky_view_factor
 from pantarhei.solar import tmy_solar_position
+from pantarhei.sites import CLEAR_MARGIN_M, SITE_WINDOW_HALF_SIZE_M, load_site_scene, site_window_inputs
 from pantarhei.surface_temp import ThermalParams, time_constant_s
 
-HALF_SIZE_M = 300.0
-MAP_HALF_SIZE_M = 360.0
+SOLWEIG_HALF_SIZE_M = 300.0  # yalnız SOLWEIG SVF doğrulaması (M6'nın pencereleri)
+MAP_HALF_SIZE_M = SITE_WINDOW_HALF_SIZE_M
 SPACING_M = 0.25
 N_AZIMUTH = 72
 AZIMUTH_CONVERGENCE = (36, 72, 144)
@@ -80,18 +81,19 @@ def _less_pct(a: float, b: float) -> float:
     return _r(100.0 * (a - b) / a, 2)
 
 
-def site_geometries(raw: Path, key: str, w_of) -> tuple[dict[str, PointGeometry], Weather, dict]:
+def site_geometries(
+    raw: Path, key: str, w_of, clear_margin_m: float = 0.0
+) -> tuple[dict[str, PointGeometry], Weather, dict]:
+    """Sabit konumun kutu yüzleri; hizalı pencere ve taban maskeleme (K-033)."""
     site = SITES[key]
-    dsm = load_raster(fetch.ahn_path(raw, key, "dsm_05m", HALF_SIZE_M))
-    dtm = load_raster(fetch.ahn_path(raw, key, "dtm_05m", HALF_SIZE_M))
-    x, y = site.rd()
-    gz = float(dtm.values[dtm.rowcol(x, y)])
+    scene = load_site_scene(raw, key, clear_margin_m)
+    dsm, x, y, gz = scene.dsm, scene.x, scene.y, scene.ground_z
     w = w_of(site.lat, site.lon)
     geo = {}
     for f in DOSE_FACES:
         pts = face_sample_points(f, x, y, gz, BOX, SPACING_M)
         geo[f.key] = point_geometry(dsm, f.key, f.normal_enu, BOX.face_area_m2(f), pts, w, N_AZIMUTH)
-    info = {"x": _r(x, 2), "y": _r(y, 2), "ground_z_m": _r(gz, 3), "window_half_size_m": HALF_SIZE_M, "dsm": dsm}
+    info = {"x": _r(x, 2), "y": _r(y, 2), "ground_z_m": _r(gz, 3), "window_half_size_m": MAP_HALF_SIZE_M, "dsm": dsm}
     return geo, w, info
 
 
@@ -177,8 +179,8 @@ def solweig_svf_comparison(raw: Path, radius_m: float = 10.0) -> dict:
     out: dict = {"solweig_version": SOLWEIG_VERSION, "radius_m": radius_m, "patches": 153}
     means = {}
     for key in ("acik", "golgeli"):
-        dsm = load_raster(fetch.ahn_path(raw, key, "dsm_05m", HALF_SIZE_M))
-        dtm = load_raster(fetch.ahn_path(raw, key, "dtm_05m", HALF_SIZE_M))
+        dsm = load_raster(fetch.ahn_path(raw, key, "dsm_05m", SOLWEIG_HALF_SIZE_M))
+        dtm = load_raster(fetch.ahn_path(raw, key, "dtm_05m", SOLWEIG_HALF_SIZE_M))
         theirs_all = rust_svf(prepare_dsm(dsm))
         x, y = SITES[key].rd()
         gp = ground_pixels(dsm, dtm, x, y, radius_m, 0.5)
@@ -234,6 +236,9 @@ def main(argv: list[str] | None = None) -> None:
         placements[key] = {"info": {k: v for k, v in info.items() if k != "dsm"}, "dsm": info["dsm"]}
         print(f"{key}: geometri {time.perf_counter() - t0:.1f} s")
 
+    # Kutuya bitişik cisim silinmiş gölgeli konum (K-033); yalnız göreceli satır.
+    geo_clear, _, _ = site_geometries(args.raw, "golgeli", w_of, CLEAR_MARGIN_M)
+
     # --- M7 en az / en çok yerleşimi ------------------------------------------
     m7 = json.loads(Path("decisions/evidence/placement.json").read_text(encoding="utf-8"))["summary"]
     mdsm = load_raster(fetch.ahn_path(args.raw, MAP_WINDOW_KEY, "dsm_05m", MAP_HALF_SIZE_M))
@@ -269,6 +274,9 @@ def main(argv: list[str] | None = None) -> None:
 
     rel = {
         "golgeli_vs_acik": relative_block(results["acik"]["box"], results["golgeli"]["box"]),
+        "golgeli_cisimsiz_vs_acik": relative_block(
+            results["acik"]["box"], totals_block(evaluate(geo_clear, weathers["golgeli"], weathers["golgeli"].uv()))
+        ),
         "m7_en_az_vs_en_cok": relative_block(results["m7_en_cok"]["box"], results["m7_en_az"]["box"]),
     }
 
@@ -349,10 +357,12 @@ def main(argv: list[str] | None = None) -> None:
     evidence = {
         "solweig_svf_ground": solweig_block,
         "milestone": "M8",
-        "decisions": ["K-024", "K-022", "K-018", "K-017", "K-015", "K-011", "K-002", "K-004"],
+        "decisions": ["K-033", "K-024", "K-022", "K-018", "K-017", "K-015", "K-011", "K-002", "K-004"],
         "inputs": {
             "tmy": tmy_path.name,
             "tmy_sha256": _sha(tmy_path),
+            **site_window_inputs(args.raw),
+            "clear_margin_m": CLEAR_MARGIN_M,
             "face_spacing_m": SPACING_M,
             "n_azimuth": N_AZIMUTH,
             "absorptance": MATERIAL.solar_absorptance,
