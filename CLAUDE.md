@@ -72,6 +72,7 @@ kılmaktır.
 src/pantarhei/
   config.py          Pilot bölgenin sabitleri (SITES: "golgeli", "acik"; RD New dönüşümü)
   fetch.py           Ham veriyi tek komutla indirir (python -m pantarhei.fetch)
+  paths.py           Repo kökü denetimi (betikler kökten çalışır) + okunan commit'li kanıtın SHA-256'sı
   loaders/pvgis.py   PVGIS TMY ve saatlik seri (seriescalc, ERA5) indirme ve okuma
   loaders/ahn.py     AHN DSM/DTM (0,5 m, RD New) indirme ve okuma
   horizon.py         DSM üzerinde 360° ufuk açısı taraması (konum seçimi metriği)
@@ -131,8 +132,8 @@ nesnenin gök payı, alan ortalaması + %5 alan süresi (`reproduce_shape`).
 K-033: M5/M8/M10/M11/şekil artık `sites.load_site_scene` ile M7'nin hizalı
 penceresini kullanır; eski 300 m konum pencereleri yalnız M4, M6, konum
 seçimi ve SOLWEIG SVF doğrulamasında.
-Yol haritasındaki taşlar bitti; review'dan kalanlar (kilit dosyası, CI,
-SHA'lar, DDA tekrarı) var, başlamadan kullanıcıya sor.
+Yol haritasındaki taşlar bitti; review'dan kalanlar (DDA tekrarı ve küçük
+temizlikler) var, başlamadan kullanıcıya sor.
 
 ## Kurulum, test, çalıştırma
 
@@ -140,6 +141,7 @@ Python >= 3.11.
 
 ```bash
 pip install -e ".[dev]"          # numpy, pandas, requests, rasterio, pyproj + pytest, pvlib
+pip install -c requirements-lock.txt -e ".[dev,viz]"   # kanıtın denetlendiği sabit sürümler (Python 3.13)
 pytest                           # çevrimdışı testler (-m 'not network' varsayılan)
 pytest -m network                # (varsa) internet gerektiren testler
 python -m pantarhei.fetch        # PVGIS TMY + AHN + M10 Florida (ERA5 2016 + TMY) (--half-size 300, M7 haritası --map-half-size 360) -> data/raw (ağ gerekir)
@@ -159,6 +161,13 @@ python -m pantarhei.reproduce_scenarios          # M11 iklim senaryoları -> dec
 python -m pantarhei.reproduce_shape              # nesne şekli (K-032) -> decisions/evidence/shape.json (~4 dk, 4 çekirdek; pvlib gerekir)
 python -m pantarhei.demo [--full]                # indir + yeniden hesapla + kanıtla PASS/FAIL (~10 dk; --full +M7)
 ```
+
+Betikler repo kökünden çalıştırılır (`paths.ensure_repo_root`, değilse
+açık hata). Bir betik başka bir commit'li kanıtı okuyorsa SHA-256'sı
+`input_evidence_sha256` altına yazılır; o kanıt değişirse okuyan da
+yeniden üretilir (sıra: M5 → M7 → M8, M10 → M11). CI
+(`.github/workflows/tests.yml`) her PR'da çevrimdışı `pytest`'i kilitli
+3.13 ve güncel 3.11 ile çalıştırır; CI ayarını değiştirmeden önce sor.
 
 Ayrı bir build adımı yoktur (saf Python paketi); "build" doğrulaması
 `pip install -e ".[dev]"` ve `pytest`'in geçmesidir. Bir iş, testler

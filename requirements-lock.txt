@@ -1,4 +1,5 @@
-# Reference environment that produced the committed evidence (decisions/evidence/).
+# Reference environment: the committed evidence (decisions/evidence/) is reproduced
+# with these versions (python -m pantarhei.demo --full -> PASS).
 # Python 3.13. Install: pip install -c requirements-lock.txt -e ".[dev,viz]"
 # Regenerate: uv pip compile pyproject.toml --extra dev --extra viz --python-version 3.13 --no-annotate -o requirements-lock.txt
 # ([solweig] is pinned in pyproject.toml itself.)

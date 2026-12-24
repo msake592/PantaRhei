@@ -155,12 +155,19 @@ elements from 0.25 to 0.125 m changes the dose by ≤ 0.6% on every face above
 ## Run the demo
 
 Requires Python ≥ 3.11 and internet access to PVGIS
-(`re.jrc.ec.europa.eu`) and PDOK (`service.pdok.nl`).
+(`re.jrc.ec.europa.eu`) and PDOK (`service.pdok.nl`). Run it from the
+repository root.
 
 ```bash
 pip install -e ".[dev,viz]"
 python -m pantarhei.demo          # ~10 min, single core
 ```
+
+For the exact reference environment (Python 3.13, the versions the
+committed evidence is checked with), install with the lock file:
+`pip install -c requirements-lock.txt -e ".[dev,viz]"`. CI runs the
+offline tests on every pull request with this lock (Python 3.13) and
+with the newest releases (Python 3.11).
 
 The demo:
 
@@ -179,9 +186,9 @@ producing different numbers. `python -m pantarhei.demo --full` adds the
 placement map (another ~11 min on 4 cores). Every figure in this README is
 rebuilt with `python -m pantarhei.figures`.
 
-Last checked with Python 3.13, numpy 2.5, pandas 3.0, pyproj 3.8,
-rasterio 1.5. Dependencies are not pinned; the demo prints the versions it
-ran with.
+Last checked with Python 3.13, numpy 2.5, pandas 3.0, pvlib 0.16,
+pyproj 3.8, rasterio 1.5 (`requirements-lock.txt`); the demo prints the
+versions it ran with.
 
 **macOS + iCloud:** If `python -m pantarhei.demo` says
 `No module named 'pantarhei'` after `pip install -e`, the repo is

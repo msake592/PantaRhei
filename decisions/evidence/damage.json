@@ -414,11 +414,17 @@
     "dsm_sha256": "32c520881a39a8f296bcded4c3d2012a5d242cf1204db3304dc86b2992959af1",
     "dtm_file": "ahn_dtm_05m_harita_360m.tif",
     "dtm_sha256": "08878c5a3ec7e1bcfb7e0c2430d873a368d97a972271d056eec8022ce774c045",
+    "florida_series_horizontal_sha256": "22e41240e81d4bf9b7b6a242ecfced78e3e4c753e14c97923257f0de30105c95",
+    "florida_series_two_axis_sha256": "eeba120c7929a3df576e355f73b2475241648c78bbc6868da02c58dc64b1802d",
     "florida_tilts_deg": [
       5.0,
       0.0,
       45.0
     ],
+    "florida_tmy_sha256": "c974ebecdbec5f2b52ad057c535b9ad3e0716d011916b7134fbad7db8caf2cee",
+    "input_evidence_sha256": {
+      "decisions/evidence/placement.json": "c4b634bb0203e33b1563fb1f35a730ff8b5ad2be330bb57f02da44b4e3807a08"
+    },
     "material_file": "configs/materials/hdpe_ref_fairbrother2019.toml",
     "material_sha256": "c3deb438dbe4f7cf2de58a2de309bb56ac70f81e8678f75513aa04c0139ed4a0",
     "spectrl2": {

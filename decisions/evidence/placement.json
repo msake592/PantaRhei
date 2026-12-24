@@ -17,6 +17,9 @@
     "default_box": true,
     "dsm_sha256": "32c520881a39a8f296bcded4c3d2012a5d242cf1204db3304dc86b2992959af1",
     "dtm_sha256": "08878c5a3ec7e1bcfb7e0c2430d873a368d97a972271d056eec8022ce774c045",
+    "input_evidence_sha256": {
+      "decisions/evidence/annual_dose.json": "205e78ce467ebecbf533c0358927b1e8f7c99cce3c97fe94ce16ee9f956308f4"
+    },
     "map_window_center_rd": [
       132584.0,
       456327.0
