@@ -611,3 +611,15 @@ içindeki Florida bloğu yeniden hesaplanmadı, önceki kanıttan aynen taşınd
 Testler: `tests/test_sites.py` (6): cisim ana sonuçta kalır, varyantta
 silinir; uzak engel silinmez; geçersiz taban hata verir; cisim dozu yalnız
 azaltır; komşuluk ızgarası; tampon.
+
+## Tekrar üretilebilirlik (2026-12-24)
+
+Kilit dosyası (`requirements-lock.txt`, Python 3.13), CI (çevrimdışı
+`pytest`, 3.13 kilitli + 3.11 güncel), repo kökü denetimi, Florida verisi
+ve okunan commit'li kanıtların SHA-256'ları. Kanıt M5 → M7 → M8 → M10 →
+M11 sırasıyla yeniden üretildi; yalnız yeni SHA satırları eklendi, hiçbir
+sayı değişmedi.
+
+Testler: `pytest` 219 geçti, 2 atlandı. `demo --full`: 5/5 PASS
+(placement 516, annual_dose 387, climate 943, sunshine 44, damage 1213
+değer, 0 fark).
