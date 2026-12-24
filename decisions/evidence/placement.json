@@ -104,8 +104,8 @@
         "y": 456285.71,
         "yaw_deg": 0.0
       },
-      "full_minus_m5_pct": -0.19,
-      "m5_box_total_kwh": 2994.8,
+      "full_minus_m5_pct": 0.0,
+      "m5_box_total_kwh": 2989.1,
       "map_percentile_screen": 66.9,
       "screen": {
         "dtm_range_m": 0.062,
@@ -148,8 +148,8 @@
         "y": 456367.81,
         "yaw_deg": 0.0
       },
-      "full_minus_m5_pct": 0.21,
-      "m5_box_total_kwh": 2469.9,
+      "full_minus_m5_pct": 0.0,
+      "m5_box_total_kwh": 2475.0,
       "map_percentile_screen": 39.2,
       "screen": {
         "dtm_range_m": 0.093,

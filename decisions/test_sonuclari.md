@@ -572,3 +572,42 @@ haritası şekillerle yeniden çıkarılmadı.
 
 Testler: `pytest` 206 geçti, 7 atlandı (SOLWEIG eki yok). Yeni:
 `tests/test_mesh.py` (18), `tests/test_shape.py` (19).
+
+## Hizalı pencere, taban maskeleme ve bitişik cisim (K-033, 2026-12-22)
+
+M5, M8, M10, M11 ve şekil sonuçları ortak sahneyle (`sites.py`) yeniden
+üretildi. Önceki bölümlerdeki sayılar o günkü (hizasız) pencereye aittir.
+
+| Büyüklük | Önce | Sonra |
+|---|---:|---:|
+| Kutu, açık / gölgeli (kWh/yıl) | 2994,8 / 2469,9 | 2989,1 / 2475,0 |
+| Doğrudan, gölgeli % daha az | 17,5 | 17,2 |
+| Gök / toplam / UV-A, % daha az | 13,3 / 11,3 / 11,8 | 12,9 / 10,9 / 11,3 |
+| Bozunma indeksi (Ea 55, p 1), % daha az | 13,8 | 13,5 |
+| Üst yüz gevrekleşme, açık / gölgeli (gün) | 125 / 132 | 125 / 132 |
+| Gölgeli/açık süre oranı (alan ort.) | 1,137 | 1,132 |
+| M11 oran bandı (2050, 2100) | 1,131–1,135 | 1,127–1,130 |
+
+Konum duyarlılığı (doğrudan, gölgeli % daha az): cisimsiz 14,9 (toplam 9,2,
+UV-A 9,5, indeks 11,6); kutu 2 m yarıçapta 1 m adımla kaydırılınca 13
+yerleşimin 10'u geçerli, en az / medyan / en çok 14,5 / 16,9 / 20,9 (açık
+konum yerinde sabit). Açık konumun kendi yayılımı %1,7. Bitişik cismin
+etkisi (2,3 puan), pencere değişikliğinin etkisinden (0,3 puan) büyük.
+
+Doğrulama:
+- M5 kutu toplamları M7'nin bağımsız tam hesabıyla aynı (2989,1 / 2475,0):
+  aynı girdi, iki kod yolu.
+- Sabit adım → DDA yakınsaması yine tek yönlü: 15,1 / 16,0 / 16,7 / 17,1 → 17,2.
+- Kutu, mesh yolundan ızgara noktalarıyla M8 yolu ile birebir (fark 0).
+- M7 en az / en çok yerleşimleri ve SOLWEIG SVF bloğu değişmedi (beklenen).
+- Konumlardan pencere kenarına en az 300 m tampon (test, K-014).
+
+Tekrarlanabilirlik notu: hesap sırasında PVGIS bakımdaydı. Utrecht TMY'si
+yerel kopyadan alındı, SHA-256'sı commit'li kanıtla aynı. `damage.json`
+içindeki Florida bloğu yeniden hesaplanmadı, önceki kanıttan aynen taşındı
+(Utrecht penceresinden bağımsız, kodu değişmedi); PVGIS açılınca
+`python -m pantarhei.demo` ile denetlenmeli.
+
+Testler: `tests/test_sites.py` (6): cisim ana sonuçta kalır, varyantta
+silinir; uzak engel silinmez; geçersiz taban hata verir; cisim dozu yalnız
+azaltır; komşuluk ızgarası; tampon.

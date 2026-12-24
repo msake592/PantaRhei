@@ -156,9 +156,12 @@ def check_site(dsm: Raster, dtm: Raster, p: Placement) -> SiteCheck:
     return SiteCheck(reason == "", reason, ground_z, int(rr.size), dtm_range, max_obj)
 
 
-def masked_dsm(dsm: Raster, dtm: Raster, p: Placement) -> Raster:
-    """Taban piksellerinde DSM yerine DTM olan kopya (kutu kendi yerindeki DSM'den gölge almaz)."""
-    rr, cc = footprint_pixels(dsm, p)
+def masked_dsm(dsm: Raster, dtm: Raster, p: Placement, margin_m: float = 0.0) -> Raster:
+    """Taban piksellerinde DSM yerine DTM olan kopya (kutu kendi yerindeki DSM'den gölge almaz).
+
+    `margin_m > 0`: tabanın bu kadar genişletilmiş dikdörtgeni de temizlenir (K-033 cisimsiz varyant).
+    """
+    rr, cc = footprint_pixels(dsm, p, margin_m)
     values = dsm.values.copy()
     values[rr, cc] = dtm.values[rr, cc]
     return replace(dsm, values=values)

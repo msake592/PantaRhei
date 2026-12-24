@@ -36,6 +36,7 @@ from pantarhei.loaders import pvgis
 from pantarhei.morph import DEFAULT_SCENARIOS, MorphInfo, ScenarioSet, load_scenarios, morph_weather, rescale_geometry, season_index
 from pantarhei.reproduce_climate import site_geometries
 from pantarhei.reproduce_damage import TEMP_MODELS, month_start_hours, placement_block
+from pantarhei.sites import site_window_inputs
 from pantarhei.solar import tmy_solar_position
 from pantarhei.spectral import AOD500, OZONE_ATM_CM, spectrl2_band_ratios
 
@@ -227,11 +228,12 @@ def main(argv: list[str] | None = None) -> None:
     evidence = {
         "milestone": "M11",
         "variants": {"main": "temperature shift, DNI+DHI ratio with clear-sky clip, RH shift, LW T^4", **{v: v for v in VARIANTS}},
-        "decisions": ["K-031", "K-030", "K-026", "K-019", "K-002"],
+        "decisions": ["K-033", "K-031", "K-030", "K-026", "K-019", "K-002"],
         "label": f"{mat.label}; morphed TMY (KNMI'23), relative to today's TMY",
         "inputs": {
             "tmy": tmy_path.name,
             "tmy_sha256": _sha(tmy_path),
+            **site_window_inputs(args.raw),
             "scenarios_file": str(args.scenarios),
             "scenarios_sha256": _sha(args.scenarios),
             "scenarios_source": sset.source,

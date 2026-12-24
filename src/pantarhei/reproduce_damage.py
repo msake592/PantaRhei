@@ -60,6 +60,7 @@ from pantarhei.loaders import pvgis
 from pantarhei.loaders.ahn import load_raster
 from pantarhei.placement import Placement
 from pantarhei.reproduce_climate import MAP_HALF_SIZE_M, placement_geometries, site_geometries
+from pantarhei.sites import site_window_inputs
 from pantarhei.solar import solar_position, tmy_solar_position
 from pantarhei.surface_temp import ThermalParams, faiman_temp_c, sapm_temp_c
 from pantarhei.spectral import AOD500, OZONE_ATM_CM, UVA_BAND_NM, convert_band, spectrl2_band_ratios
@@ -481,7 +482,7 @@ def main(argv: list[str] | None = None) -> None:
 
     evidence = {
         "milestone": "M10",
-        "decisions": ["K-026", "K-027", "K-028", "K-029", "K-030", "K-024", "K-019", "K-002"],
+        "decisions": ["K-033", "K-026", "K-027", "K-028", "K-029", "K-030", "K-024", "K-019", "K-002"],
         "material": {
             "key": mat.key,
             "label": mat.label,
@@ -499,6 +500,7 @@ def main(argv: list[str] | None = None) -> None:
         "inputs": {
             "tmy": tmy_path.name,
             "tmy_sha256": _sha(tmy_path),
+            **site_window_inputs(args.raw),
             "material_file": str(args.material),
             "material_sha256": _sha(args.material),
             "spectrl2": {"ozone_atm_cm": OZONE_ATM_CM, "aod500": AOD500, "uva_band_nm": list(UVA_BAND_NM), "note": "295 nm -> 300 nm (SPECTRL2 grid start)"},

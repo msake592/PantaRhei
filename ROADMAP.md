@@ -111,11 +111,12 @@ animasyonda görülüyor.
 - [x] Uzun vadeli doz: N yıl = N × tipik yıl (TMY); yıllar arası oynama
       raporlanmaz (K-019)
 
-Sonuç (gölgeli, kWh/m²; açık / kısmen gölgeli; tam piksel geçişi, K-022):
-üst 476,3 / 433,2, güney 425,3 / 357,1, batı 270,2 / 125,3, doğu
-218,8 / 218,5, kuzey 10,9 / 5,5. Kutunun toplamı (11 m² dış yüz)
-2995 / 2470 kWh/yıl: kısmen gölgeli konum %17,5 daha az doğrudan ışınım
-alır (sabit 0,25 m adımla %16,1 idi; adım küçüldükçe 17,5'e yakınsıyor).
+Sonuç (gölgeli, kWh/m²; açık / kısmen gölgeli; tam piksel geçişi, K-022;
+hizalı pencere ve taban maskeleme, K-033): üst 475,8 / 433,1, güney
+425,3 / 363,0, batı 270,2 / 119,0, doğu 216,3 / 216,9, kuzey 10,6 / 5,3.
+Kutunun toplamı (11 m² dış yüz) 2989 / 2475 kWh/yıl: kısmen gölgeli konum
+%17,2 daha az doğrudan ışınım alır (K-033 öncesi %17,5). Kutuya bitişik
+cisim silinirse %14,9; kutu 2 m içinde kaydırılırsa %14,5–20,9.
 Kanıt: `decisions/evidence/annual_dose.json`.
 
 **Bitti:** iki konumun her yüzü için değerler üretiliyor; eksik saatler
@@ -166,8 +167,8 @@ Kutu artık sabit değil: konum, yön ve boyut girdi olur (K-023).
       kümelerde tam hesap ve [0, 180) yönelim (K-023)
 
 Sonuç (kutu toplamı, kWh/yıl): harita medyanı 2752; en az 258,8, en çok
-3219,7. Tam hesapla gölgeli konum açıktan %17,2 daha az (M5 %17,5; fark
-pencere hizası ve tek Güneş, bkz. `decisions/test_sonuclari.md`).
+3219,7. Tam hesapla gölgeli konum açıktan %17,2 daha az. M5 o gün %17,5
+idi (hizasız pencere); K-033'ten sonra M5 de %17,2.
 Kanıt: `decisions/evidence/placement.json`.
 
 **Bitti:** verilen bir alanda doz haritası üretiliyor; eniyi/en kötü
@@ -202,10 +203,10 @@ maruziyet/bozunma göstergesine geçilir. Seçimler ve kaynaklar:
       ömür/hasar değil (K-002). Mekanik deformasyon FEA gerektirir,
       kapsam dışı
 
-Sonuç (kutu, gölgeli konum açıktan % daha az): doğrudan 17,5; gök
-(doğrudan + difüz) 13,3; toplam 11,3; UV-A 11,8; bozunma indeksi 13,8
-(Ea × p bandı 11,6–14,2; duyarlılıkta 13,6–14,1). Yüzey ıslaklık süresi
-gölgeli konumda 64 saat az. Kanıt: `decisions/evidence/climate.json`.
+Sonuç (kutu, gölgeli konum açıktan % daha az; K-033 ile yenilendi):
+doğrudan 17,2; gök (doğrudan + difüz) 12,9; toplam 10,9; UV-A 11,3;
+bozunma indeksi 13,5 (Ea × p bandı 11,2–14,0; duyarlılıkta 13,3–13,8).
+Yüzey ıslaklık süresi gölgeli konumda 54 saat az. Kanıt: `decisions/evidence/climate.json`.
 
 **Bitti:** iki konum/yerleşim için göreceli bozunma indeksi üretiliyor;
 varsayımlar ve kaynaklar yazılı.

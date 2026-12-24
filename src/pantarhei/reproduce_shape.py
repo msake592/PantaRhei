@@ -44,23 +44,21 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from pantarhei import fetch
 from pantarhei.config import SITES
 from pantarhei.damage import DEFAULT_MATERIAL, area_quantile_years, criterion_dose, damage_rate, load_material
 from pantarhei.dose import BOX, face_sample_points
 from pantarhei.exposure import PointGeometry, Weather, point_geometry, weather_from_tmy
 from pantarhei.irradiance import TMY_OFFSET_MINUTES
 from pantarhei.loaders import pvgis
-from pantarhei.loaders.ahn import load_raster
 from pantarhei.mesh import SHAPES, FacetSamples, subdivide_facets
-from pantarhei.placement import DOSE_FACES, Placement, check_site
+from pantarhei.placement import DOSE_FACES
 from pantarhei.reproduce_damage import TEMP_MODELS, source_band_fields_all
 from pantarhei.shape import AZ_SUB, EL_STEP_DEG, N_AZIMUTH, facet_geometry, object_view
 from pantarhei.sky import azimuth_centers, horizon_dda
+from pantarhei.sites import load_site_scene, site_window_inputs
 from pantarhei.solar import tmy_solar_position
 from pantarhei.spectral import AOD500, OZONE_ATM_CM, spectrl2_band_ratios
 
-HALF_SIZE_M = 300.0
 SPACING_M = 0.25
 SITE_KEYS = ("acik", "golgeli")
 AREA_FRACTIONS = (0.01, 0.05, 0.10)  # ilk = %1, ana = %5
@@ -87,13 +85,10 @@ _CACHE: dict = {}
 def _site(raw: Path, key: str):
     if key not in _CACHE:
         site = SITES[key]
-        dsm = load_raster(fetch.ahn_path(raw, key, "dsm_05m", HALF_SIZE_M))
-        dtm = load_raster(fetch.ahn_path(raw, key, "dtm_05m", HALF_SIZE_M))
-        x, y = site.rd()
-        gz = float(dtm.values[dtm.rowcol(x, y)])
+        s = load_site_scene(raw, key)
         data = pvgis.load_tmy(raw / TMY_NAME).data
         w = weather_from_tmy(data, tmy_solar_position(data.index, site.lat, site.lon, TMY_OFFSET_MINUTES))
-        _CACHE[key] = (dsm, dtm, x, y, gz, w)
+        _CACHE[key] = (s.dsm, s.check, s.x, s.y, s.ground_z, w)
     return _CACHE[key]
 
 
@@ -258,10 +253,9 @@ def main(argv: list[str] | None = None) -> None:
         site_info: dict = {}
         conv_geo: dict = {}
         for site in SITE_KEYS:
-            dsm, dtm, x, y, gz, w = _site(raw, site)
+            _, chk, x, y, gz, w = _site(raw, site)
             uv = w.uv()
             ratios = ratios_for(w)
-            chk = check_site(dsm, dtm, Placement(x, y, 0.0))
             site_info[site] = {
                 "x": _r(x, 2), "y": _r(y, 2), "ground_z_m": _r(gz, 3),
                 "footprint_valid": chk.valid, "footprint_reason": chk.reason,
@@ -338,7 +332,7 @@ def main(argv: list[str] | None = None) -> None:
 
     evidence = {
         "milestone": "nesne şekli",
-        "decisions": ["K-032", "K-018", "K-022", "K-024", "K-026", "K-030"],
+        "decisions": ["K-033", "K-032", "K-018", "K-022", "K-024", "K-026", "K-030"],
         "method": {
             "spacing_m": SPACING_M,
             "subdivision": "üçgen başına k² eş alt üçgen, k = ceil(en uzun kenar / spacing); ağırlık merkezi, alan ağırlığı",
@@ -349,7 +343,7 @@ def main(argv: list[str] | None = None) -> None:
             "temp_models": list(TEMP_MODELS),
         },
         "inputs": {"tmy": TMY_NAME, "tmy_sha256": _sha(raw / TMY_NAME),
-                   "ahn": {f"{s}_{k}": _sha(fetch.ahn_path(raw, s, k, HALF_SIZE_M)) for s in SITE_KEYS for k in ("dsm_05m", "dtm_05m")}},
+                   **site_window_inputs(raw)},
         "sites": site_info,
         "results": results,
         "relative": relative,

@@ -87,6 +87,7 @@ src/pantarhei/
   solweig_compare.py SOLWEIG (UMEP) Güneşi ve gölge maskesi sarmalayıcıları, isteğe bağlı [solweig] (K-020)
   reproduce_solweig.py  M6 çapraz doğrulama: zemin piksellerinde yıllık yatay doğrudan -> decisions/evidence/
   placement.py       M7: döndürülmüş kutu, taban maskeleme (DSM → DTM), geçerlilik, TOML girdi (K-023)
+  sites.py           İki sabit konumun ortak sahnesi: hizalı pencere, taban maskeleme, cisimsiz varyant (K-033)
   reproduce_placement.py  M7 doz haritası, tarama–tam hatası, ince arama + yönelim -> decisions/evidence/
   sky.py             M8: yüz noktası SVF'si (DDA ufuk profili + kapalı form integral, K-024)
   diffuse.py         M8: Hay–Davies difüz, I0 (Spencer), yerden yansıma
@@ -127,6 +128,9 @@ gevrekleşme süresi + Florida 2016 doğrulaması (`reproduce_damage`).
 M11 (iklim senaryoları, K-031): KNMI'23 deltalarıyla TMY morphing
 (`reproduce_scenarios`). Nesne şekli (K-032): üçgen ağ, kendi gölgesi,
 nesnenin gök payı, alan ortalaması + %5 alan süresi (`reproduce_shape`).
+K-033: M5/M8/M10/M11/şekil artık `sites.load_site_scene` ile M7'nin hizalı
+penceresini kullanır; eski 300 m konum pencereleri yalnız M4, M6, konum
+seçimi ve SOLWEIG SVF doğrulamasında.
 Yol haritasındaki taşlar bitti; review'dan kalanlar (kilit dosyası, CI,
 SHA'lar, DDA tekrarı) var, başlamadan kullanıcıya sor.
 
@@ -143,7 +147,7 @@ python -m pantarhei.reproduce_site_selection   # konum seçimi sayıları -> dec
 python -m pantarhei.reproduce_solar_validation # güneş konumu doğrulaması -> decisions/evidence/ (pvlib gerekir)
 python -m pantarhei.reproduce_unshaded_irradiance # gölgesiz yüz ışınımı -> decisions/evidence/
 python -m pantarhei.reproduce_shadow             # gölge çekirdekleri doğrulaması -> decisions/evidence/ (~3 dk)
-python -m pantarhei.reproduce_annual_dose        # M5 yıllık yüz dozları -> decisions/evidence/ (~1,5 dk)
+python -m pantarhei.reproduce_annual_dose        # M5 yıllık yüz dozları -> decisions/evidence/ (~5 dk; konum bandı dahil)
 python -m pantarhei.reproduce_placement          # M7 doz haritası + arama -> decisions/evidence/, outputs/m7/ (~11 dk, 4 çekirdek)
 python -m pantarhei.reproduce_climate            # M8 -> decisions/evidence/climate.json (~75 s; SOLWEIG SVF için [solweig], ~4 dk; --no-solweig)
 pip install -e ".[solweig]" && python -m pantarhei.reproduce_solweig  # M6 -> decisions/evidence/ (~35 dk)

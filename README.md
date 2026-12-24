@@ -27,24 +27,40 @@ The answer is a **relative comparison**, not a lifetime prediction (see
 
 | Whole box, per year | Open site | Partly shaded site | Shaded site gets |
 |---|---:|---:|---:|
-| Direct (beam) irradiance | 2995 kWh | 2470 kWh | **17.5% less** |
-| Total irradiance (direct + diffuse sky + ground) | 7183 kWh | 6374 kWh | **11.3% less** |
-| UV-A dose | 339.5 kWh | 299.6 kWh | **11.8% less** |
-| Relative degradation index (UV^p × Arrhenius, Ea = 55 kJ/mol, p = 1) | | | **13.8% less** |
+| Direct (beam) irradiance | 2989 kWh | 2475 kWh | **17.2% less** |
+| Total irradiance (direct + diffuse sky + ground) | 7164 kWh | 6381 kWh | **10.9% less** |
+| UV-A dose | 338.4 kWh | 300.0 kWh | **11.3% less** |
+| Relative degradation index (UV^p × Arrhenius, Ea = 55 kJ/mol, p = 1) | | | **13.5% less** |
 
-The direct-only gap (17.5%) overstates the real difference: more than half
+The direct-only gap (17.2%) overstates the real difference: more than half
 of the light here is diffuse (54.7% of annual horizontal irradiance), and
 diffuse light reaches shaded surfaces too. That is why the gap shrinks to
 about 11–14% once the sky, UV and temperature are included.
+
+**How much depends on the exact spot?** An unidentified object about 0.7 m
+high and 1 m long touches the south-west corner of the box at the shaded
+site. It is kept as a real obstacle, but it alone accounts for 2.3 points of
+the direct gap. Moving the box by up to 2 m matters even more (decision
+K-033):
+
+| Direct gap, shaded vs open site | Shaded site gets |
+|---|---:|
+| Main result | 17.2% less |
+| Adjacent object removed | 14.9% less |
+| Shaded box moved within 2 m (10 of 13 spots valid) | 14.5–20.9% less (median 16.9%) |
+
+Without the object the other gaps shrink too: total irradiance 9.2%, UV-A
+9.5%, degradation index 11.6%. At the open site the same moves change the
+dose by only 1.7%.
 
 ### Per face
 
 ![Per-face comparison](docs/figures/faces.png)
 
 The faces do not age evenly. The **west face** loses most at the shaded site
-(−54% direct), because trees block the afternoon sun. The **east and north
-faces get slightly more** total light and UV at the shaded site. Their sky
-view is larger there (east 0.36 vs 0.31, north 0.35 vs 0.27), so they
+(−56% direct), because trees block the afternoon sun. The **east and north
+faces get more** total light and UV at the shaded site. Their sky
+view is larger there (east 0.36 vs 0.30, north 0.35 vs 0.26), so they
 collect more diffuse light. A direct-only model would miss this.
 
 ### Where in the park?
@@ -92,13 +108,13 @@ SPECTRL2. Damage is computed per surface element, then averaged per face.
 These are **months, not years**, because the reference material has no UV
 stabilizer. It is a yardstick, not a product lifetime. The start season
 matters more than the site (4.6× between a June and a September start).
-Across the whole box, the shaded site lasts 14% longer (west face 2×).
+Across the whole box, the shaded site lasts 13% longer (west face 2.1×).
 
 Our surface energy balance runs hot (see the Florida check below), so the
 absolute days are also given with two independent empirical module
 temperature models, Faiman (IEC 61853) and Sandia, with no fitting
 (decision K-030). They give 27–37% longer times; the shaded/open ratio
-stays at 1.13–1.14 with all three models.
+stays at 1.12–1.13 with all three models.
 
 **Validation (Florida 2016, fixed before running: predicted / observed
 within 0.67–1.5).** The same chain was run with hourly ERA5 weather for
@@ -123,16 +139,17 @@ follows hot spots without hanging on a single element.
 | Open site (days) | Area average | 5% of surface | Fastest face |
 |---|---:|---:|---|
 | Box 2.0 × 1.0 × 1.5 m | 234 | 125 | top |
-| Step (L section, north half 0.75 m) | 260 | 125 | top |
-| Sloped lid (top tilted 26.6° south) | 211 | 100 | sloped top |
+| Step (L section, north half 0.75 m) | 261 | 125 | top |
+| Sloped lid (top tilted 26.6° south) | 213 | 100 | sloped top |
 
 On the step, 72% of the direct light on the low top is lost to the
 object's own shadow, so the average part lives 11% longer, while the 5%
 time does not change (the high top still fails first). A south-tilted lid
-fails 20% sooner. The shaded/open ratio stays 1.13–1.15 for all shapes.
+fails 20% sooner. The shaded/open ratio stays 1.12–1.14 for all shapes.
 Checks: on the box, the mesh path reproduces the M5/M8 sunlit and sky-view
 arrays exactly; analytic shadow length and view factor tests; refining the
-elements from 0.25 to 0.125 m changes face doses by ≤ 0.6%.
+elements from 0.25 to 0.125 m changes the dose by ≤ 0.6% on every face above
+100 kWh/m².
 `python -m pantarhei.reproduce_shape` → `decisions/evidence/shape.json`.
 
 ## Run the demo
@@ -199,6 +216,7 @@ PVGIS TMY (hourly DNI, DHI, GHI, T, wind, RH)       AHN 0.5 m DSM / DTM
 | `solar.py` | Sun position (NOAA/Meeus), UTC, apparent elevation with refraction |
 | `shadow.py` | Point-ray shadow (exact DDA traversal) and Ratti–Richens shadow map |
 | `dose.py` | Per-face annual dose on a 0.25 m grid |
+| `sites.py` | The two fixed sites: shared AHN-aligned window, footprint masking |
 | `placement.py` | Rotated box anywhere on the map, footprint masking, validity check |
 | `sky.py`, `diffuse.py`, `uv.py` | Sky-view factor, Hay–Davies diffuse, ground reflection, UV-A |
 | `surface_temp.py`, `degradation.py` | Surface temperature, dew point, relative degradation index |
@@ -220,7 +238,7 @@ reference:
 | Sun position | NREL SPA (pvlib) | max 0.008° elevation, 0.013° azimuth; shadow edge shift ≤ 0.33 m at h ≥ 5° |
 | Point-ray vs map shadow kernels | each other, real DSM, two solstices | 0 mismatches |
 | Shadow length and direction | analytic tower (H / tan h) | within 1 m |
-| Fixed ray step → exact traversal | convergence study | monotone: box gap 15.2 → 16.1 → 17.0 → 17.4 → **17.5%** |
+| Fixed ray step → exact traversal | convergence study | monotone: box gap 15.1 → 16.0 → 16.7 → 17.1 → **17.2%** |
 | Annual ground direct irradiance | SOLWEIG (UMEP) | within ±2% with matched sampling; the remaining gap is a DSM-model difference, reported |
 | Diffuse model | Perez | Perez minus Hay–Davies, unshaded faces: −3% to +9% (sensitivity, not a pass/fail) |
 | Sunshine map day sampling | every day of the year | every 7th day: hours p95 error 47 h (~2%), direct dose p95 16% → map uses every day |
@@ -240,9 +258,9 @@ changes in temperature, sunshine and humidity; four scenarios, 2050 and
 | Top face, open site | Days to embrittlement | Change |
 |---|---:|---:|
 | Today | 125 | – |
-| 2050, four scenarios | 112–116 | −7% to −10% |
-| 2100, low emissions | 115–116 | −7% to −8% |
-| 2100, high emissions | 101–107 | −15% to −20% |
+| 2050, four scenarios | 112–117 | −7% to −10% |
+| 2100, low emissions | 115–117 | −7% to −8% |
+| 2100, high emissions | 101–107 | −15% to −19% |
 
 The shaded site changes by the same percentage, so the shaded/open ratio
 stays at 1.13 in every scenario: **the site ranking is robust to climate
@@ -273,7 +291,7 @@ Results and test logs per milestone:
   clear-sky spectrum in every hour; clouds are assumed not to change the
   spectral shape and no action spectrum is applied. No moisture or rain in
   the damage model; linear damage accumulation is assumed.
-- **Direct-only numbers overstate the gap.** The M5 headline (17.5%) uses
+- **Direct-only numbers overstate the gap.** The M5 headline (17.2%) uses
   direct light only. Including diffuse light, the gap is 11–14%.
 - **A typical year smooths extremes.** PVGIS TMY is one synthetic typical
   year. Long-term dose is N × that year; year-to-year variation is not
@@ -284,6 +302,9 @@ Results and test logs per milestone:
   (2008–2023) are not re-based to the KNMI 1991–2020 reference. Hours that
   would exceed clear-sky radiation are capped, which hides roughly a third
   of the sunshine effect (reported as a variant).
+- **The shaded result is local.** A small unidentified object next to the box
+  and a shift of 1–2 m change the direct gap between 14.5% and 20.9%. The
+  headline is for one exact spot, not for "the shaded part of the park".
 - **Leaf-off elevation data.** AHN was flown in winter with bare trees,
   so tree shadows in summer are probably underestimated and the shaded site
   is likely sunnier in the model than in reality.
