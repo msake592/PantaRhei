@@ -26,6 +26,7 @@ import pandas as pd
 
 from pantarhei import fetch
 from pantarhei.loaders import pvgis
+from pantarhei.paths import ensure_repo_root
 from pantarhei.solar import shadow_tip_shift_m, solar_position
 
 OBSTACLE_HEIGHT_M = 20.0
@@ -185,6 +186,7 @@ def compute(raw: Path) -> dict:
 
 
 def main(argv: list[str] | None = None) -> None:
+    ensure_repo_root()
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--raw", type=Path, default=Path("data/raw"))
     parser.add_argument("--out", type=Path, default=Path("decisions/evidence/solar_validation.json"))

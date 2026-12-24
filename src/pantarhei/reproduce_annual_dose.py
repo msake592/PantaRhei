@@ -47,6 +47,7 @@ from pantarhei.config import MATERIAL, SITES
 from pantarhei.dose import BOX, MJ_PER_KWH, absorbed_kwh_m2, box_dose, cumulative_kwh_m2
 from pantarhei.irradiance import BOX_FACES, TMY_OFFSET_MINUTES
 from pantarhei.loaders import pvgis
+from pantarhei.paths import ensure_repo_root, input_evidence
 from pantarhei.placement import Placement, evaluate_many
 from pantarhei.sites import (
     CLEAR_MARGIN_M,
@@ -261,6 +262,7 @@ def compute(raw: Path, m3_evidence: Path, workers: int = 1) -> tuple[dict, dict]
             "tmy_file": tmy_path.name,
             "tmy_sha256": _sha(tmy_path),
             "tmy_missing_dni_hours": int(tmy["dni_w_m2"].isna().sum()),
+            "input_evidence_sha256": input_evidence(m3_evidence),
         },
         "sites": sites,
         "comparison": comparison,
@@ -270,6 +272,7 @@ def compute(raw: Path, m3_evidence: Path, workers: int = 1) -> tuple[dict, dict]
 
 
 def main(argv: list[str] | None = None) -> None:
+    ensure_repo_root()
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--raw", type=Path, default=Path("data/raw"))
     parser.add_argument("--m3", type=Path, default=Path("decisions/evidence/unshaded_irradiance.json"))

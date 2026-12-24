@@ -37,6 +37,7 @@ from pantarhei.config import MAP_WINDOW_KEY, SITES
 from pantarhei.irradiance import TMY_OFFSET_MINUTES
 from pantarhei.loaders import pvgis
 from pantarhei.loaders.ahn import Raster, load_raster
+from pantarhei.paths import ensure_repo_root
 from pantarhei.placement import load_config
 from pantarhei.solar import tmy_solar_position
 from pantarhei.sunshine import SunshineMap, sunshine_map
@@ -142,6 +143,7 @@ def error_block(maps: list[SunshineMap], ref: SunshineMap) -> dict:
 
 
 def main(argv: list[str] | None = None) -> None:
+    ensure_repo_root()
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--config", type=Path, default=Path("configs/m7_placement.toml"))
     parser.add_argument("--raw", type=Path, default=Path("data/raw"))

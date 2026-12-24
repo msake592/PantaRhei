@@ -52,6 +52,7 @@ from pantarhei.dose import BOX
 from pantarhei.irradiance import TMY_OFFSET_MINUTES
 from pantarhei.loaders import pvgis
 from pantarhei.loaders.ahn import load_raster
+from pantarhei.paths import ensure_repo_root, input_evidence
 from pantarhei.placement import DOSE_FACES, Placement, PlacementDose, evaluate_many, load_config
 from pantarhei.solar import tmy_solar_position
 
@@ -120,6 +121,7 @@ def pick_clusters(xs, ys, values, n: int, min_sep: float, lowest: bool) -> list[
 
 
 def main(argv: list[str] | None = None) -> None:
+    ensure_repo_root()
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--config", type=Path, default=Path("configs/m7_placement.toml"))
     parser.add_argument("--raw", type=Path, default=Path("data/raw"))
@@ -324,6 +326,7 @@ def main(argv: list[str] | None = None) -> None:
             "dtm_sha256": _sha(dtm_path),
             "sun_at": [round(lat, 6), round(lon, 6)],
             "search": s.__dict__,
+            "input_evidence_sha256": input_evidence(m5_path),
         },
         "map": map_block,
         "placements": placements_block,

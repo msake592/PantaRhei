@@ -27,6 +27,7 @@ from pantarhei import fetch
 from pantarhei.config import SITES
 from pantarhei.irradiance import BOX_FACES, below_horizon_dni_report, box_beam_w_m2, tmy_box_beam_w_m2
 from pantarhei.loaders import pvgis
+from pantarhei.paths import ensure_repo_root
 from pantarhei.solar import tmy_solar_position
 
 SUBSAMPLES_PER_HOUR = 12
@@ -82,6 +83,7 @@ def compute(raw: Path) -> dict:
 
 
 def main(argv: list[str] | None = None) -> None:
+    ensure_repo_root()
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--raw", type=Path, default=Path("data/raw"))
     parser.add_argument("--out", type=Path, default=Path("decisions/evidence/unshaded_irradiance.json"))

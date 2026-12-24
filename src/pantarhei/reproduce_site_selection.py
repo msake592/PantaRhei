@@ -31,6 +31,7 @@ from pantarhei import fetch
 from pantarhei.config import SITES
 from pantarhei.horizon import HorizonProfile, horizon_profile
 from pantarhei.loaders import ahn, pvgis
+from pantarhei.paths import ensure_repo_root
 
 OBSERVER_HEIGHT_M = 1.0  # K-009: gözlemci zeminden 1 m yukarıda
 AZIMUTH_STEP_DEG = 1.0
@@ -163,6 +164,7 @@ def compute(raw: Path, half_size: float) -> dict:
 
 
 def main(argv: list[str] | None = None) -> None:
+    ensure_repo_root()
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--raw", type=Path, default=Path("data/raw"))
     parser.add_argument("--half-size", type=float, default=300.0, help="AHN penceresinin yarı kenarı, metre")

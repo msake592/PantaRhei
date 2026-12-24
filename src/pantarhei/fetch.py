@@ -18,6 +18,7 @@ from pathlib import Path
 
 from pantarhei.config import FLORIDA_KEY, FLORIDA_LAT, FLORIDA_LON, FLORIDA_YEAR, MAP_WINDOW_KEY, SITES, map_center_rd
 from pantarhei.loaders import ahn, pvgis
+from pantarhei.paths import ensure_repo_root
 
 
 def tmy_path(out: Path, use_horizon: bool) -> Path:
@@ -51,6 +52,7 @@ def ahn_path(out: Path, site_key: str, coverage: str, half_size_m: float) -> Pat
 
 
 def main(argv: list[str] | None = None) -> None:
+    ensure_repo_root()
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--out", type=Path, default=Path("data/raw"))
     parser.add_argument(

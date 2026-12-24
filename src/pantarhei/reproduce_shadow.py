@@ -38,6 +38,7 @@ from pantarhei.config import SITES
 from pantarhei.irradiance import TMY_OFFSET_MINUTES
 from pantarhei.loaders import pvgis
 from pantarhei.loaders.ahn import Raster, load_raster
+from pantarhei.paths import ensure_repo_root
 from pantarhei.shadow import point_sunlit, point_sunlit_step, shadow_map
 from pantarhei.solar import solar_position, tmy_solar_position
 
@@ -196,6 +197,7 @@ def compute(raw: Path) -> tuple[dict, dict]:
 
 
 def main(argv: list[str] | None = None) -> None:
+    ensure_repo_root()
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--raw", type=Path, default=Path("data/raw"))
     parser.add_argument("--out", type=Path, default=Path("decisions/evidence/shadow_validation.json"))

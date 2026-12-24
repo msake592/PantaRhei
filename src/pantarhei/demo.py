@@ -35,6 +35,7 @@ from pathlib import Path
 
 from pantarhei import fetch
 from pantarhei.config import MAP_WINDOW_KEY, SITES
+from pantarhei.paths import ensure_repo_root
 
 EVIDENCE = Path("decisions/evidence")
 RAW = Path("data/raw")
@@ -181,6 +182,7 @@ def versions() -> str:
 
 
 def main(argv: list[str] | None = None) -> int:
+    ensure_repo_root()
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--full", action="store_true", help="M7 yerleştirme haritasını da hesapla (~11 dk)")
     parser.add_argument("--refetch", action="store_true", help="ham veriyi yeniden indir")

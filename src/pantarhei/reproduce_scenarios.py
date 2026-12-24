@@ -34,6 +34,7 @@ from pantarhei.exposure import Weather, weather_from_tmy
 from pantarhei.irradiance import TMY_OFFSET_MINUTES
 from pantarhei.loaders import pvgis
 from pantarhei.morph import DEFAULT_SCENARIOS, MorphInfo, ScenarioSet, load_scenarios, morph_weather, rescale_geometry, season_index
+from pantarhei.paths import ensure_repo_root, input_evidence
 from pantarhei.reproduce_climate import site_geometries
 from pantarhei.reproduce_damage import TEMP_MODELS, month_start_hours, placement_block
 from pantarhei.sites import site_window_inputs
@@ -115,6 +116,7 @@ def change_pct(new: float, ref: float) -> float:
 
 
 def main(argv: list[str] | None = None) -> None:
+    ensure_repo_root()
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--raw", type=Path, default=Path("data/raw"))
     parser.add_argument("--material", type=Path, default=DEFAULT_MATERIAL)
@@ -234,6 +236,7 @@ def main(argv: list[str] | None = None) -> None:
             "tmy": tmy_path.name,
             "tmy_sha256": _sha(tmy_path),
             **site_window_inputs(args.raw),
+            "input_evidence_sha256": input_evidence(m10_path),
             "scenarios_file": str(args.scenarios),
             "scenarios_sha256": _sha(args.scenarios),
             "scenarios_source": sset.source,

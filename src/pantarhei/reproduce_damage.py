@@ -58,6 +58,7 @@ from pantarhei.exposure import PointGeometry, Weather, point_fields, weather_fro
 from pantarhei.irradiance import TMY_OFFSET_MINUTES, cos_incidence
 from pantarhei.loaders import pvgis
 from pantarhei.loaders.ahn import load_raster
+from pantarhei.paths import ensure_repo_root, input_evidence
 from pantarhei.placement import Placement
 from pantarhei.reproduce_climate import MAP_HALF_SIZE_M, placement_geometries, site_geometries
 from pantarhei.sites import site_window_inputs
@@ -401,6 +402,7 @@ def month_start_hours(index: pd.DatetimeIndex) -> list[int]:
 
 
 def main(argv: list[str] | None = None) -> None:
+    ensure_repo_root()
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--raw", type=Path, default=Path("data/raw"))
     parser.add_argument("--material", type=Path, default=DEFAULT_MATERIAL)
@@ -505,6 +507,10 @@ def main(argv: list[str] | None = None) -> None:
             "material_sha256": _sha(args.material),
             "spectrl2": {"ozone_atm_cm": OZONE_ATM_CM, "aod500": AOD500, "uva_band_nm": list(UVA_BAND_NM), "note": "295 nm -> 300 nm (SPECTRL2 grid start)"},
             "florida_tilts_deg": list(FLORIDA_TILTS_DEG),
+            "florida_series_horizontal_sha256": _sha(fetch.florida_series_path(args.raw, "horizontal")),
+            "florida_series_two_axis_sha256": _sha(fetch.florida_series_path(args.raw, "two_axis")),
+            "florida_tmy_sha256": _sha(fetch.florida_tmy_path(args.raw)),
+            "input_evidence_sha256": input_evidence(Path("decisions/evidence/placement.json")),
         },
         "band_ratio_utrecht_295_400_over_315_400": ratio_summary(r_main, uv.global_h_w_m2),
         "results": results,
