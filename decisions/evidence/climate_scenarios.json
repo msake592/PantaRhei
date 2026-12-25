@@ -17,6 +17,9 @@
     "dsm_sha256": "32c520881a39a8f296bcded4c3d2012a5d242cf1204db3304dc86b2992959af1",
     "dtm_file": "ahn_dtm_05m_harita_360m.tif",
     "dtm_sha256": "08878c5a3ec7e1bcfb7e0c2430d873a368d97a972271d056eec8022ce774c045",
+    "input_evidence_sha256": {
+      "decisions/evidence/damage.json": "eb3da5dd78e7e7bc9a1d5668ad16bdaf175a91ce93a2123ee0748681c39259af"
+    },
     "material_file": "configs/materials/hdpe_ref_fairbrother2019.toml",
     "material_sha256": "c3deb438dbe4f7cf2de58a2de309bb56ac70f81e8678f75513aa04c0139ed4a0",
     "scenarios_file": "configs/climate/knmi23_key_figures.toml",

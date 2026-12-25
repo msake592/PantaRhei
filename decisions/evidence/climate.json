@@ -23,6 +23,9 @@
       85.6
     ],
     "face_spacing_m": 0.25,
+    "input_evidence_sha256": {
+      "decisions/evidence/placement.json": "c4b634bb0203e33b1563fb1f35a730ff8b5ad2be330bb57f02da44b4e3807a08"
+    },
     "main_index": "Ea=55,p=1",
     "n_azimuth": 72,
     "p_values": [

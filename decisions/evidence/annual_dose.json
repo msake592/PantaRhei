@@ -91,6 +91,9 @@
   ],
   "elevation": "apparent (K-017)",
   "half_size_m": 360.0,
+  "input_evidence_sha256": {
+   "decisions/evidence/unshaded_irradiance.json": "b94ebf77d6d2f38d18c55b4468fb78a503bcd7a7dc54454bc6de3713ef9b025a"
+  },
   "multi_year": "N years = N x typical year (TMY); interannual variability not reported (K-019)",
   "ray_kernel": "exact pixel traversal (Amanatides-Woo DDA), pixel = full column (K-022)",
   "spacing_m": 0.25,

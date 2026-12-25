@@ -54,6 +54,7 @@ from pantarhei.exposure import (
 from pantarhei.irradiance import TMY_OFFSET_MINUTES
 from pantarhei.loaders import pvgis
 from pantarhei.loaders.ahn import Raster, load_raster
+from pantarhei.paths import ensure_repo_root, input_evidence
 from pantarhei.placement import DOSE_FACES, Placement, check_site, masked_dsm, placement_face_points, rotated_face
 from pantarhei.sky import points_sky_view_factor
 from pantarhei.solar import tmy_solar_position
@@ -211,6 +212,7 @@ def solweig_svf_comparison(raw: Path, radius_m: float = 10.0) -> dict:
 
 
 def main(argv: list[str] | None = None) -> None:
+    ensure_repo_root()
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--raw", type=Path, default=Path("data/raw"))
     parser.add_argument("--out", type=Path, default=Path("decisions/evidence/climate.json"))
@@ -362,6 +364,7 @@ def main(argv: list[str] | None = None) -> None:
             "tmy": tmy_path.name,
             "tmy_sha256": _sha(tmy_path),
             **site_window_inputs(args.raw),
+            "input_evidence_sha256": input_evidence(Path("decisions/evidence/placement.json")),
             "clear_margin_m": CLEAR_MARGIN_M,
             "face_spacing_m": SPACING_M,
             "n_azimuth": N_AZIMUTH,

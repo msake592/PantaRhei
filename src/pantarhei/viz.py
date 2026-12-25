@@ -36,6 +36,7 @@ from pantarhei import fetch  # noqa: E402
 from pantarhei.config import SITES  # noqa: E402
 from pantarhei.horizon import horizon_profile  # noqa: E402
 from pantarhei.loaders.ahn import Raster, load_raster  # noqa: E402
+from pantarhei.paths import ensure_repo_root  # noqa: E402
 from pantarhei.shadow import point_sunlit, shadow_map  # noqa: E402
 from pantarhei.sites import site_window_paths  # noqa: E402
 from pantarhei.solar import solar_position  # noqa: E402
@@ -269,6 +270,7 @@ def placement(out: Path, map_npz: Path = OUT / "m7" / "placement_map.npz",
 
 
 def main(argv: list[str] | None = None) -> None:
+    ensure_repo_root()
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = parser.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("synthetic")

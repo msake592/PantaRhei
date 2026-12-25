@@ -68,6 +68,7 @@ from pantarhei.config import SITES
 from pantarhei.irradiance import TMY_OFFSET_MINUTES
 from pantarhei.loaders import pvgis
 from pantarhei.loaders.ahn import load_raster
+from pantarhei.paths import ensure_repo_root
 from pantarhei.shadow import point_sunlit, point_sunlit_step
 from pantarhei.solar import tmy_solar_position
 from pantarhei.solweig_compare import (
@@ -421,6 +422,7 @@ def compute(raw: Path, parity: bool) -> tuple[dict, dict]:
 
 
 def main() -> None:
+    ensure_repo_root()
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--raw", type=Path, default=Path("data/raw"))
     parser.add_argument("--out", type=Path, default=Path("decisions/evidence/solweig_comparison.json"))

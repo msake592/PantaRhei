@@ -40,6 +40,7 @@ from matplotlib import animation  # noqa: E402
 from pantarhei import fetch, viz  # noqa: E402
 from pantarhei.config import MAP_WINDOW_KEY, SITES  # noqa: E402
 from pantarhei.loaders.ahn import load_raster  # noqa: E402
+from pantarhei.paths import ensure_repo_root  # noqa: E402
 from pantarhei.shadow import point_sunlit, shadow_map  # noqa: E402
 from pantarhei.solar import solar_position  # noqa: E402
 
@@ -278,6 +279,7 @@ def _save(fig, out: Path) -> Path:
 
 
 def main(argv: list[str] | None = None) -> None:
+    ensure_repo_root()
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--evidence", type=Path, default=Path("decisions/evidence"))
     parser.add_argument("--npz-dir", type=Path, default=Path("outputs"))

@@ -1,0 +1,33 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Reference environment: pinned versions that produced the committed evidence.
+          - python: "3.13"
+            install: pip install -c requirements-lock.txt -e ".[dev]"
+          # Oldest supported Python with the newest compatible releases.
+          - python: "3.11"
+            install: pip install -e ".[dev]"
+    name: pytest (Python ${{ matrix.python }})
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install --upgrade pip
+      - run: ${{ matrix.install }}
+      - name: Offline tests (network tests are deselected by default)
+        run: pytest -q

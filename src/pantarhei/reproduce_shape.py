@@ -51,6 +51,7 @@ from pantarhei.exposure import PointGeometry, Weather, point_geometry, weather_f
 from pantarhei.irradiance import TMY_OFFSET_MINUTES
 from pantarhei.loaders import pvgis
 from pantarhei.mesh import SHAPES, FacetSamples, subdivide_facets
+from pantarhei.paths import ensure_repo_root
 from pantarhei.placement import DOSE_FACES
 from pantarhei.reproduce_damage import TEMP_MODELS, source_band_fields_all
 from pantarhei.shape import AZ_SUB, EL_STEP_DEG, N_AZIMUTH, facet_geometry, object_view
@@ -215,6 +216,7 @@ def unpack(packs: dict[str, dict]) -> dict[str, PointGeometry]:
 
 
 def main(argv: list[str] | None = None) -> None:
+    ensure_repo_root()
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--raw", type=Path, default=Path("data/raw"))
     parser.add_argument("--out", type=Path, default=Path("decisions/evidence/shape.json"))
