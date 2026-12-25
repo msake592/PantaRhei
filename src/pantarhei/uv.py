@@ -63,7 +63,13 @@ def uva_split(
     clear_diffuse_fraction: float = CLEAR_DIFFUSE_FRACTION,
     coeffs: tuple[float, float, float] = UVA_F21,
 ) -> UVSplit:
-    """Saatlik UV-A global ve doğrudan/difüz oranları. `elevation_deg` geometrik yükseklik."""
+    """Saatlik UV-A global ve doğrudan/difüz oranları.
+
+    `elevation_deg`: motor (`exposure.Weather`) görünür yüksekliği verir
+    (K-017). Hava kütlesi bağıntısı (Young 1994) geometrik tepe açısı ister;
+    fark h ≥ 7°'de (model sınırı) kırılma kadardır (≤ 0,12°), hava
+    kütlesinde ≤ %1,5 ve f_UV'de ≤ %0,3: ihmal edilir.
+    """
     ghi = np.asarray(ghi_w_m2, dtype=float)
     dhi = np.asarray(dhi_w_m2, dtype=float)
     dni = np.asarray(dni_w_m2, dtype=float)

@@ -30,7 +30,7 @@ def wall_south(height: float, distance: float) -> Raster:
 
 
 def test_sample_points_on_faces_and_areas():
-    for key, f in FACES.items():
+    for _key, f in FACES.items():
         pts = face_sample_points(f, XC, YC, 0.0, spacing_m=0.25)
         a, b = BOX.face_size_m(f)
         assert len(pts) == round(a / 0.25) * round(b / 0.25)
@@ -54,7 +54,7 @@ def test_unobstructed_dose_equals_unshaded_sum():
     az = rng.uniform(0, 360, n)
     dni = rng.uniform(0, 900, n)
     res = box_dose(flat(), XC, YC, 0.0, dni, h, az, spacing_m=0.5)
-    for key, d in res.items():
+    for _key, d in res.items():
         assert d.shaded_kwh_m2 == pytest.approx(d.unshaded_kwh_m2, rel=1e-12)
         assert d.missing_dni_hours == 0
     assert res["alt"].unshaded_kwh_m2 == 0.0

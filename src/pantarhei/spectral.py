@@ -109,7 +109,8 @@ def spectrl2_band_ratios(
         with np.errstate(divide="ignore", invalid="ignore"):
             rb = band_integral(wl, beam, b_lo, band[1]) / ref_b
             rd = band_integral(wl, diff, b_lo, band[1]) / ref_d
-        res[tuple(band)] = BandRatios(tuple(band), np.where(np.isfinite(rb), rb, 1.0), np.where(np.isfinite(rd), rd, 1.0))
+        key = (float(band[0]), float(band[1]))
+        res[key] = BandRatios(key, np.where(np.isfinite(rb), rb, 1.0), np.where(np.isfinite(rd), rd, 1.0))
     return res
 
 

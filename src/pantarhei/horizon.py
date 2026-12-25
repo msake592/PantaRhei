@@ -91,7 +91,7 @@ def horizon_profile(
     # Işın kenara ilk vardığında durur: o noktadan sonrası (geri girse bile) dışarıda.
     inside = np.cumprod(inside, axis=1).astype(bool)
 
-    row, col = dsm._fractional_rowcol(np.where(inside, px, x), np.where(inside, py, y))
+    row, col = dsm.fractional_rowcol(np.where(inside, px, x), np.where(inside, py, y))
     z = dsm.values[np.floor(row).astype(int), np.floor(col).astype(int)]
     z = np.where(inside, z, np.nan)
     missing = int(np.sum(inside & np.isnan(z)))

@@ -623,3 +623,13 @@ sayı değişmedi.
 Testler: `pytest` 219 geçti, 2 atlandı. `demo --full`: 5/5 PASS
 (placement 516, annual_dose 387, climate 943, sunshine 44, damage 1213
 değer, 0 fark).
+
+## Küçük temizlik (2026-12-25)
+
+DDA geçişi tek kopyada (`traversal.py`; `shadow.point_sunlit` ve
+`sky.horizon_dda` kullanır), `Raster.fractional_rowcol` public,
+`failure_time_h` eşik 0 → 0 h, `uv.py` yükseklik notu (görünür yükseklik;
+h ≥ 7°'de hava kütlesi farkı ≤ %1,5, f_UV ≤ %0,3). ruff temiz; mypy
+çekirdek modüllerde temiz (betikler kapsam dışı). Kanıt değişmedi.
+
+Testler: `pytest` 220 geçti, 2 atlandı. `demo --full`: 5/5 PASS, 0 fark.

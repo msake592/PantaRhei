@@ -68,8 +68,10 @@ class Weather:
         return dew_point_c(self.temp_air_c, self.rel_humidity_pct)
 
     def uv(self, clear_diffuse_fraction: float | None = None) -> UVSplit:
-        kw = {} if clear_diffuse_fraction is None else {"clear_diffuse_fraction": clear_diffuse_fraction}
-        return uva_split(self.ghi_w_m2, self.dhi_w_m2, self.dni_w_m2, self.elevation_deg, self.dni_extra_w_m2, **kw)
+        args = (self.ghi_w_m2, self.dhi_w_m2, self.dni_w_m2, self.elevation_deg, self.dni_extra_w_m2)
+        if clear_diffuse_fraction is None:
+            return uva_split(*args)
+        return uva_split(*args, clear_diffuse_fraction=clear_diffuse_fraction)
 
 
 def weather_from_tmy(data: pd.DataFrame, sun: SolarPosition) -> Weather:
@@ -122,7 +124,8 @@ def point_geometry(
     w: Weather,
     n_azimuth: int = 72,
 ) -> PointGeometry:
-    normal = tuple(float(v) for v in normal_enu)
+    nx, ny, nz = (float(v) for v in normal_enu)
+    normal = (nx, ny, nz)
     cos_t = cos_incidence(np.array(normal), w.elevation_deg, w.azimuth_deg)
     beam = np.where(w.elevation_deg > 0, w.dni_w_m2 * np.maximum(cos_t, 0.0), 0.0)
     beam = np.where(np.isnan(w.dni_w_m2), np.nan, beam)

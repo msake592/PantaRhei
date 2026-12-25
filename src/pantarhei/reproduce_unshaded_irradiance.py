@@ -21,7 +21,6 @@ import hashlib
 import json
 from pathlib import Path
 
-import numpy as np
 
 from pantarhei import fetch
 from pantarhei.config import SITES

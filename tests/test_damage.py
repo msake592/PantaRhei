@@ -110,3 +110,7 @@ def test_rate_is_per_element(mat):
     per_elem = damage_rate(uv, t, mat.ea_kj_mol, mat.p).mean(axis=0)
     from_mean_t = damage_rate(uv[0], t.mean(axis=0), mat.ea_kj_mol, mat.p)
     assert np.all(per_elem > from_mean_t)
+
+
+def test_failure_time_zero_threshold_is_zero():
+    assert failure_time_h(np.array([0.0, 1.0, 1.0]), 0.0) == 0.0

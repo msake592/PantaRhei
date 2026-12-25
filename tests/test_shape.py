@@ -124,7 +124,7 @@ def test_facet_geometry_flat_ground():
     assert np.allclose(g.sky_view + ov.sky_blocked, 1.0, atol=1e-6)
     # Kutu yüzleri: düz ufukta kapalı form (1 + n_z)/2, zemin (1 − n_z)/2
     b = box_mesh().placed(x, y, 0.0)
-    for k, f in subdivide_facets(b, 0.5).items():
+    for _k, f in subdivide_facets(b, 0.5).items():
         gb, _ = facet_geometry(dsm, b, f, w)
         assert np.allclose(gb.sky_view, (1 + f.normal_enu[2]) / 2, atol=1e-6)
         assert np.allclose(gb.ground_view, (1 - f.normal_enu[2]) / 2, atol=1e-12)

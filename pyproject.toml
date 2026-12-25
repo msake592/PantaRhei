@@ -38,3 +38,41 @@ where = ["src"]
 testpaths = ["tests"]
 markers = ["network: internet bağlantısı gerektirir (varsayılan olarak atlanır)"]
 addopts = "-m 'not network'"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+# Hata yakalayan kurallar; biçim (satır uzunluğu) zorlanmaz.
+select = ["E", "F", "W", "B", "UP"]
+# E501 satır uzunluğu, E731 lambda ataması (kısa yardımcılar), B008 dondurulmuş
+# veri sınıfı varsayılanı (ThermalParams() gibi; değişmez, bilinçli), B905
+# zip(strict=) (uzunluklar çağrıda denetleniyor).
+ignore = ["E501", "E731", "B008", "B905"]
+
+[tool.mypy]
+files = ["src/pantarhei"]
+ignore_missing_imports = true
+check_untyped_defs = false
+warn_unused_ignores = true
+
+# Betikler (reproduce_*, figures, viz) henüz tip temizliği yapılmadı (~50
+# açıklama düzeyi bulgu, hata değil); çekirdek modüller temiz tutulur.
+[[tool.mypy.overrides]]
+module = [
+    "pantarhei.figures", "pantarhei.viz",
+    "pantarhei.reproduce_annual_dose",
+    "pantarhei.reproduce_climate",
+    "pantarhei.reproduce_damage",
+    "pantarhei.reproduce_placement",
+    "pantarhei.reproduce_scenarios",
+    "pantarhei.reproduce_shadow",
+    "pantarhei.reproduce_shape",
+    "pantarhei.reproduce_site_selection",
+    "pantarhei.reproduce_solar_validation",
+    "pantarhei.reproduce_solweig",
+    "pantarhei.reproduce_sunshine",
+    "pantarhei.reproduce_unshaded_irradiance",
+]
+ignore_errors = true

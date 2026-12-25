@@ -111,7 +111,7 @@ class Mesh:
             if np.max(np.abs(n - n[0])) > 1e-9:
                 raise ValueError(f"Yüz düz değil: {name}")
 
-    def placed(self, x: float, y: float, z: float, yaw_deg: float = 0.0) -> "Mesh":
+    def placed(self, x: float, y: float, z: float, yaw_deg: float = 0.0) -> Mesh:
         """Dünya koordinatına taşınmış kopya (RD New / NAP metre); yaw pusula yönünde (M7)."""
         from pantarhei.placement import rotate_enu
 
@@ -298,7 +298,7 @@ def subdivide_facets(mesh: Mesh, spacing_m: float | None, include_ground: bool =
             pts.append(p)
             wts.append(w)
         n = mesh.facet_normal(name)
-        out[name] = FacetSamples(name, tuple(float(x) for x in n), mesh.facet_area_m2(name), np.concatenate(pts), np.concatenate(wts))
+        out[name] = FacetSamples(name, (float(n[0]), float(n[1]), float(n[2])), mesh.facet_area_m2(name), np.concatenate(pts), np.concatenate(wts))
     return out
 
 

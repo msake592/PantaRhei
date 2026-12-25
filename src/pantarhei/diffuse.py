@@ -72,7 +72,7 @@ def circumsolar_w_m2(dhi_w_m2, anisotropy, cos_theta, elevation_deg) -> np.ndarr
     return np.where(h > 0, cs, 0.0) * np.where(np.isnan(dhi_w_m2), np.nan, 1.0)
 
 
-def ground_reflected_w_m2(ghi_w_m2, ground_view: float, albedo: float = GRASS_ALBEDO) -> np.ndarray:
+def ground_reflected_w_m2(ghi_w_m2, ground_view: float | np.ndarray, albedo: float = GRASS_ALBEDO) -> np.ndarray:
     """Yerden yansıyan ışınım (W/m²): ρ·GHI·F_zemin."""
     if not 0.0 <= albedo <= 1.0:
         raise ValueError("albedo [0, 1] aralığında olmalı")

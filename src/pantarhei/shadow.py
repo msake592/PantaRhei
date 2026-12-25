@@ -19,7 +19,7 @@ Geometri ve birimler:
 - Azimut kuzeyden saat yönünde, derece (90 = doğu); yükseklik derece.
   Güneş'e doğru yatay birim vektör (doğu, kuzey) = (sin az, cos az).
 - Raster satırları GÜNEYE doğru artar (transform.e < 0); bu yüzden kuzeye
-  gitmek satır indisini azaltır. Dönüşüm `Raster._fractional_rowcol` ile
+  gitmek satır indisini azaltır. Dönüşüm `Raster.fractional_rowcol` ile
   tek yerde yapılır; elle satır/sütun işareti çevrilmez.
 
 Sayısal notlar (ayrıklaştırma):
@@ -50,6 +50,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from pantarhei.loaders.ahn import Raster
+from pantarhei.traversal import pixel_rates, ray_segments
 
 
 @dataclass(frozen=True)
@@ -132,7 +133,7 @@ def point_sunlit_step(
         inside = dsm.contains(px, py)
         inside = np.cumprod(inside, axis=1).astype(bool)  # kenara varınca dur
         inside &= d <= reach[idx][:, None]
-        row, col = dsm._fractional_rowcol(np.where(inside, px, x), np.where(inside, py, y))
+        row, col = dsm.fractional_rowcol(np.where(inside, px, x), np.where(inside, py, y))
         zs = dsm.values[np.floor(row).astype(int), np.floor(col).astype(int)]
         nan = inside & np.isnan(zs)
         missing += int(nan.sum())
@@ -275,26 +276,11 @@ def point_sunlit(
         sunlit[up] = True
         return PointShadow(sunlit=sunlit, missing_samples=0, max_ray_length_m=0.0)
 
-    row0, col0 = (float(v) for v in dsm._fractional_rowcol(x, y))
-    px_x, px_y = dsm.pixel_size_m
-    sign_x = 1.0 if dsm.transform.a > 0 else -1.0
-    sign_y = -1.0 if dsm.transform.e < 0 else 1.0  # kuzey -> satır azalır
+    row0, col0 = (float(v) for v in dsm.fractional_rowcol(x, y))
     tan_h_all = np.tan(np.radians(h[up]))
     reach_all = np.minimum((z_top - z) / tan_h_all, max_len)
-    a_all = np.radians(az[up])
-    # Yatay metre başına kesirli sütun/satır değişimi.
-    dcol_all = sign_x * np.sin(a_all) / px_x
-    drow_all = sign_y * np.cos(a_all) / px_y
-
-    def crossings(p0: float, dp: np.ndarray, n: int) -> np.ndarray:
-        """p0'dan dp hızıyla giden ışınların ilk n tamsayı sınırını kestiği t (m); yoksa inf."""
-        k = np.arange(n)[None, :]
-        with np.errstate(divide="ignore", invalid="ignore"):
-            first = np.where(dp > 0, np.floor(p0) + 1.0, np.ceil(p0) - 1.0)[:, None]
-            b = first + np.sign(dp)[:, None] * k
-            t = (b - p0) / dp[:, None]
-        t[(dp == 0)[:, None].repeat(n, axis=1)] = np.inf
-        return t
+    # Yatay metre başına kesirli satır/sütun değişimi.
+    drow_all, dcol_all = pixel_rates(dsm, np.radians(az[up]))
 
     missing = 0
     longest = 0.0
@@ -304,17 +290,9 @@ def point_sunlit(
         reach = reach_all[idx]
         longest = max(longest, float(reach.max()))
         dcol, drow = dcol_all[idx], drow_all[idx]
-        n_c = int(np.ceil(reach.max() * np.abs(dcol).max())) + 1
-        n_r = int(np.ceil(reach.max() * np.abs(drow).max())) + 1
-        t = np.concatenate(
-            [np.zeros((idx.size, 1)), crossings(col0, dcol, n_c), crossings(row0, drow, n_r)], axis=1
-        )
-        t.sort(axis=1)
-        t_in, t_out = t[:, :-1], t[:, 1:]
-        seg = (t_out > t_in) & (t_in < reach[:, None])  # sıfır uzunluk ve d_max sonrası atılır
-        t_mid = np.where(np.isfinite(t_out), 0.5 * (t_in + t_out), t_in)
-        c = np.floor(col0 + t_mid * dcol[:, None])
-        r = np.floor(row0 + t_mid * drow[:, None])
+        sg = ray_segments(row0, col0, drow, dcol, float(reach.max()))
+        t_in, r, c = sg.t_in, sg.row, sg.col
+        seg = (sg.t_out > t_in) & (t_in < reach[:, None])  # sıfır uzunluk ve d_max sonrası atılır
         inside = (r >= 0) & (r < rows) & (c >= 0) & (c < cols)
         inside = np.cumprod(inside, axis=1).astype(bool)  # kenara varınca dur (K-014)
         ok = seg & inside

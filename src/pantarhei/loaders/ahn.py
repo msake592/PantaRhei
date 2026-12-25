@@ -40,7 +40,7 @@ class Raster:
         x1, y1 = self.transform @ (cols, rows)
         return min(x0, x1), min(y0, y1), max(x0, x1), max(y0, y1)
 
-    def _fractional_rowcol(self, x, y) -> tuple[np.ndarray, np.ndarray]:
+    def fractional_rowcol(self, x, y) -> tuple[np.ndarray, np.ndarray]:
         """RD koordinatlarının kesirli (satır, sütun) değeri; skaler ya da dizi."""
         col, row = ~self.transform @ (np.asarray(x, dtype=float), np.asarray(y, dtype=float))
         return np.asarray(row), np.asarray(col)
@@ -59,7 +59,7 @@ class Raster:
         (en az ~200-300 m; 30 m bina, 10° güneş yüksekliğinde ~170 m gölge atar)
         varsa güvenlidir. Bkz. K-014.
         """
-        row, col = self._fractional_rowcol(x, y)
+        row, col = self.fractional_rowcol(x, y)
         rows, cols = self.values.shape
         inside = (np.floor(row) >= 0) & (np.floor(row) < rows) & (np.floor(col) >= 0) & (np.floor(col) < cols)
         return bool(inside) if inside.ndim == 0 else inside
@@ -77,7 +77,7 @@ class Raster:
                 f"({x}, {y}) raster penceresinin dışında; sınırlar: "
                 f"x [{x_min}, {x_max}), y ({y_min}, {y_max}]"
             )
-        row, col = self._fractional_rowcol(x, y)
+        row, col = self.fractional_rowcol(x, y)
         return int(np.floor(row)), int(np.floor(col))
 
     def xy(self, row: int, col: int) -> tuple[float, float]:
