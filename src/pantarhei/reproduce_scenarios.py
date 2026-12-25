@@ -175,7 +175,7 @@ def main(argv: list[str] | None = None) -> None:
 
     # Bugüne göre değişim (süre, %) ve konumlar arası oran (gölgeli / açık süre).
     today = results["today"]
-    for name, blk in results.items():
+    for blk in results.values():
         for site in SITE_KEYS:
             r, t = blk[site], today[site]
             r["first_face_days_change_pct"] = change_pct(r["_first_rate_years"], t["_first_rate_years"])

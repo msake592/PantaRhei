@@ -87,7 +87,7 @@ def load_material(path: Path = DEFAULT_MATERIAL) -> DamageMaterial:
         ea_sd_kj_mol=float(k["ea_sd_kj_mol"]),
         p=float(k["p"]),
         p_sd=float(k["p_sd"]),
-        band_nm=tuple(float(v) for v in lab["band_nm"]),
+        band_nm=(float(lab["band_nm"][0]), float(lab["band_nm"][1])),
         lab=tuple(LabPoint(float(pt["temp_c"]), float(pt["time_to_failure_h"]), float(pt["dose_mj_m2"])) for pt in lab["point"]),
         outdoor=dict(d.get("outdoor", {})),
     )
@@ -166,6 +166,8 @@ def failure_time_h(rate_per_h, threshold: float) -> float:
     r = np.asarray(rate_per_h, dtype=float)
     if np.isnan(r).any():
         return float("nan")
+    if threshold <= 0:  # eşik baştan aşılmış: süre 0 (0/0 bölmesini önler)
+        return 0.0
     cum = np.cumsum(r)
     k = int(np.searchsorted(cum, threshold))
     if k >= len(r):

@@ -99,7 +99,7 @@ def placement_face_points(p: Placement, face: Face, ground_z: float, spacing_m: 
 def _pixel_local_uv(dsm: Raster, p: Placement, reach_m: float):
     """Kutu çevresindeki piksellerin indisleri ve merkezlerinin yerel (u, w) koordinatı."""
     px = min(dsm.pixel_size_m)
-    row, col = dsm._fractional_rowcol(p.x, p.y)
+    row, col = dsm.fractional_rowcol(p.x, p.y)
     r = int(np.ceil(reach_m / px)) + 1
     rows = np.arange(int(np.floor(row)) - r, int(np.floor(row)) + r + 1)
     cols = np.arange(int(np.floor(col)) - r, int(np.floor(col)) + r + 1)

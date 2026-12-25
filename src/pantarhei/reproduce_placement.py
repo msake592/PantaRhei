@@ -261,7 +261,7 @@ def main(argv: list[str] | None = None) -> None:
     yaw_all = [Placement(c.x, c.y, float(yw), box, ped) for *_, c, _ in refined for yw in yaws]
     yaw_res = run(yaw_all, s.full_spacing_m)
     search_block: dict[str, list] = {"best": [], "worst": []}
-    for n, (label, lowest, i, c, sv) in enumerate(refined):
+    for n, (label, lowest, i, _c, sv) in enumerate(refined):
         fr = yaw_res[n * yaws.size : (n + 1) * yaws.size]
         fv = np.array([r.total_kwh for r in fr])
         k = int(np.nanargmin(fv) if lowest else np.nanargmax(fv))

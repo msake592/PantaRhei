@@ -170,7 +170,7 @@ def facet_geometry(
         svf = svf - ov.sky_blocked
         gnd = gnd - ov.ground_blocked
     g = PointGeometry(
-        fs.name, tuple(float(v) + 0.0 for v in normal), fs.area_m2, fs.points, svf, lit, beam, cos_t,
+        fs.name, (float(normal[0]) + 0.0, float(normal[1]) + 0.0, float(normal[2]) + 0.0), fs.area_m2, fs.points, svf, lit, beam, cos_t,
         miss_sky, miss_sun, weights_m2=fs.weights_m2, ground_view=gnd,
     )
     return g, lit_dsm

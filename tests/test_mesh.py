@@ -77,7 +77,7 @@ def test_placed_translates_and_rotates():
 
 @pytest.mark.parametrize("spacing", [None, 0.5, 0.25, 0.1])
 def test_subdivision_weights_sum_to_area(spacing):
-    for name, f in SHAPES.items():
+    for _name, f in SHAPES.items():
         m = f()
         for fs in subdivide_facets(m, spacing).values():
             assert fs.weights_m2.sum() == pytest.approx(fs.area_m2, rel=1e-12)

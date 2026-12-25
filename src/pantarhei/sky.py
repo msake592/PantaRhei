@@ -40,6 +40,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from pantarhei.loaders.ahn import Raster
+from pantarhei.traversal import pixel_rates, ray_segments
 
 
 @dataclass(frozen=True)
@@ -69,32 +70,11 @@ def horizon_dda(dsm: Raster, x: float, y: float, z: float, azimuth_deg) -> Horiz
     x_min, y_min, x_max, y_max = dsm.bounds
     reach = float(np.hypot(x_max - x_min, y_max - y_min))
 
-    row0, col0 = (float(v) for v in dsm._fractional_rowcol(x, y))
-    px_x, px_y = dsm.pixel_size_m
-    sign_x = 1.0 if dsm.transform.a > 0 else -1.0
-    sign_y = -1.0 if dsm.transform.e < 0 else 1.0  # kuzey -> satır azalır
-    a = np.radians(az)
-    dcol = sign_x * np.sin(a) / px_x
-    drow = sign_y * np.cos(a) / px_y
-
-    def crossings(p0: float, dp: np.ndarray, n: int) -> np.ndarray:
-        k = np.arange(n)[None, :]
-        with np.errstate(divide="ignore", invalid="ignore"):
-            first = np.where(dp > 0, np.floor(p0) + 1.0, np.ceil(p0) - 1.0)[:, None]
-            b = first + np.sign(dp)[:, None] * k
-            t = (b - p0) / dp[:, None]
-        t[(dp == 0)[:, None].repeat(n, axis=1)] = np.inf
-        return t
-
-    n_c = int(np.ceil(reach * np.abs(dcol).max())) + 1
-    n_r = int(np.ceil(reach * np.abs(drow).max())) + 1
-    t = np.concatenate([np.zeros((az.size, 1)), crossings(col0, dcol, n_c), crossings(row0, drow, n_r)], axis=1)
-    t.sort(axis=1)
-    t_in, t_out = t[:, :-1], t[:, 1:]
+    row0, col0 = (float(v) for v in dsm.fractional_rowcol(x, y))
+    drow, dcol = pixel_rates(dsm, np.radians(az))
+    sg = ray_segments(row0, col0, drow, dcol, reach)
+    t_in, t_out, r, c = sg.t_in, sg.t_out, sg.row, sg.col
     seg = (t_out > t_in) & np.isfinite(t_out)
-    t_mid = np.where(seg, 0.5 * (t_in + t_out), 0.0)
-    c = np.floor(col0 + t_mid * dcol[:, None])
-    r = np.floor(row0 + t_mid * drow[:, None])
     inside = (r >= 0) & (r < rows) & (c >= 0) & (c < cols)
     inside = np.cumprod(inside | ~seg, axis=1).astype(bool) & seg  # kenara varınca dur (K-014)
     zs = values[np.where(inside, r, 0).astype(int), np.where(inside, c, 0).astype(int)]

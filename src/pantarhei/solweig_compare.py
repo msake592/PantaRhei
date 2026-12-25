@@ -51,7 +51,7 @@ from __future__ import annotations
 
 import importlib.util
 from dataclasses import dataclass
-from functools import lru_cache
+from functools import lru_cache, cache
 from pathlib import Path
 
 import numpy as np
@@ -181,7 +181,7 @@ def umep_sun(times_utc: pd.DatetimeIndex, latitude_deg: float, longitude_deg: fl
     return 90.0 - out[:, 0], out[:, 1]
 
 
-@lru_cache(maxsize=None)
+@cache
 def _umep_module(relative: str):
     spec = importlib.util.find_spec("umep_solweig")
     if spec is None or not spec.submodule_search_locations:
@@ -191,6 +191,8 @@ def _umep_module(relative: str):
         )
     path = Path(list(spec.submodule_search_locations)[0]) / relative
     mod_spec = importlib.util.spec_from_file_location(f"_umep_{path.stem}", path)
+    if mod_spec is None or mod_spec.loader is None:
+        raise ImportError(f"umep-solweig modülü yüklenemedi: {path}")
     module = importlib.util.module_from_spec(mod_spec)
     mod_spec.loader.exec_module(module)
     return module

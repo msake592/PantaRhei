@@ -13,6 +13,7 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
 import pandas as pd
 import requests
@@ -57,7 +58,7 @@ def download_tmy(
     out_path = Path(out_path)
     if out_path.exists():
         return out_path
-    params = {
+    params: dict[str, Any] = {
         "lat": lat,
         "lon": lon,
         "usehorizon": int(use_horizon),
@@ -171,7 +172,7 @@ def download_series(
     out_path = Path(out_path)
     if out_path.exists():
         return out_path
-    params = {
+    params: dict[str, Any] = {
         "lat": lat,
         "lon": lon,
         "raddatabase": radiation_db,
