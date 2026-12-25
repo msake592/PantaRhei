@@ -81,6 +81,7 @@ src/pantarhei/
   reproduce_solar_validation.py  Güneş konumu doğrulama sayıları -> decisions/evidence/
   irradiance.py      Gölgesiz yüz ışınımı DNI·cosθ, W/m² (saat ortası; K-015)
   reproduce_unshaded_irradiance.py  Gölgesiz yıllık yüz ışınımı -> decisions/evidence/
+  traversal.py       Ortak tam piksel geçişi (Amanatides–Woo DDA): shadow.point_sunlit ve sky.horizon_dda
   shadow.py          Gölge: nokta ışını (DDA, K-022) + Ratti–Richens harita gölgesi (K-016; görünür Güneş, K-017)
   reproduce_shadow.py  Gölge tutarlılığı, adım yakınsaması, konum güneşlenmesi -> decisions/evidence/
   dose.py            Yıllık yüz dozu: 0,25 m ızgara, güneşli kesir, kWh/m² (K-018)
@@ -132,8 +133,8 @@ nesnenin gök payı, alan ortalaması + %5 alan süresi (`reproduce_shape`).
 K-033: M5/M8/M10/M11/şekil artık `sites.load_site_scene` ile M7'nin hizalı
 penceresini kullanır; eski 300 m konum pencereleri yalnız M4, M6, konum
 seçimi ve SOLWEIG SVF doğrulamasında.
-Yol haritasındaki taşlar bitti; review'dan kalanlar (DDA tekrarı ve küçük
-temizlikler) var, başlamadan kullanıcıya sor.
+Yol haritasındaki taşlar ve review maddeleri bitti; yeni iş için önce
+kullanıcıya sor.
 
 ## Kurulum, test, çalıştırma
 
@@ -144,6 +145,7 @@ pip install -e ".[dev]"          # numpy, pandas, requests, rasterio, pyproj + p
 pip install -c requirements-lock.txt -e ".[dev,viz]"   # kanıtın denetlendiği sabit sürümler (Python 3.13)
 pytest                           # çevrimdışı testler (-m 'not network' varsayılan)
 pytest -m network                # (varsa) internet gerektiren testler
+pip install ruff mypy && ruff check src tests && mypy   # lint + tip denetimi (pyproject'te ayarlı; betikler mypy dışında)
 python -m pantarhei.fetch        # PVGIS TMY + AHN + M10 Florida (ERA5 2016 + TMY) (--half-size 300, M7 haritası --map-half-size 360) -> data/raw (ağ gerekir)
 python -m pantarhei.reproduce_site_selection   # konum seçimi sayıları -> decisions/evidence/
 python -m pantarhei.reproduce_solar_validation # güneş konumu doğrulaması -> decisions/evidence/ (pvlib gerekir)

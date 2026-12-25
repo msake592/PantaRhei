@@ -52,6 +52,7 @@ select = ["E", "F", "W", "B", "UP"]
 ignore = ["E501", "E731", "B008", "B905"]
 
 [tool.mypy]
+files = ["src/pantarhei"]
 ignore_missing_imports = true
 check_untyped_defs = false
 warn_unused_ignores = true
@@ -59,5 +60,19 @@ warn_unused_ignores = true
 # Betikler (reproduce_*, figures, viz) henüz tip temizliği yapılmadı (~50
 # açıklama düzeyi bulgu, hata değil); çekirdek modüller temiz tutulur.
 [[tool.mypy.overrides]]
-module = ["pantarhei.reproduce_*", "pantarhei.figures", "pantarhei.viz"]
+module = [
+    "pantarhei.figures", "pantarhei.viz",
+    "pantarhei.reproduce_annual_dose",
+    "pantarhei.reproduce_climate",
+    "pantarhei.reproduce_damage",
+    "pantarhei.reproduce_placement",
+    "pantarhei.reproduce_scenarios",
+    "pantarhei.reproduce_shadow",
+    "pantarhei.reproduce_shape",
+    "pantarhei.reproduce_site_selection",
+    "pantarhei.reproduce_solar_validation",
+    "pantarhei.reproduce_solweig",
+    "pantarhei.reproduce_sunshine",
+    "pantarhei.reproduce_unshaded_irradiance",
+]
 ignore_errors = true
