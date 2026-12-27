@@ -89,6 +89,7 @@ src/pantarhei/
   solweig_compare.py SOLWEIG (UMEP) Güneşi ve gölge maskesi sarmalayıcıları, isteğe bağlı [solweig] (K-020)
   reproduce_solweig.py  M6 çapraz doğrulama: zemin piksellerinde yıllık yatay doğrudan -> decisions/evidence/
   placement.py       M7: döndürülmüş kutu, taban maskeleme (DSM → DTM), geçerlilik, TOML girdi (K-023)
+  region.py          Bölge ayarı (configs/regions/*.toml): merkez, harita alanı, AHN penceresi; bölge başına ham veri klasörü (K-034)
   sites.py           İki sabit konumun ortak sahnesi: hizalı pencere, taban maskeleme, cisimsiz varyant (K-033)
   reproduce_placement.py  M7 doz haritası, tarama–tam hatası, ince arama + yönelim -> decisions/evidence/
   sky.py             M8: yüz noktası SVF'si (DDA ufuk profili + kapalı form integral, K-024)
@@ -112,7 +113,7 @@ src/pantarhei/
   shape.py           Nesne şekli: kendi gölgesi + nesnenin gök/zemin görüş payı -> PointGeometry (K-032)
   reproduce_shape.py  3 şekil × 2 konum gevrekleşme süresi (alan ort. + %5 alan), kutu eşdeğerliği, yakınsama -> decisions/evidence/shape.json
 docs/figures/        README görselleri (commit'li; python -m pantarhei.figures ile yeniden üretilir)
-configs/             Girdi dosyaları (m7_placement.toml: kutu, harita alanı, arama; materials/: M10 malzeme verisi, kaynaklı; climate/: M11 KNMI'23 temel rakamları)
+configs/             Girdi dosyaları (regions/: bölgeler; m7_placement.toml: kutu, harita alanı, arama; materials/: M10 malzeme verisi, kaynaklı; climate/: M11 KNMI'23 temel rakamları)
 tests/               pytest testleri (varsayılan olarak çevrimdışı)
 decisions/           README.md: tek, kısa karar kaydı (kesinleşmiş + açık sorular); m8_decisions.md: M8 seçenekleri
   test_sonuclari.md  Test ve doğrulama sonuçları günlüğü (her taşta en alta yeni bölüm eklenir)
@@ -147,6 +148,7 @@ pytest                           # çevrimdışı testler (-m 'not network' vars
 pytest -m network                # (varsa) internet gerektiren testler
 pip install ruff mypy && ruff check src tests && mypy   # lint + tip denetimi (pyproject'te ayarlı; betikler mypy dışında)
 python -m pantarhei.fetch        # PVGIS TMY + AHN + M10 Florida (ERA5 2016 + TMY) (--half-size 300, M7 haritası --map-half-size 360) -> data/raw (ağ gerekir)
+python -m pantarhei.fetch --region configs/regions/valkenburg.toml   # yalnız o bölge -> data/raw/<bölge>/; sonra reproduce_placement --region ... -> outputs/<bölge>/
 python -m pantarhei.reproduce_site_selection   # konum seçimi sayıları -> decisions/evidence/
 python -m pantarhei.reproduce_solar_validation # güneş konumu doğrulaması -> decisions/evidence/ (pvlib gerekir)
 python -m pantarhei.reproduce_unshaded_irradiance # gölgesiz yüz ışınımı -> decisions/evidence/

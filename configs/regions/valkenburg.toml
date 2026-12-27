@@ -1,0 +1,8 @@
+# İkinci bölge: genellemenin denemesi (tepelik arazi, Limburg).
+[region]
+key = "valkenburg"
+name = "Valkenburg, Limburg"
+lat = 50.8630
+lon = 5.8310
+width_m = 100.0
+height_m = 150.0

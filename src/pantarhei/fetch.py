@@ -2,6 +2,7 @@
 
 Kullanım:
     python -m pantarhei.fetch [--out data/raw] [--half-size 300] [--map-half-size 360]
+    python -m pantarhei.fetch --region configs/regions/<bölge>.toml
 
 İndirilenler (dosya zaten varsa yeniden indirilmez):
 - PVGIS TMY, iki aday konumun orta noktası için, usehorizon=0 ve 1
@@ -10,6 +11,9 @@ Kullanım:
   penceresi (kenar = 2 × map-half-size; anahtar `harita`, K-023)
 - M10 Florida doğrulaması (K-028): Homestead için PVGIS-ERA5 2016 saatlik
   seri (yatay + iki eksenli) ve PVGIS TMY (nem, uzun dalga, basınç)
+
+`--region` ile yalnız o bölgenin TMY'si ve AHN penceresi, bölgenin kendi
+klasörüne iner (`data/raw/<bölge>/`; pilot bölgede `data/raw/`).
 """
 from __future__ import annotations
 
@@ -19,6 +23,7 @@ from pathlib import Path
 from pantarhei.config import FLORIDA_KEY, FLORIDA_LAT, FLORIDA_LON, FLORIDA_YEAR, MAP_WINDOW_KEY, SITES, map_center_rd
 from pantarhei.loaders import ahn, pvgis
 from pantarhei.paths import ensure_repo_root
+from pantarhei.region import Region, load_region
 
 
 def tmy_path(out: Path, use_horizon: bool) -> Path:
@@ -51,6 +56,24 @@ def ahn_path(out: Path, site_key: str, coverage: str, half_size_m: float) -> Pat
     return out / f"ahn_{coverage}_{site_key}_{int(half_size_m)}m.tif"
 
 
+def fetch_region(raw: Path, region: Region) -> None:
+    """Bir bölgenin AHN penceresi ve PVGIS TMY'si (usehorizon=0), kendi klasörüne."""
+    out = region.raw_dir(raw)
+    x, y = region.center_rd
+    print(f"{region.name}: RD x={x:.1f}, y={y:.1f} -> {out}")
+    for coverage in ahn.COVERAGES:
+        path = ahn.download_window(
+            coverage, x, y, region.window_half_size_m,
+            ahn_path(out, MAP_WINDOW_KEY, coverage, region.window_half_size_m),
+        )
+        raster = ahn.load_raster(path)
+        print(f"  {coverage}: veri yok %{100 * raster.missing_fraction():.1f} (su, bina altı ya da ülke dışı) -> {path}")
+    path = pvgis.download_tmy(region.lat, region.lon, False, tmy_path(out, False))
+    tmy = pvgis.load_tmy(path)
+    missing = {k: v for k, v in tmy.missing_counts().items() if v}
+    print(f"  TMY: {len(tmy.data)} saat, kaynak {tmy.radiation_db}, eksik değer: {missing or 'yok'} -> {path}")
+
+
 def main(argv: list[str] | None = None) -> None:
     ensure_repo_root()
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -67,7 +90,11 @@ def main(argv: list[str] | None = None) -> None:
         default=360.0,
         help="M7 harita penceresinin yarı kenarı, metre (harita alanı + ≥ 250 m tampon)",
     )
+    parser.add_argument("--region", type=Path, help="yalnız bu bölge dosyasının verisini indir")
     args = parser.parse_args(argv)
+    if args.region:
+        fetch_region(args.out, load_region(args.region))
+        return
 
     # PVGIS çözünürlüğü kilometre ölçeğinde; 85 m aralıklı iki konum için tek TMY yeterli.
     lat = sum(s.lat for s in SITES.values()) / len(SITES)

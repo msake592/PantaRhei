@@ -2,6 +2,7 @@
 
 Kullanım:
     python -m pantarhei.reproduce_placement [--config configs/m7_placement.toml]
+        [--region configs/regions/<bölge>.toml]
         [--raw data/raw] [--out decisions/evidence/placement.json]
         [--map-out outputs/m7] [--workers N]
 
@@ -47,15 +48,17 @@ from pathlib import Path
 import numpy as np
 
 from pantarhei import fetch
-from pantarhei.config import MAP_WINDOW_KEY, SITES, map_center_rd
+from pantarhei.config import MAP_WINDOW_KEY, SITES
 from pantarhei.dose import BOX
 from pantarhei.irradiance import TMY_OFFSET_MINUTES
 from pantarhei.loaders import pvgis
 from pantarhei.loaders.ahn import load_raster
 from pantarhei.paths import ensure_repo_root, input_evidence
 from pantarhei.placement import DOSE_FACES, Placement, PlacementDose, evaluate_many, load_config
+from pantarhei.region import load_region
 from pantarhei.solar import tmy_solar_position
 
+PILOT_KEY = "utrecht"
 FACE_KEYS = tuple(f.key for f in DOSE_FACES)
 
 
@@ -124,21 +127,28 @@ def main(argv: list[str] | None = None) -> None:
     ensure_repo_root()
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--config", type=Path, default=Path("configs/m7_placement.toml"))
+    parser.add_argument("--region", type=Path, help="bölge dosyası; verilmezse [map] region")
     parser.add_argument("--raw", type=Path, default=Path("data/raw"))
-    parser.add_argument("--out", type=Path, default=Path("decisions/evidence/placement.json"))
-    parser.add_argument("--map-out", type=Path, default=Path("outputs/m7"))
+    parser.add_argument("--out", type=Path, help="varsayılan: pilot bölgede decisions/evidence/placement.json, diğerlerinde outputs/<bölge>/placement.json")
+    parser.add_argument("--map-out", type=Path, help="varsayılan: outputs/m7 ya da outputs/<bölge>")
     parser.add_argument("--workers", type=int, default=os.cpu_count() or 1)
     args = parser.parse_args(argv)
     t_all = time.perf_counter()
 
-    cfg = load_config(args.config)
-    m, s = cfg.map, cfg.search
-    tmy_path = fetch.tmy_path(args.raw, False)
-    dsm_path = fetch.ahn_path(args.raw, MAP_WINDOW_KEY, "dsm_05m", m.window_half_size_m)
-    dtm_path = fetch.ahn_path(args.raw, MAP_WINDOW_KEY, "dtm_05m", m.window_half_size_m)
+    cfg = load_config(args.config, load_region(args.region) if args.region else None)
+    m, s, region = cfg.map, cfg.search, cfg.region
+    # Pilot dışı bölge, Utrecht'in commit'li kanıtının üstüne yazmasın.
+    pilot = region.key == PILOT_KEY
+    out = args.out or (Path("decisions/evidence/placement.json") if pilot else Path("outputs") / region.key / "placement.json")
+    map_out = args.map_out or (Path("outputs/m7") if pilot else Path("outputs") / region.key)
+    raw = region.raw_dir(args.raw)
+    print(f"bölge: {region.name}")
+    tmy_path = fetch.tmy_path(raw, False)
+    dsm_path = fetch.ahn_path(raw, MAP_WINDOW_KEY, "dsm_05m", m.window_half_size_m)
+    dtm_path = fetch.ahn_path(raw, MAP_WINDOW_KEY, "dtm_05m", m.window_half_size_m)
     missing = [p for p in (tmy_path, dsm_path, dtm_path) if not p.exists()]
     if missing:
-        raise SystemExit(f"Eksik veri: {missing}. Önce: python -m pantarhei.fetch")
+        raise SystemExit(f"Eksik veri: {missing}. Önce: python -m pantarhei.fetch{'' if pilot else f' --region {args.region}'}")
     tmy = pvgis.load_tmy(tmy_path).data
     dsm, dtm = load_raster(dsm_path), load_raster(dtm_path)
 
@@ -148,8 +158,7 @@ def main(argv: list[str] | None = None) -> None:
     if buffer_m < m.min_buffer_m:
         raise SystemExit(f"Tampon {buffer_m:.0f} m < {m.min_buffer_m:.0f} m (K-014); pencereyi büyütün")
 
-    lat = sum(v.lat for v in SITES.values()) / len(SITES)
-    lon = sum(v.lon for v in SITES.values()) / len(SITES)
+    lat, lon = region.lat, region.lon
     sun = tmy_solar_position(tmy.index, lat, lon, TMY_OFFSET_MINUTES)
     dni = tmy["dni_w_m2"].to_numpy()
     h, az = sun.apparent_elevation_deg, sun.azimuth_deg
@@ -288,12 +297,12 @@ def main(argv: list[str] | None = None) -> None:
     print(f"arama: {t_search:.0f} s; en iyi {best['total_kwh']}, en kötü {worst_pl['total_kwh']} kWh/yıl")
 
     # Harita GeoTIFF (git dışı).
-    args.map_out.mkdir(parents=True, exist_ok=True)
+    map_out.mkdir(parents=True, exist_ok=True)
     try:
         import rasterio
         from rasterio.transform import from_origin
 
-        tif = args.map_out / "placement_map.tif"
+        tif = map_out / "placement_map.tif"
         bands = [total] + [faces[k] for k in FACE_KEYS]
         with rasterio.open(
             tif, "w", driver="GTiff", width=gx.size, height=gy.size, count=len(bands), dtype="float32",
@@ -303,7 +312,7 @@ def main(argv: list[str] | None = None) -> None:
             for b, arr in enumerate(bands, start=1):
                 dst.write(arr.reshape(gy.size, gx.size).astype("float32"), b)
             dst.descriptions = ("box_total_kwh",) + tuple(f"{k}_kwh_m2" for k in FACE_KEYS)
-        np.savez_compressed(args.map_out / "placement_map.npz", x=gx, y=gy,
+        np.savez_compressed(map_out / "placement_map.npz", x=gx, y=gy,
                             total=total.reshape(gy.size, gx.size),
                             **{k: v.reshape(gy.size, gx.size) for k, v in faces.items()})
         print(f"harita -> {tif}")
@@ -318,7 +327,7 @@ def main(argv: list[str] | None = None) -> None:
             "box_m": [box.length_ew_m, box.width_ns_m, box.height_m],
             "pedestal_m": ped,
             "default_box": box == BOX,
-            "map_window_center_rd": list(map_center_rd()),
+            "map_window_center_rd": list(region.center_rd),
             "map_window_half_size_m": m.window_half_size_m,
             "tmy_file": tmy_path.name,
             "tmy_sha256": _sha(tmy_path),
@@ -334,9 +343,9 @@ def main(argv: list[str] | None = None) -> None:
         "search": search_block,
         "summary": summary,
     }
-    args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(evidence, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
-    print(f"kanıt -> {args.out} ({time.perf_counter() - t_all:.0f} s)")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(evidence, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
+    print(f"kanıt -> {out} ({time.perf_counter() - t_all:.0f} s)")
 
 
 if __name__ == "__main__":

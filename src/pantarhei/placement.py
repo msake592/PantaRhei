@@ -41,12 +41,14 @@ Birimler: metre (RD New, NAP), derece, kWh/m² (yüz), kWh/yıl (kutu toplamı
 from __future__ import annotations
 
 from dataclasses import dataclass, field, replace
+from pathlib import Path
 
 import numpy as np
 
 from pantarhei.dose import BOX, Box, FaceDose, dose_from_points, face_sample_points
 from pantarhei.irradiance import BOX_FACES, Face
 from pantarhei.loaders.ahn import Raster
+from pantarhei.region import Region, load_region
 
 GROUND_MAX_HEIGHT_M = 0.5  # DSM − DTM bundan küçükse piksel "zemin" (K-020)
 VALIDITY_MARGIN_M = 0.25  # geçerlilik denetimi için taban genişletmesi
@@ -285,11 +287,17 @@ class PlacementConfig:
     map: MapConfig
     search: SearchConfig
     placements: tuple[tuple[str, Placement], ...]  # adlandırılmış tek yerleşimler
+    region: Region
 
 
-def load_config(path) -> PlacementConfig:
+def load_config(path, region: Region | None = None) -> PlacementConfig:
     """TOML girdi dosyasını okur. `[[placement]]` girdisi `site` (config.SITES anahtarı)
-    ya da `x`, `y` ile verilir; `yaw_deg` isteğe bağlı."""
+    ya da `x`, `y` ile verilir; `yaw_deg` isteğe bağlı.
+
+    Harita alanı ve penceresi bölgeden gelir: `region` verilmişse o, yoksa
+    [map] `region` dosyası (repo köküne göre yol). Bölge açıkça verilmişse
+    alanın dışında kalan adlandırılmış yerleşimler alınmaz.
+    """
     import tomllib
 
     from pantarhei.config import SITES
@@ -304,7 +312,14 @@ def load_config(path) -> PlacementConfig:
     )
     pedestal = float(b.get("pedestal_m", 0.0))
     m = raw["map"]
-    map_cfg = MapConfig(**{k: float(v) for k, v in m.items()})
+    override = region is not None
+    if region is None:
+        region = load_region(Path(path).resolve().parents[1] / m["region"])
+    x0, y0, x1, y1 = region.extent_rd
+    grid = {k: float(v) for k, v in m.items() if k != "region"}
+    map_cfg = MapConfig(
+        x0, x1, y0, y1, window_half_size_m=region.window_half_size_m, min_buffer_m=region.min_buffer_m, **grid
+    )
     search = SearchConfig(**raw.get("search", {}))
     named = []
     for i, e in enumerate(raw.get("placement", [])):
@@ -314,5 +329,7 @@ def load_config(path) -> PlacementConfig:
         else:
             x, y = float(e["x"]), float(e["y"])
             name = e.get("name", f"yerlesim_{i}")
+        if override and not region.contains(x, y):
+            continue
         named.append((name, Placement(x, y, float(e.get("yaw_deg", 0.0)), box, pedestal)))
-    return PlacementConfig(box, pedestal, map_cfg, search, tuple(named))
+    return PlacementConfig(box, pedestal, map_cfg, search, tuple(named), region)

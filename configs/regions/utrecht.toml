@@ -1,0 +1,12 @@
+# Pilot bölge (K-009, K-023). Yeni bölge = bu dosyanın bir kopyası; kod değişmez.
+# Merkez WGS84 (derece); RD New karşılığı AHN'nin 0,5 m ızgarasına yuvarlanır.
+[region]
+key = "utrecht"
+name = "Utrecht, Leidsche Rijn / Grauwaart"
+lat = 52.094739849999996   # iki aday konumun orta noktası (config.SITES); kanıtla birebir aynı kalsın
+lon = 5.0600915
+width_m = 100.0     # harita alanı, doğu-batı
+height_m = 150.0    # harita alanı, kuzey-güney
+window_half_size_m = 360.0  # AHN penceresi yarı kenarı
+min_buffer_m = 250.0        # K-014: pencere kenarı açık gökyüzü, tampon şart
+raw_subdir = ""     # pilot veri data/raw kökünde kalır (M4–M11 oradan okur); diğer bölgelerde yazma

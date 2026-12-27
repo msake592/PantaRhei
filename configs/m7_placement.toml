@@ -8,14 +8,9 @@ height_m = 1.5
 pedestal_m = 0.0   # kaide yüksekliği (dolu blok, kutuyla aynı izdüşüm)
 
 [map]
-# İki aday konumu (K-009) kapsayan dikdörtgen; orta nokta ~(132584, 456327).
-x_min = 132534.0
-x_max = 132634.0
-y_min = 456252.0
-y_max = 456402.0
+# Alan ve pencere bölge dosyasından gelir; --region ile başka bölge seçilir.
+region = "configs/regions/utrecht.toml"
 grid_m = 2.0
-window_half_size_m = 360.0   # harita penceresi, iki konumun orta noktasında
-min_buffer_m = 250.0         # K-014: kenar açık gökyüzü, tampon şart
 
 [search]
 n_candidates = 5
