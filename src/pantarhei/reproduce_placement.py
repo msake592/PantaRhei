@@ -21,6 +21,9 @@ Yöntem (K-023: 1A iki aşamalı harita, 2A toplam dozu en aza indirme, 3A
    `min_separation_m`); her kümenin çevresinde ince ızgara (tarama);
    kümenin en iyisi tam hesapla [0, 180) yönelimlerinde (`yaw_step_deg`).
    Toplam doz 180° dönüşte değişmez (yüz adları yer değiştirir).
+   Yasaklı zemindeki (su, ray, araç yolu, bina; `ground`) ya da zemini
+   bilinmeyen yerleşimler hiçbir aşamada seçilmez. Harita, yüzdelikler ve
+   elle verilen konumlar bundan etkilenmez; onların yalnız durumu yazılır.
 5. Tutarlılık: aynı konumda tam hesap M5 kanıtıyla (`annual_dose.json`)
    karşılaştırılır. Fark iki kaynaktan gelir: harita penceresi AHN ızgarasına
    hizalı, M5 pencereleri hizasız (PDOK en yakın komşu yeniden örnekler,
@@ -42,11 +45,12 @@ import hashlib
 import json
 import os
 import time
+from collections import Counter
 from pathlib import Path
 
 import numpy as np
 
-from pantarhei import fetch
+from pantarhei import fetch, ground
 from pantarhei.config import MAP_WINDOW_KEY, SITES, map_center_rd
 from pantarhei.dose import BOX
 from pantarhei.irradiance import TMY_OFFSET_MINUTES
@@ -120,6 +124,11 @@ def pick_clusters(xs, ys, values, n: int, min_sep: float, lowest: bool) -> list[
     return chosen
 
 
+def allowed_only(values, allowed) -> np.ndarray:
+    """Seçim için değerler: izin verilmeyen yerleşim NaN olur (0 değil)."""
+    return np.where(np.asarray(allowed, dtype=bool), np.asarray(values, dtype=float), np.nan)
+
+
 def main(argv: list[str] | None = None) -> None:
     ensure_repo_root()
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -127,6 +136,7 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--raw", type=Path, default=Path("data/raw"))
     parser.add_argument("--out", type=Path, default=Path("decisions/evidence/placement.json"))
     parser.add_argument("--map-out", type=Path, default=Path("outputs/m7"))
+    parser.add_argument("--ground-rules", type=Path, default=ground.DEFAULT_RULES)
     parser.add_argument("--workers", type=int, default=os.cpu_count() or 1)
     args = parser.parse_args(argv)
     t_all = time.perf_counter()
@@ -157,6 +167,14 @@ def main(argv: list[str] | None = None) -> None:
 
     def run(ps: list[Placement], spacing):
         return evaluate_many(dsm, dtm, ps, dni, h, az, spacing, workers=args.workers)
+
+    # Yasaklı zemin: pencere, ince arama ve döndürülmüş taban için pay bırakır.
+    rules = ground.load_rules(args.ground_rules)
+    pad = s.refine_half_m + float(np.hypot(box.length_ew_m, box.width_ns_m)) / 2 + 1.0
+    bgt_window = ground.load_or_download((m.x_min - pad, m.y_min - pad, m.x_max + pad, m.y_max + pad), args.raw / "bgt")
+
+    def allowed(ps: list[Placement]) -> np.ndarray:
+        return np.array([ground.check_ground(p, bgt_window, rules).status == ground.NOT_BANNED for p in ps])
 
     # 1. Harita (tarama).
     gx = np.arange(m.x_min, m.x_max + 1e-9, m.grid_m)
@@ -195,6 +213,20 @@ def main(argv: list[str] | None = None) -> None:
         "buffer_m": _r(buffer_m),
     }
     print(f"harita: {total.size} nokta, {valid.sum()} geçerli, {t_map:.0f} s")
+    checks = [ground.check_ground(r.placement, bgt_window, rules) for r in grid]
+    ok_ground = np.array([c.status == ground.NOT_BANNED for c in checks])
+    ban_reasons = Counter(reason for c in checks for reason in c.reasons)
+    ground_block = {
+        "rules_sha256": _sha(args.ground_rules),
+        "n_excluded": int((~ok_ground).sum()),
+        "n_valid_excluded": int((valid & ~ok_ground).sum()),
+        "n_valid_allowed": int((valid & ok_ground).sum()),
+        "reasons": dict(sorted(ban_reasons.items())),
+        "allowed_sha256": hashlib.sha256(np.packbits(ok_ground).tobytes()).hexdigest(),
+    }
+    print(f"zemin: geçerli noktaların {ground_block['n_valid_excluded']} tanesi yasaklı, aramaya {ground_block['n_valid_allowed']} nokta girer")
+    if not ground_block["n_valid_allowed"]:
+        raise SystemExit("Haritada yasaklı olmayan geçerli nokta yok; arama yapılamaz")
 
     # 2. Konumların (ve adlandırılmış yerleşimlerin) haritadaki yeri; tarama ve tam hesap.
     named = list(cfg.placements)
@@ -204,7 +236,9 @@ def main(argv: list[str] | None = None) -> None:
     m5 = json.loads(m5_path.read_text()) if m5_path.exists() else None
     placements_block = {}
     for (name, p), rs, rf in zip(named, scr, full):
-        blk = {"screen": _pd_summary(rs), "full": _pd_summary(rf)}
+        gc = ground.check_ground(p, bgt_window, rules)
+        blk = {"screen": _pd_summary(rs), "full": _pd_summary(rf),
+               "ground": {"status": gc.status, "reasons": list(gc.reasons)}}
         if rs.check.valid:
             blk["map_percentile_screen"] = _r(100.0 * np.mean(tv <= rs.total_kwh), 1)
             blk["screen_error_pct"] = _r(100 * (rs.total_kwh / rf.total_kwh - 1), 2)
@@ -247,28 +281,35 @@ def main(argv: list[str] | None = None) -> None:
     offs = np.arange(-s.refine_half_m, s.refine_half_m + 1e-9, s.refine_step_m)
     yaws = np.arange(0.0, 180.0, s.yaw_step_deg)
     seeds = [(label, lowest, i) for label, lowest in (("best", True), ("worst", False))
-             for i in pick_clusters(xs, ys, total, s.n_candidates, s.min_separation_m, lowest)]
+             for i in pick_clusters(xs, ys, allowed_only(total, ok_ground), s.n_candidates, s.min_separation_m, lowest)]
     n_sub = offs.size**2
     sub_all = [Placement(float(xs[i] + dx), float(ys[i] + dy), 0.0, box, ped)
                for _, _, i in seeds for dy in offs for dx in offs]
     sub_res = run(sub_all, None)
+    sub_ok = allowed(sub_all)
     refined = []
     for n, (label, lowest, i) in enumerate(seeds):
         sr = sub_res[n * n_sub : (n + 1) * n_sub]
         sv = np.array([r.total_kwh for r in sr])
-        j = int(np.nanargmin(sv) if lowest else np.nanargmax(sv))  # tohum geçerli, en az bir sonlu değer var
-        refined.append((label, lowest, i, sr[j].placement, sv))
-    yaw_all = [Placement(c.x, c.y, float(yw), box, ped) for *_, c, _ in refined for yw in yaws]
+        sel = allowed_only(sv, sub_ok[n * n_sub : (n + 1) * n_sub])
+        j = int(np.nanargmin(sel) if lowest else np.nanargmax(sel))  # tohum geçerli ve serbest, en az bir sonlu değer var
+        refined.append((label, lowest, i, sr[j].placement, sv, sel))
+    yaw_all = [Placement(c.x, c.y, float(yw), box, ped) for _, _, _, c, _, _ in refined for yw in yaws]
     yaw_res = run(yaw_all, s.full_spacing_m)
+    yaw_ok = allowed(yaw_all)
     search_block: dict[str, list] = {"best": [], "worst": []}
-    for n, (label, lowest, i, _c, sv) in enumerate(refined):
+    for n, (label, lowest, i, _c, sv, sel) in enumerate(refined):
         fr = yaw_res[n * yaws.size : (n + 1) * yaws.size]
         fv = np.array([r.total_kwh for r in fr])
-        k = int(np.nanargmin(fv) if lowest else np.nanargmax(fv))
+        yok = yaw_ok[n * yaws.size : (n + 1) * yaws.size]
+        fsel = allowed_only(fv, yok)
+        k = int(np.nanargmin(fsel) if lowest else np.nanargmax(fsel))
         search_block[label].append({
             "coarse": {"x": _r(xs[i], 2), "y": _r(ys[i], 2), "screen_kwh": _r(total[i])},
-            "refined_screen_kwh": _r(np.nanmin(sv) if lowest else np.nanmax(sv)),
+            "refined_screen_kwh": _r(np.nanmin(sel) if lowest else np.nanmax(sel)),
             "refine_valid": int(np.isfinite(sv).sum()),
+            "refine_allowed": int(np.isfinite(sel).sum()),
+            "yaw_excluded_deg": [float(yw) for yw, v, a in zip(yaws, fv, yok) if np.isfinite(v) and not a],
             "yaw_full_kwh": {f"{yw:g}": _r(v) for yw, v in zip(yaws, fv)},
             "yaw_spread_pct": _r(100 * (np.nanmax(fv) / np.nanmin(fv) - 1), 2),
             "chosen": _pd_summary(fr[k]),
@@ -305,6 +346,7 @@ def main(argv: list[str] | None = None) -> None:
             dst.descriptions = ("box_total_kwh",) + tuple(f"{k}_kwh_m2" for k in FACE_KEYS)
         np.savez_compressed(args.map_out / "placement_map.npz", x=gx, y=gy,
                             total=total.reshape(gy.size, gx.size),
+                            ground_allowed=ok_ground.reshape(gy.size, gx.size),
                             **{k: v.reshape(gy.size, gx.size) for k, v in faces.items()})
         print(f"harita -> {tif}")
     except Exception as exc:  # pragma: no cover - yalnız çıktı dosyası
@@ -329,6 +371,7 @@ def main(argv: list[str] | None = None) -> None:
             "input_evidence_sha256": input_evidence(m5_path),
         },
         "map": map_block,
+        "ground": ground_block,
         "placements": placements_block,
         "screen_vs_full": rank_blocks,
         "search": search_block,
