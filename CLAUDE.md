@@ -76,7 +76,7 @@ src/pantarhei/
   loaders/pvgis.py   PVGIS TMY ve saatlik seri (seriescalc, ERA5) indirme ve okuma
   loaders/ahn.py     AHN DSM/DTM (0,5 m, RD New) indirme ve okuma
   loaders/bgt.py     BGT zemin sınıfları (su, bina, ray, yol; PDOK) indirme ve okuma
-  ground.py          Yasaklı zemin kuralı: taban su, ray, araç yolu ya da binaya değiyor mu (configs/ground_bans.toml)
+  ground.py          Yasaklı zemin kuralı: taban su, ray, araç yolu ya da binaya değiyor mu (configs/ground_bans.toml); M7 araması yasaklı yer önermez
   horizon.py         DSM üzerinde 360° ufuk açısı taraması (konum seçimi metriği)
   reproduce_site_selection.py  Konum seçimi sayılarını yeniden üretir -> decisions/evidence/
   solar.py           Güneş yükseklik/azimut (NOAA/Meeus, UTC, derece; K-013)
@@ -179,7 +179,7 @@ Ayrı bir build adımı yoktur (saf Python paketi); "build" doğrulaması
 geçmeden bitmiş sayılmaz.
 
 Ağ gerektirenler: PVGIS (`re.jrc.ec.europa.eu`) ve PDOK/AHN
-indirmeleri. Testler bunlara dokunmaz; ağ olmadan çalışan testler
+indirmeleri, BGT (`api.pdok.nl`; M7 araması yoksa indirir). Testler bunlara dokunmaz; ağ olmadan çalışan testler
 sahte/küçük yerel veriyle yazılır (örn. `tests/test_ahn.py` küçük
 GeoTIFF üretir). İndirme gerektiren bir şeye erişilemiyorsa uydurma,
 mock'lama ya da tahmin yapma; neyin eksik olduğunu söyle.

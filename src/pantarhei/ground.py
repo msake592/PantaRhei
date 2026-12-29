@@ -11,7 +11,8 @@
 Kural `configs/ground_bans.toml` dosyasındadır, kodda sınıf adı yoktur. Taban,
 döndürülmüş dikdörtgenin tam geometrisiyle denetlenir (piksele yuvarlama yok).
 Yükseklik denetiminden (`placement.check_site`) bağımsızdır ve doz hesabını
-değiştirmez.
+değiştirmez. Otomatik arama (`reproduce_placement`) yalnız "yasak değil"
+yerleşimleri önerir; elle verilen konum engellenmez, sonucu yazılır.
 
 Yer altındaki kayıtlar (seviye < 0, ör. tünel) sayılmaz. Üst geçit altındaki
 ve üstündeki zemin ayırt edilmez: seviye ≥ 0 olan her yasaklı zemin geçerlidir.
@@ -22,6 +23,7 @@ Kullanım (repo kökünden; BGT penceresi yoksa indirir, ağ gerekir):
 from __future__ import annotations
 
 import argparse
+import math
 import tomllib
 from dataclasses import dataclass
 from pathlib import Path
@@ -110,6 +112,14 @@ def check_ground(p: Placement, window: GroundWindow, rules: dict[str, BanRule]) 
     return GroundCheck(NOT_BANNED)
 
 
+def load_or_download(bounds: bgt.Bounds, raw: Path) -> GroundWindow:
+    """Pencereyi `raw` altından okur, yoksa indirir. Sınırlar tam metreye genişletilir ve
+    dosya adına yazılır; başka bölge aynı dosyayı kullanamaz."""
+    x0, y0, x1, y1 = math.floor(bounds[0]), math.floor(bounds[1]), math.ceil(bounds[2]), math.ceil(bounds[3])
+    path = bgt.download_window((x0, y0, x1, y1), raw / f"bgt_{x0}_{y0}_{x1}_{y1}.json")
+    return bgt.load_window(path)
+
+
 def main(argv: list[str] | None = None) -> None:
     ensure_repo_root()
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -121,11 +131,9 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--raw", type=Path, default=Path("data/raw/bgt"))
     args = parser.parse_args(argv)
 
-    # Pencere merkezi tam metreye yuvarlanır ve dosya adına yazılır; başka bölge
-    # aynı dosyayı kullanamaz.
-    cx, cy, h = round(args.x), round(args.y), args.half_size
-    path = bgt.download_window((cx - h, cy - h, cx + h, cy + h), args.raw / f"bgt_{cx}_{cy}_{h}m.json")
-    result = check_ground(Placement(args.x, args.y, args.yaw), bgt.load_window(path), load_rules(args.rules))
+    h = args.half_size
+    window = load_or_download((args.x - h, args.y - h, args.x + h, args.y + h), args.raw)
+    result = check_ground(Placement(args.x, args.y, args.yaw), window, load_rules(args.rules))
     print(result.status + (f": {', '.join(result.reasons)}" if result.reasons else ""))
 
 

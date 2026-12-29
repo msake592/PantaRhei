@@ -1,6 +1,7 @@
 """Yasaklı zemin kuralı; küçük elle kurulmuş geometri, ağ yok."""
 import json
 
+import numpy as np
 import pytest
 from shapely.geometry import LineString, Polygon, box, mapping
 
@@ -151,3 +152,23 @@ def test_download_follows_pages_and_checks_crs(tmp_path, monkeypatch):
     with pytest.raises(ValueError, match="RD New"):
         bgt.download_window(BOUNDS, tmp_path / "x.json")
     assert not (tmp_path / "x.json").exists()
+
+
+def test_search_never_picks_a_banned_point():
+    from pantarhei.reproduce_placement import allowed_only, pick_clusters
+
+    xs, ys = X + np.array([-20.0, -10.0, 0.0, 10.0]), np.full(4, Y)
+    dose = np.array([5.0, 1.0, 2.0, 3.0])  # en düşük nokta yolda
+    window = GroundWindow(BOUNDS, (feature("wegdeel", box(X - 12, Y - 5, X - 8, Y + 5), "rijbaan lokale weg"),))
+    ok = [ground.check_ground(Placement(x, y), window, RULES).status == ground.NOT_BANNED for x, y in zip(xs, ys)]
+    assert ok == [True, False, True, True]
+    assert pick_clusters(xs, ys, dose, 2, 6.0, lowest=True) == [1, 2]
+    assert pick_clusters(xs, ys, allowed_only(dose, ok), 4, 6.0, lowest=True) == [2, 3, 0]
+
+
+def test_window_file_name_carries_bounds(tmp_path, monkeypatch):
+    monkeypatch.setattr(bgt.requests, "get", lambda *a, **k: FakeResponse({"features": []}))
+    a = ground.load_or_download((X - 1.2, Y, X + 1.2, Y + 1), tmp_path)
+    ground.load_or_download((X + 100, Y, X + 101, Y + 1), tmp_path)
+    assert a.bounds == (X - 2, Y, X + 2, Y + 1)
+    assert len(list(tmp_path.iterdir())) == 2
