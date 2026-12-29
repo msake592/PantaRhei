@@ -141,7 +141,7 @@ def test_download_follows_pages_and_checks_crs(tmp_path, monkeypatch):
     def get(url, params, timeout):
         if params is None:
             return FakeResponse({"features": [g]})
-        return FakeResponse({"features": [g], "links": [{"rel": "next", "href": url + "?cursor=2"}]})
+        return FakeResponse({"features": [g], "links": [{"rel": "next", "href": "https://api.pdok.nl/kadaster/bgt/x?cursor=2"}]})
 
     monkeypatch.setattr(bgt.requests, "get", get)
     path = bgt.download_window(BOUNDS, tmp_path / "w.json")

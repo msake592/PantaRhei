@@ -20,7 +20,8 @@ import requests
 from shapely.geometry import box, shape
 from shapely.geometry.base import BaseGeometry
 
-PDOK_BGT = "https://api.pdok.nl/lv/bgt/ogc/v1"
+PDOK_HOST = "https://api.pdok.nl/"
+PDOK_BGT = PDOK_HOST + "lv/bgt/ogc/v1"
 RD_NEW_URI = "http://www.opengis.net/def/crs/EPSG/0/28992"
 COLLECTIONS = ("waterdeel", "pand", "spoor", "wegdeel")
 PAGE_LIMIT = 1000
@@ -65,7 +66,7 @@ def _fetch_collection(collection: str, bounds: Bounds, timeout: float) -> list[d
         if next_url is None:
             return out
         url = next_url
-        if not url.startswith(PDOK_BGT):
+        if not url.startswith(PDOK_HOST):  # yol farklı olabilir: PDOK sayfaları kadaster/bgt altında verir
             raise ValueError(f"BGT {collection}: beklenmeyen sonraki sayfa adresi {url!r}")
         params = None  # sonraki sayfa bağlantısı bütün parametreleri taşır
     raise ValueError(f"BGT {collection}: {MAX_PAGES} sayfadan sonra bitmedi")
