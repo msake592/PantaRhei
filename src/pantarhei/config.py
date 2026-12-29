@@ -26,6 +26,12 @@ class Site:
 # always_xy=True: girdi sırası (boylam, enlem), çıktı sırası (x, y).
 _WGS84_TO_RD = Transformer.from_crs("EPSG:4326", "EPSG:28992", always_xy=True)
 
+
+def wgs84_to_rd(lat: float, lon: float) -> tuple[float, float]:
+    """WGS84 (derece) -> RD New (metre): (x, y)."""
+    return _WGS84_TO_RD.transform(lon, lat)
+
+
 # K-009: Utrecht, Leidsche Rijn / Grauwaart, aynı yeşil şerit.
 SITES: dict[str, Site] = {
     "golgeli": Site("golgeli", "Kısmen gölgeli", 911547072, 52.0951083, 5.0599067),

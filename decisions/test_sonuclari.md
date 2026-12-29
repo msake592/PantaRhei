@@ -633,3 +633,13 @@ h ≥ 7°'de hava kütlesi farkı ≤ %1,5, f_UV ≤ %0,3). ruff temiz; mypy
 çekirdek modüllerde temiz (betikler kapsam dışı). Kanıt değişmedi.
 
 Testler: `pytest` 220 geçti, 2 atlandı. `demo --full`: 5/5 PASS, 0 fark.
+
+## Bölge ayarı (2026-12-27, K-034)
+
+Eski ve yeni kod aynı girdiyle (gerçek AHN, yapay hava, 6 m ızgara,
+küçültülmüş arama) karşılaştırıldı: ayar dosyasının adı dışında çıktı
+birebir aynı. İndirilen Utrecht AHN dosyalarının SHA-256'sı M7 kanıtıyla
+aynı. Valkenburg yalnız ayar dosyasıyla uçtan uca çalıştı (yapay hava).
+PVGIS kapalı olduğundan gerçek TMY ile M7 yeniden üretimi yapılmadı.
+
+Testler: `pytest` 225 geçti, 8 atlandı (isteğe bağlı paketler).

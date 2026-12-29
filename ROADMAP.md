@@ -363,3 +363,17 @@ Amaç: kutu dışındaki şekillerde (girintili, eğik yüzlü) aynı zinciri
 **Bitti:** üç şekil iki konumda; kutuya ve konumlar arası göreceli
 süreler raporlanmış. `python -m pantarhei.reproduce_shape` →
 `decisions/evidence/shape.json`.
+
+## Bölge ayarı (K-034)
+
+Amaç: Hollanda'daki herhangi bir küçük alanı kod değiştirmeden, bir ayar
+dosyasıyla hesaplamak.
+
+- [x] `region.py` + `configs/regions/`: Utrecht ve Valkenburg
+- [x] Ham veri bölge başına ayrı klasörde; `fetch --region`,
+      `reproduce_placement --region`
+- [ ] Gerçek TMY ile M7 kanıtı birebir aynı; Valkenburg haritası
+      (PVGIS 3 Ocak 2027'ye kadar kapalı)
+
+**Bitti:** Utrecht'in M7 kanıtı değişmemiş, Valkenburg haritası yalnız
+ayar dosyasıyla üretilmiş.
