@@ -1,0 +1,31 @@
+# Nesne konmayacak zeminler (python -m pantarhei.ground). Kaynak: BGT (PDOK).
+# Yalnız kesin yasaklar: su, ray, araç yolu, bina. Uyum puanı yoktur;
+# "yasak değil" sonucu "uygun" demek değildir.
+#
+# Sınıf adları BGT koleksiyon adlarıdır. `label` kullanıcıya yazılan gerekçe.
+# `banned_functie` yoksa sınıfın tamamı yasaktır. Varsa yalnız o işlevler
+# yasaktır; `allowed_functie` yasak olmayan bilinen işlevlerdir. İki listede de
+# olmayan işlev "bilinmiyor" sonucu verir, sessizce serbest sayılmaz.
+
+[waterdeel]
+label = "su"
+
+[pand]
+label = "bina"
+
+[spoor]
+label = "ray"
+# BGT rayı merkez çizgisi olarak verir. Yarı genişlik = standart hat açıklığının
+# yarısı (1435 mm / 2); güvenlik mesafesi içermez.
+line_half_width_m = 0.7175
+
+[wegdeel]
+label = "araç yolu ya da ray yatağı"
+banned_functie = [
+    "rijbaan autosnelweg", "rijbaan autoweg", "rijbaan regionale weg", "rijbaan lokale weg",
+    "OV-baan", "overweg", "spoorbaan", "baan voor vliegverkeer",
+]
+allowed_functie = [
+    "fietspad", "voetpad", "voetpad op trap", "ruiterpad", "parkeervlak",
+    "voetgangersgebied", "inrit", "woonerf",
+]

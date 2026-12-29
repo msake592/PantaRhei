@@ -15,6 +15,7 @@ dependencies = [
     "requests",
     "rasterio",
     "pyproj",
+    "shapely",
 ]
 
 [project.optional-dependencies]
