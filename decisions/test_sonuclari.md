@@ -643,3 +643,19 @@ aynı. Valkenburg yalnız ayar dosyasıyla uçtan uca çalıştı (yapay hava).
 PVGIS kapalı olduğundan gerçek TMY ile M7 yeniden üretimi yapılmadı.
 
 Testler: `pytest` 225 geçti, 8 atlandı (isteğe bağlı paketler).
+
+## Karo haritası ve web sayfası (2026-12-31, K-035)
+
+Utrecht, 100 × 150 karo, gerçek TMY (SHA-256 M7 kanıtıyla aynı): 0° yönde
+8568, 90° yönde 8707 uygun karo; hız engelsiz kutunun %21–98'i.
+
+- Yüz merkezi ile 0,25 m ızgara farkı (40 karo): medyan %0,2, en çok %3,8.
+- Karoya oturtma hatası (299 rastgele yer): medyan %0,1, %95'i ≤ %2,1, en
+  çok %8,6; %1'inde %5'i aşıyor.
+- Tutarlılık: doğrudan doz M7 fonksiyonuyla aynı (test); gölgeli konumun
+  tam karosu bitişik cisim yüzünden kapalı, çevresindeki 2 m içinde uygun
+  karolar açık konumdan %10–16 yavaş (M8 indeksi: %13,5).
+- Sayfa Chromium'da 1280, 720 ve 390 px genişlikte denendi: sürükleme,
+  döndürme, koordinat, geri alma, yasak karo uyarısı.
+
+Testler: `pytest` 256 geçti, 7 atlandı; ruff ve mypy temiz.

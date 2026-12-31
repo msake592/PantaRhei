@@ -377,3 +377,14 @@ dosyasıyla hesaplamak.
 
 **Bitti:** Utrecht'in M7 kanıtı değişmemiş, Valkenburg haritası yalnız
 ayar dosyasıyla üretilmiş.
+
+## Karo haritası ve web sayfası (K-035)
+
+Amaç: nesneyi 1 m karolar üzerinde taşıyıp iki yerin yıpranma hızını
+karşılaştırmak.
+
+- [x] `tiles.py`, `build_tiles.py`: Utrecht karo haritası, hata ölçümü
+- [x] `web/`: taşı, döndür, koordinat gir, iki yeri karşılaştır
+- [ ] Valkenburg karo haritası (kendi TMY'si gerekir, PVGIS açılınca)
+
+**Bitti:** iki bölge de sayfada seçilebiliyor.

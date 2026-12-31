@@ -1,0 +1,81 @@
+{
+  "decisions": [
+    "K-035",
+    "K-034",
+    "K-030",
+    "K-028",
+    "K-023"
+  ],
+  "face_centre_vs_0.25m": {
+    "abs_max_pct": 3.84,
+    "abs_median_pct": 0.19,
+    "abs_p95_pct": 2.99,
+    "mean_pct": 0.31,
+    "n": 40,
+    "share_over_5_pct": 0.0
+  },
+  "inputs": {
+    "box_m": [
+      2.0,
+      1.0,
+      1.5
+    ],
+    "dsm_sha256": "32c520881a39a8f296bcded4c3d2012a5d242cf1204db3304dc86b2992959af1",
+    "dtm_sha256": "08878c5a3ec7e1bcfb7e0c2430d873a368d97a972271d056eec8022ce774c045",
+    "ground_rules_sha256": "b065cf49a456ed06217af09e9dead06ea2468711d5cdbc6afe67354b1711cdcb",
+    "material": "hdpe_ref",
+    "region": "configs/regions/utrecht.toml",
+    "tmy_sha256": "73d5835573c5e7d20c3619a7876a87e2271420d47e488206ec481068d1880c8d"
+  },
+  "page_data_sha256": "555b21f2cda02ef017765184599fdd860c39f26775184ac8f378a625c6410c19",
+  "reference_unshaded": {
+    "beam_kwh": 3147.6,
+    "rates": [
+      21332.0,
+      16990.9,
+      15947.4
+    ]
+  },
+  "seed": 0,
+  "tile_rounding": {
+    "abs_max_pct": 8.59,
+    "abs_median_pct": 0.11,
+    "abs_p95_pct": 2.07,
+    "mean_pct": -0.04,
+    "moved_to_unusable_ground": 1,
+    "n": 299,
+    "share_over_5_pct": 1.0
+  },
+  "yaw": {
+    "0": {
+      "rate_pct_of_unshaded": {
+        "p0": 20.8,
+        "p100": 95.0,
+        "p5": 53.8,
+        "p50": 86.7,
+        "p95": 94.5
+      },
+      "tiles": {
+        "uygun": 8568,
+        "yasak zemin": 1676,
+        "zemin bilinmiyor": 0,
+        "zemin düz ya da boş değil": 4756
+      }
+    },
+    "90": {
+      "rate_pct_of_unshaded": {
+        "p0": 23.1,
+        "p100": 98.3,
+        "p5": 52.8,
+        "p50": 88.0,
+        "p95": 97.8
+      },
+      "tiles": {
+        "uygun": 8707,
+        "yasak zemin": 1625,
+        "zemin bilinmiyor": 0,
+        "zemin düz ya da boş değil": 4668
+      }
+    }
+  }
+}

@@ -88,6 +88,20 @@ The demo still uses the 7-day run as a quick check.
 
 ![Sunshine hours map](docs/figures/sunshine_map.png)
 
+### Try it: the placement page
+
+`web/index.html` is a small tile map, like a strategy game: drag two boxes
+on 1 m tiles, rotate them, or type coordinates, and read how much slower one
+spot ages than the other. It opens without a server. The values are
+precomputed with the M10 damage rate (`python -m pantarhei.build_tiles`,
+~30 min on 4 cores), as a share of a box with nothing around it.
+
+Each box face is sampled at its centre. Against the 0.25 m grid this is off
+by 0.2% (median) and 3.8% at most in 40 checked spots. Snapping to the
+nearest tile changes the result by 0.1% (median), but by more than 5% in 1%
+of 299 random spots. The page
+therefore shows how much a 1 m shift would change each spot.
+
 ### How long until it turns brittle? (M10)
 
 A sourced damage model turns exposure into time. Kinetics come from one

@@ -146,7 +146,7 @@ function panel() {
     const bar = el('span', 'bar'), fill = el('i'); fill.style.width = Math.min(100, pct) + '%'; bar.append(fill);
     const ch = neighbourChange(p), [la, lo] = wgsOf(p);
     b.append(bar, el('small', '', `Engelsiz bir yere göre hız. Uygun karoların %${num(slower)} kadarı bundan daha yavaş.`),
-      el('small', '', ch === null ? 'Yanında uygun karo yok.' : `1 m kaydırınca sonuç en çok %${num(ch)} değişir.`),
+      el('small', '', ch === null ? 'Yanında uygun karo yok.' : ch < 1 ? '1 m kaydırınca sonuç neredeyse değişmez.' : `1 m kaydırınca sonuç en çok %${num(ch)} değişir.`),
       el('small', '', `${la.toFixed(6)}, ${lo.toFixed(6)} · ${yawOf(p).yaw_deg ? 'uzun kenar kuzey-güney' : 'uzun kenar doğu-batı'}${$('region').options.length > 1 ? ' · ' + regions[p.key].name : ''}`));
     return b;
   }));
