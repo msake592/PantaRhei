@@ -225,6 +225,7 @@ __marimo__/
 
 # Büyük veri dosyaları (LiDAR, raster, hava verisi)
 data/
+!web/data/
 *.tif
 *.tiff
 *.laz

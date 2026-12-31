@@ -338,6 +338,7 @@ Results and test logs per milestone:
 src/pantarhei/      engine, reproduce_* scripts (one per milestone), demo, figures
 configs/            placement input, material data (M10), KNMI'23 climate figures (M11)
 decisions/          decision log, evidence JSON, test log
+web/                static placement page + precomputed tile maps (python -m pantarhei.build_tiles)
 docs/figures/       README figures (python -m pantarhei.figures)
 tests/              offline pytest suite
 ```
