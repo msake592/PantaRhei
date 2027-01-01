@@ -195,7 +195,8 @@ mock'lama ya da tahmin yapma; neyin eksik olduğunu söyle.
 - Python, `from __future__ import annotations`, tip ipuçları, modül
   başında kısa docstring (neyi, hangi birimle yaptığı).
 - Kod tanımlayıcıları İngilizce, `snake_case`; yorumlar, docstring'ler,
-  karar kayıtları ve kullanıcıya dönük metin Türkçe.
+  karar kayıtları ve kullanıcıya dönük metin Türkçe. Web sayfasının
+  (`web/`) görünen metni İngilizcedir.
 - **Birimler sütun/değişken adında yazılır:** `dni_w_m2`, `temp_air_c`,
   `wind_speed_m_s`, `ghi_w_m2`. Açılar için derece mi radyan mı olduğu
   adda ya da docstring'de belirtilir.

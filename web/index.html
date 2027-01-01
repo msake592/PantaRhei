@@ -1,26 +1,26 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>PantaRhei yerleştirme haritası</title>
-<meta name="claude:search" content="Hollanda'daki küçük bir alanda plastik bir kutuyu 1 metrelik karolar üzerinde taşıyıp iki yeri karşılaştıran harita. Kutuyu sürükleyin, döndürün ya da koordinat girin; sayfa hangi yerde güneşte daha yavaş yıprandığını gösterir. Strateji oyunu gibi kuşbakışı karo haritası, yanında karşılaştırma paneli.">
+<title>PantaRhei placement map</title>
+<meta name="claude:search" content="Map of a small area in the Netherlands where you move a plastic box on 1 metre tiles and compare two spots. Drag or rotate the box or enter coordinates; the page shows where it ages more slowly in the sun. Top-down tile map like a strategy game, with a comparison panel beside it.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
-  <section id="stage" aria-label="Harita">
-    <canvas id="map" tabindex="0" aria-label="Karo haritası. Ok tuşları seçili kutuyu taşır, R döndürür, 1 ve 2 kutu seçer."></canvas>
-    <div id="zoom"><button id="zoom-in" aria-label="Yakınlaştır">+</button><button id="zoom-out" aria-label="Uzaklaştır">−</button><button id="zoom-fit">Tümü</button></div>
+  <section id="stage" aria-label="Map">
+    <canvas id="map" tabindex="0" aria-label="Tile map. Arrow keys move the selected box, R rotates it, 1 and 2 select a box."></canvas>
+    <div id="zoom"><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-fit">Fit</button></div>
     <p id="tip" hidden></p>
-    <div id="scale"><span>Gölgede, yavaş</span><i></i><span>Açıkta, hızlı</span></div>
+    <div id="scale"><span>Shaded, slow</span><i></i><span>Open, fast</span></div>
   </section>
 
   <aside>
     <header>
-      <h1>Kutuyu nereye koysam daha yavaş yıpranır?</h1>
-      <label id="region-row">Bölge <select id="region"></select></label>
+      <h1>Where will the box age more slowly?</h1>
+      <label id="region-row">Region <select id="region"></select></label>
     </header>
 
     <section id="result" aria-live="polite">
@@ -32,25 +32,25 @@
     <p id="message" role="status"></p>
 
     <div id="actions">
-      <button id="rotate">90° döndür</button>
-      <button id="best">En yavaş yıpranan yere koy</button>
-      <button id="undo" disabled>Geri al</button>
+      <button id="rotate">Rotate 90°</button>
+      <button id="best">Move to slowest-ageing spot</button>
+      <button id="undo" disabled>Undo</button>
     </div>
 
     <form id="coord">
-      <label for="coord-input">Koordinatla koy</label>
-      <div><input id="coord-input" autocomplete="off" placeholder="52.09474, 5.06009"><button>Koy</button></div>
-      <small>Enlem, boylam ya da RD x, y. Kutu en yakın karonun merkezine oturur.</small>
+      <label for="coord-input">Place by coordinates</label>
+      <div><input id="coord-input" autocomplete="off" placeholder="52.09474, 5.06009"><button>Place</button></div>
+      <small>Latitude, longitude or Dutch RD x, y. The box snaps to the centre of the nearest tile.</small>
     </form>
 
     <fieldset id="metric">
-      <legend>Harita rengi</legend>
-      <label><input type="radio" name="metric" id="metric-rate" value="energy_balance" checked>Yıpranma hızı</label>
-      <label><input type="radio" name="metric" id="metric-beam" value="beam">Doğrudan güneş</label>
+      <legend>Map colour</legend>
+      <label><input type="radio" name="metric" id="metric-rate" value="energy_balance" checked>Ageing speed</label>
+      <label><input type="radio" name="metric" id="metric-beam" value="beam">Direct sun</label>
     </fieldset>
 
     <details>
-      <summary>Bu sayılar ne anlatıyor?</summary>
+      <summary>What do these numbers mean?</summary>
       <ul id="notes"></ul>
     </details>
   </aside>

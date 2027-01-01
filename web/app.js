@@ -6,20 +6,23 @@ const canvas = $('map'), ctx = canvas.getContext('2d');
 const MODELS = ['energy_balance', 'faiman', 'sapm'];  // ilk = ana sıcaklık modeli
 const RAMP = [[32, 56, 120], [38, 116, 142], [72, 170, 130], [186, 206, 72], [253, 215, 55], [246, 136, 32]];
 const PIECE = [{ id: 'A', cls: 'a', color: '#d6127e', dark: '#8c0a52' }, { id: 'B', cls: 'b', color: '#1257c9', dark: '#0a357e' }];
-const REASONS = {
-  'merkezde DTM yok': 'zemin yüksekliği verisi yok (su ya da bina altı)',
-  'tabanda DSM/DTM yok': 'zemin yüksekliği verisi eksik',
-  'taban zemin değil': 'yerde 0,5 m ya da daha yüksek bir şey var (ağaç, çit, eşya)',
+const REASONS = {  // verideki Türkçe gerekçe → sayfada görünen metin
+  'merkezde DTM yok': 'no ground height data here (under water or a building)',
+  'tabanda DSM/DTM yok': 'ground height data is missing',
+  'taban zemin değil': 'something 0.5 m or taller stands here (tree, fence, object)',
+  'su': 'water', 'bina': 'building', 'ray': 'rail', 'araç yolu ya da ray yatağı': 'roadway or rail bed',
 };
+const MATERIALS = { 'Katkısız referans HDPE (DOW DGDB-2480, 0,73 mm)': 'unstabilised reference HDPE (DOW DGDB-2480, 0.73 mm)' };
 const regions = {};
 let region = null, active = 1, metric = MODELS[0], view = null, history = [];
 let pieces = [null, null];  // {key, i, yaw}: bölge, karo, yön indisi (0 → 0°, 1 → 90°)
 
-const num = (v, d = 0) => v.toLocaleString('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d });
+const num = (v, d = 0) => v.toLocaleString('en-GB', { minimumFractionDigits: d, maximumFractionDigits: d });
 const yawOf = p => regions[p.key].yaws[p.yaw];
 const absolute = (p, model) => yawOf(p)[model][p.i] * regions[p.key].reference.rates[MODELS.indexOf(model)];
 const beamOf = p => yawOf(p).beam[p.i] * regions[p.key].reference.beam_kwh;
-const why = (r, i, yaw) => { const t = r.reasons[r.yaws[yaw].reason[i]]; return REASONS[t] || t; };
+const why = (r, i, yaw) => [...new Set(r.reasons[r.yaws[yaw].reason[i]].split('; ')
+  .map(t => REASONS[t.replace(/ \(.*\)$/, '')] || 'ground type not known'))].join(', ');
 const usable = (r, i, yaw) => r.yaws[yaw].status[i] === '0';
 
 function ramp(t) {
@@ -140,25 +143,25 @@ function panel() {
     const b = el('button', 'card ' + PIECE[k].cls); b.id = 'card-' + PIECE[k].cls; b.setAttribute('aria-pressed', k === active);
     b.onclick = () => { active = k; if (pieces[k] && pieces[k].key !== region.key) show(pieces[k].key); update(); $('card-' + PIECE[k].cls).focus(); };
     const top = el('span', 'top'); b.append(top);
-    if (!p) { top.append(el('span', '', 'Kutu ' + PIECE[k].id)); b.append(el('small', '', 'Seçip haritada bir karoya dokun.')); return b; }
+    if (!p) { top.append(el('span', '', 'Box ' + PIECE[k].id)); b.append(el('small', '', 'Select it, then tap a tile on the map.')); return b; }
     const pct = yawOf(p).energy_balance[p.i] / 10, sorted = yawOf(p).sorted, slower = 100 * sorted.filter(v => v < pct * 10).length / sorted.length;
-    top.append(el('span', '', `Kutu ${PIECE[k].id}`), el('span', '', `%${num(pct)}`));
+    top.append(el('span', '', `Box ${PIECE[k].id}`), el('span', '', `${num(pct)}%`));
     const bar = el('span', 'bar'), fill = el('i'); fill.style.width = Math.min(100, pct) + '%'; bar.append(fill);
     const ch = neighbourChange(p), [la, lo] = wgsOf(p);
-    b.append(bar, el('small', '', `Engelsiz bir yere göre hız. Uygun karoların %${num(slower)} kadarı bundan daha yavaş.`),
-      el('small', '', ch === null ? 'Yanında uygun karo yok.' : ch < 1 ? '1 m kaydırınca sonuç neredeyse değişmez.' : `1 m kaydırınca sonuç en çok %${num(ch)} değişir.`),
-      el('small', '', `${la.toFixed(6)}, ${lo.toFixed(6)} · ${yawOf(p).yaw_deg ? 'uzun kenar kuzey-güney' : 'uzun kenar doğu-batı'}${$('region').options.length > 1 ? ' · ' + regions[p.key].name : ''}`));
+    b.append(bar, el('small', '', `Ageing speed compared with an unobstructed spot. ${num(slower)}% of usable tiles are slower.`),
+      el('small', '', ch === null ? 'No usable tile next to it.' : ch < 1 ? 'Moving it 1 m barely changes the result.' : `Moving it 1 m changes the result by up to ${num(ch)}%.`),
+      el('small', '', `${la.toFixed(6)}, ${lo.toFixed(6)} · ${yawOf(p).yaw_deg ? 'long side north–south' : 'long side east–west'}${$('region').options.length > 1 ? ' · ' + regions[p.key].name : ''}`));
     return b;
   }));
   const [A, B] = pieces;
   if (A && B) {
     const less = MODELS.map(m => 100 * (1 - absolute(B, m) / absolute(A, m))), beam = 100 * (1 - beamOf(B) / beamOf(A));
     const v = less[0], lo = Math.min(...less), hi = Math.max(...less);
-    $('verdict').textContent = Math.abs(v) < .5 ? 'A ve B hemen hemen aynı hızda yıpranır.' : `B, A’dan %${num(Math.abs(v))} daha ${v > 0 ? 'yavaş' : 'hızlı'} yıpranır.`;
-    const range = num(Math.abs(lo)) === num(Math.abs(hi)) && lo * hi > 0 ? 'Üç sıcaklık modeli de aynı sonucu verir.'
-      : lo * hi < 0 ? 'Sıcaklık modelleri hangisinin yavaş olduğunda anlaşamıyor.' : `Sıcaklık modeline göre %${num(Math.min(Math.abs(lo), Math.abs(hi)))}–${num(Math.max(Math.abs(lo), Math.abs(hi)))}.`;
-    $('band').textContent = `${range} Doğrudan güneş: B %${num(Math.abs(beam))} daha ${beam >= 0 ? 'az' : 'çok'}.`;
-  } else { $('verdict').textContent = 'İki kutuyu da yerleştir, farkı göreyim.'; $('band').textContent = ''; }
+    $('verdict').textContent = Math.abs(v) < .5 ? 'A and B age at almost the same speed.' : `B ages ${num(Math.abs(v))}% ${v > 0 ? 'slower' : 'faster'} than A.`;
+    const range = num(Math.abs(lo)) === num(Math.abs(hi)) && lo * hi > 0 ? 'All three temperature models agree.'
+      : lo * hi < 0 ? 'The temperature models disagree on which one is slower.' : `${num(Math.min(Math.abs(lo), Math.abs(hi)))}–${num(Math.max(Math.abs(lo), Math.abs(hi)))}% depending on the temperature model.`;
+    $('band').textContent = `${range} B gets ${num(Math.abs(beam))}% ${beam >= 0 ? 'less' : 'more'} direct sun.`;
+  } else { $('verdict').textContent = 'Place both boxes to compare them.'; $('band').textContent = ''; }
   $('undo').disabled = !history.length; $('rotate').disabled = !pieces[active];
 }
 function update() {
@@ -168,26 +171,26 @@ function update() {
 const say = t => { $('message').textContent = t; };
 function place(k, key, i, yaw) {
   const r = regions[key];
-  if (!usable(r, i, yaw)) { say(`Buraya konamaz: ${why(r, i, yaw)}.`); draw(); return false; }
+  if (!usable(r, i, yaw)) { say(`Can’t place it here: ${why(r, i, yaw)}.`); draw(); return false; }
   history.push(JSON.stringify(pieces)); if (history.length > 50) history.shift();
   pieces[k] = { key, i, yaw }; say(''); update(); return true;
 }
 function rotate() {
   const p = pieces[active]; if (!p) return;
-  if (!usable(regions[p.key], p.i, 1 - p.yaw)) say(`Burada dönemez: ${why(regions[p.key], p.i, 1 - p.yaw)}.`);
+  if (!usable(regions[p.key], p.i, 1 - p.yaw)) say(`Can’t rotate it here: ${why(regions[p.key], p.i, 1 - p.yaw)}.`);
   else place(active, p.key, p.i, 1 - p.yaw);
 }
 function show(key) { region = regions[key]; $('region').value = key; fit(); notes(); draw(); }
 function notes() {
   const [L, W, H] = region.box_m, m = s => num(s, 1);
   $('notes').replaceChildren(...[
-    `Kutu ${m(L)} × ${m(W)} × ${m(H)} m. Malzeme modeli: ${region.material}. Gerçek bir ürünün ömrü değil, iki yerin karşılaştırmasıdır.`,
-    'Yıpranma hızı UV ve yüzey sıcaklığından hesaplanır. %100, çevresinde hiç engel olmayan kutudur.',
-    `Hava: ${region.weather}. Tipik bir yıldır, belirli bir yıl değil.`,
-    'Yükseklik verisi (AHN4) 2020–2022 yıllarından. Sonradan yapılan bina ve dikilen ağaç görünmez.',
-    'Veri ağaçların yapraksız döneminde ölçüldü; yazın ağaç altı burada olduğundan daha güneşli çıkar.',
-    'Renksiz yerlere kutu konmaz: bina, su, ray, araç yolu ya da zeminde bir engel var. Renkli olması izin olduğu anlamına gelmez.',
-    'Kutular birbirine gölge yapmaz.',
+    `The box is ${m(L)} × ${m(W)} × ${m(H)} m. Material model: ${MATERIALS[region.material] || region.material}. This compares two spots; it does not predict the lifetime of a real product.`,
+    'Ageing speed is calculated from UV and surface temperature. 100% is a box with nothing around it.',
+    `Weather: ${region.weather}. It is a typical year, not one specific year.`,
+    'Height data (AHN4) is from 2020–2022. Buildings and trees added later are missing.',
+    'Heights were measured when trees had no leaves. In summer, spots near trees are probably shadier than shown here.',
+    'Tiles without colour can’t be used: there is a building, water, rail, a roadway or an obstacle. A coloured tile does not mean you have permission to use it.',
+    'The boxes do not shade each other.',
   ].map(t => el('li', '', t)));
 }
 
@@ -238,7 +241,7 @@ canvas.addEventListener('pointerleave', () => { $('tip').hidden = true; });
 function hover(x, y, type) {
   const i = tileAt(x, y), tip = $('tip'); if (i === null || type === 'touch') { tip.hidden = true; return; }
   const yaw = pieces[active] ? pieces[active].yaw : 0;
-  tip.textContent = usable(region, i, yaw) ? `Hız %${num(region.yaws[yaw].energy_balance[i] / 10)} · doğrudan güneş %${num(region.yaws[yaw].beam[i] / 10)}` : `Konamaz: ${why(region, i, yaw)}`;
+  tip.textContent = usable(region, i, yaw) ? `Ageing ${num(region.yaws[yaw].energy_balance[i] / 10)}% · direct sun ${num(region.yaws[yaw].beam[i] / 10)}%` : `Not usable: ${why(region, i, yaw)}`;
   tip.hidden = false; const { w, h } = size();
   tip.style.left = Math.max(4, Math.min(w - tip.offsetWidth - 4, x + 14)) + 'px'; tip.style.top = Math.max(4, Math.min(h - tip.offsetHeight - 4, y + 14)) + 'px';
 }
@@ -250,7 +253,7 @@ canvas.addEventListener('keydown', e => {
     e.preventDefault(); const { cols, rows } = region.grid; let x = p.i % cols, y = Math.floor(p.i / cols);
     // Engelin üstünden atlayıp o yöndeki ilk uygun karoya geç.
     do { x += step[0]; y += step[1]; } while (x >= 0 && y >= 0 && x < cols && y < rows && !usable(region, y * cols + x, p.yaw));
-    if (x < 0 || y < 0 || x >= cols || y >= rows) say('Bu yönde uygun karo yok.'); else place(active, region.key, y * cols + x, p.yaw);
+    if (x < 0 || y < 0 || x >= cols || y >= rows) say('No usable tile in this direction.'); else place(active, region.key, y * cols + x, p.yaw);
   } else if (e.key === 'r' || e.key === 'R') rotate();
   else if (e.key === '1' || e.key === '2') { active = +e.key - 1; update(); }
 });
@@ -268,15 +271,15 @@ $('coord').onsubmit = e => {
   const text = $('coord-input').value.trim();
   let q = text.split(/\s*;\s*|,\s+|\s+/); if (q.length === 1) q = text.split(',');  // ondalık virgül de geçer: 52,09474 5,06009
   q = q.map(t => Number(t.replace(',', '.')));
-  if (q.length !== 2 || q.some(v => !Number.isFinite(v))) { say('İki sayı gir: 52.09474, 5.06009 ya da 132584, 456327.'); return; }
+  if (q.length !== 2 || q.some(v => !Number.isFinite(v))) { say('Enter two numbers: 52.09474, 5.06009 or 132584, 456327.'); return; }
   let [x, y] = q;
   if (Math.abs(x) <= 90) { const [la0, lo0] = region.center_wgs84, [[ax, bx, cx], [ay, by, cy]] = region.wgs84_to_rd, a = x - la0, b = y - lo0; [x, y] = [ax + bx * a + cx * b, ay + by * a + cy * b]; }
   const g = region.grid, c = Math.floor(x - g.x_min), r = Math.floor(g.y_max - y);
-  if (c < 0 || r < 0 || c >= g.cols || r >= g.rows) { say('Bu nokta haritanın dışında.'); return; }
+  if (c < 0 || r < 0 || c >= g.cols || r >= g.rows) { say('This point is outside the map.'); return; }
   place(active, region.key, r * g.cols + c, pieces[active] ? pieces[active].yaw : 0);
 };
 $('metric').onchange = e => { metric = e.target.value; draw(); };
-$('region').onchange = async e => { try { await loadRegion(e.target.value); show(e.target.value); update(); } catch { say('Bölge verisi yüklenemedi.'); } };
+$('region').onchange = async e => { try { await loadRegion(e.target.value); show(e.target.value); update(); } catch { say('Could not load the region data.'); } };
 let lastW = 0; const resized = new ResizeObserver(() => { if (region) { if (Math.abs(size().w - lastW) > 1) fit(); lastW = size().w; draw(); } }); resized.observe(canvas);
 
 // ---- Başlangıç ----
@@ -286,7 +289,7 @@ const near = (r, q) => {  // sıralı değerlerde q diliminde bir karo; örnek b
 async function start() {
   document.querySelector('#scale i').style.background = `linear-gradient(90deg,${RAMP.map(c => `rgb(${c})`).join()})`;
   const list = window.PANTARHEI_REGIONS || [];
-  if (!list.length) { $('verdict').textContent = 'Hazır bölge yok. Önce: python -m pantarhei.build_tiles'; return; }
+  if (!list.length) { $('verdict').textContent = 'No regions yet. First run: python -m pantarhei.build_tiles'; return; }
   $('region').append(...list.map(r => new Option(r.name, r.key)));
   await loadRegion(list[0].key);
   try {
@@ -298,5 +301,5 @@ async function start() {
   if (!pieces[0]) pieces = [near(regions[list[0].key], .8), near(regions[list[0].key], .25)];
   show(pieces[active].key); update();
 }
-start().catch(() => { $('verdict').textContent = 'Bölge verisi yüklenemedi.'; });
+start().catch(() => { $('verdict').textContent = 'Could not load the region data.'; });
 }
