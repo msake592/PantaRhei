@@ -92,6 +92,8 @@ src/pantarhei/
   reproduce_solweig.py  M6 çapraz doğrulama: zemin piksellerinde yıllık yatay doğrudan -> decisions/evidence/
   placement.py       M7: döndürülmüş kutu, taban maskeleme (DSM → DTM), geçerlilik, TOML girdi (K-023)
   region.py          Bölge ayarı (configs/regions/*.toml): merkez, harita alanı, AHN penceresi; bölge başına ham veri klasörü (K-034)
+  tiles.py           1 m karo haritası: tam RD metresine hizalı ızgara, karo durumu, yüz merkezinde hasar hızı (3 sıcaklık modeli) + doğrudan doz (K-035)
+  build_tiles.py     Karo haritasını bölge başına hesaplar -> web/data/, decisions/evidence/tiles_<bölge>.json
   sites.py           İki sabit konumun ortak sahnesi: hizalı pencere, taban maskeleme, cisimsiz varyant (K-033)
   reproduce_placement.py  M7 doz haritası, tarama–tam hatası, ince arama + yönelim -> decisions/evidence/
   sky.py             M8: yüz noktası SVF'si (DDA ufuk profili + kapalı form integral, K-024)
@@ -115,6 +117,7 @@ src/pantarhei/
   shape.py           Nesne şekli: kendi gölgesi + nesnenin gök/zemin görüş payı -> PointGeometry (K-032)
   reproduce_shape.py  3 şekil × 2 konum gevrekleşme süresi (alan ort. + %5 alan), kutu eşdeğerliği, yakınsama -> decisions/evidence/shape.json
 docs/figures/        README görselleri (commit'li; python -m pantarhei.figures ile yeniden üretilir)
+web/                 Durağan yerleştirme sayfası (index.html, app.js, style.css; sunucusuz açılır) + data/: önceden hesaplanmış bölgeler (commit'li)
 configs/             Girdi dosyaları (regions/: bölgeler; m7_placement.toml: kutu, harita alanı, arama; materials/: M10 malzeme verisi, kaynaklı; climate/: M11 KNMI'23 temel rakamları)
 tests/               pytest testleri (varsayılan olarak çevrimdışı)
 decisions/           README.md: tek, kısa karar kaydı (kesinleşmiş + açık sorular); m8_decisions.md: M8 seçenekleri
@@ -166,6 +169,7 @@ python -m pantarhei.reproduce_damage             # M10 hasar modeli + Florida do
 python -m pantarhei.reproduce_scenarios          # M11 iklim senaryoları -> decisions/evidence/climate_scenarios.json (~100 s; pvlib gerekir)
 python -m pantarhei.reproduce_shape              # nesne şekli (K-032) -> decisions/evidence/shape.json (~4 dk, 4 çekirdek; pvlib gerekir)
 python -m pantarhei.ground --x X --y Y [--yaw D]  # yasaklı zemin denetimi, RD New metre (BGT indirir, ağ gerekir: api.pdok.nl)
+python -m pantarhei.build_tiles                  # K-035 karo haritası -> web/data/, decisions/evidence/ (--region ...; ~30 dk, 4 çekirdek; pvlib gerekir); sayfa: web/index.html
 python -m pantarhei.demo [--full]                # indir + yeniden hesapla + kanıtla PASS/FAIL (~10 dk; --full +M7)
 ```
 
@@ -191,7 +195,8 @@ mock'lama ya da tahmin yapma; neyin eksik olduğunu söyle.
 - Python, `from __future__ import annotations`, tip ipuçları, modül
   başında kısa docstring (neyi, hangi birimle yaptığı).
 - Kod tanımlayıcıları İngilizce, `snake_case`; yorumlar, docstring'ler,
-  karar kayıtları ve kullanıcıya dönük metin Türkçe.
+  karar kayıtları ve kullanıcıya dönük metin Türkçe. Web sayfasının
+  (`web/`) görünen metni İngilizcedir.
 - **Birimler sütun/değişken adında yazılır:** `dni_w_m2`, `temp_air_c`,
   `wind_speed_m_s`, `ghi_w_m2`. Açılar için derece mi radyan mı olduğu
   adda ya da docstring'de belirtilir.
